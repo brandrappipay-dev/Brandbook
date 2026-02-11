@@ -1,0 +1,319 @@
+/* visualIlusTypes.css */
+
+/* Contenedor Principal ÚNICO para esta slide */
+.rp-types {
+    position: relative;
+    height: 100%;
+    width: 100%;
+    background: #000;
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 0 5vw;
+    font-family: 'SequelSans', sans-serif;
+    overflow: hidden;
+}
+
+/* Globales (con prefijo nuevo para no cruzar estilos) */
+.rp-types__strip {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 14px;
+    height: 100%;
+    background: linear-gradient(to bottom, #eac5ff 0%, #6168db 100%);
+    z-index: 20;
+    pointer-events: none;
+}
+
+.rp-types__tag {
+    position: absolute;
+    top: 4vh;
+    right: 5vw;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    border-radius: 100px;
+    padding: 8px 24px;
+    font-size: 14px;
+    font-weight: 400;
+    z-index: 10;
+}
+
+.rp-types__footer {
+    position: absolute;
+    bottom: 4vh;
+    left: 5vw;
+    right: 8vw;
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+    padding-top: 2vh;
+    display: flex;
+    justify-content: flex-end;
+    gap: 40px;
+    color: rgba(255, 255, 255, 0.5);
+    font-size: 12px;
+}
+
+/* Layout Interno */
+.rp-types__container {
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+    height: auto;
+    min-height: unset;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    transition: transform 0.3s ease;
+}
+
+@media (max-height: 850px) and (min-width: 901px) {
+    .rp-types__container {
+        /* Escalamos al 80% para balancear los bloques de texto */
+        transform: scale(0.9);
+        transform-origin: center center;
+    }
+}
+
+/* --- FIX PARA PANTALLAS GRANDES --- */
+@media (min-height: 851px) and (min-width: 901px) {
+    .rp-types__container {
+        transform: scale(1);
+        margin-top: 2vh;
+    }
+}
+
+.rp-types__title {
+    font-size: clamp(32px, 4vw, 56px);
+    font-weight: 500;
+    margin-top: 3vh;
+    margin-bottom: 2vh;
+    line-height: 1;
+}
+
+.rp-types__grid {
+    display: grid;
+    grid-template-columns: 0.45fr 0.55fr;
+    gap: 5vw;
+    align-items: start;
+}
+
+/* --- COLUMNA IZQUIERDA --- */
+.rp-types__left {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    height: 100%;
+    gap: 40px;
+    padding-top: 10px;
+}
+
+.rp-types__desc {
+    font-size: 20px;
+    line-height: 1.5;
+    color: #e0e0e0;
+    margin: 0;
+    max-width: 95%;
+}
+
+/* --- COLUMNA DERECHA (ÚNICA) --- */
+.rp-types__right {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    width: 90%;
+    margin-left: auto;
+    position: relative;
+
+    /* Aquí aplicamos el margen negativo agresivo SOLO para esta slide */
+    margin-top: -180px;
+}
+
+.rp-types__collage-container {
+    width: 100%;
+    display: flex;
+    justify-content: flex-end;
+}
+
+.rp-types__img {
+    width: 95%;
+    height: auto;
+    display: block;
+}
+
+/* Gama de Color */
+.rp-types__gamut {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 10px;
+    position: relative;
+    z-index: 10;
+    /* Ajuste de superposición */
+    margin-top: -50px;
+    margin-right: 5%;
+}
+
+.rp-types__bars {
+    display: flex;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.6);
+    border-radius: 4px;
+}
+
+.rp-types__bars span {
+    width: 45px;
+    height: 14px;
+    display: block;
+}
+
+.rp-types__bars span:first-child {
+    border-top-left-radius: 4px;
+    border-bottom-left-radius: 4px;
+}
+
+.rp-types__bars span:last-child {
+    border-top-right-radius: 4px;
+    border-bottom-right-radius: 4px;
+}
+
+.rp-types__label {
+    font-size: 9px;
+    letter-spacing: 4px;
+    opacity: 80%;
+    color: #fff;
+    text-transform: uppercase;
+    font-weight: 500;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 1);
+    text-align: right;
+}
+
+/* --- RESPONSIVE FIX: CUANTIFICACIÓN DE USO (15% - 85%) --- */
+@media (max-width: 900px) {
+
+    /* 1. Franja lateral */
+    .rp-types__strip {
+        width: 6px !important;
+        right: 0 !important;
+    }
+
+    /* 2. CONTENEDOR VENTANA (Scroll Activado) */
+    .rp-types {
+        display: block !important;
+        width: 100vw !important;
+        height: 100dvh !important;
+        background: #000 !important;
+
+        /* PADDING: 
+           110px Arriba (Header)
+           20px Lados
+           150px Abajo (Footer + Espacio extra)
+        */
+        padding: 110px 20px 150px !important;
+
+        overflow-y: auto !important;
+        overflow-x: hidden !important;
+        box-sizing: border-box !important;
+    }
+
+    .rp-types__container {
+        display: block !important;
+        height: auto !important;
+        margin: 0 !important;
+    }
+
+    /* 3. TÍTULO PRINCIPAL */
+    .rp-types__title {
+        font-size: 32px !important;
+        margin-bottom: 30px !important;
+        line-height: 1.1 !important;
+    }
+
+    /* 4. GRID EN UNA COLUMNA */
+    .rp-types__grid {
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 30px !important;
+        width: 100% !important;
+    }
+
+    /* --- COLUMNA IZQUIERDA (Textos) --- */
+    .rp-types__left {
+        width: 100% !important;
+        padding: 0 !important;
+        gap: 20px !important;
+    }
+
+    /* Subtítulo "Cuantificación de Uso:" */
+    .rp-text-block h3 {
+        font-size: 22px !important;
+        margin-bottom: 20px !important;
+    }
+
+    .rp-types__desc {
+        font-size: 14px !important;
+        line-height: 1.5 !important;
+        color: #d1d1d1 !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        margin-bottom: 20px !important;
+        /* Espacio entre párrafos */
+    }
+
+    /* --- COLUMNA DERECHA (Ilustración) --- */
+    .rp-types__right {
+        width: 100% !important;
+        margin-top: 20px !important;
+        /* Margen positivo */
+        align-items: center !important;
+        margin-left: 0 !important;
+    }
+
+    .rp-types__collage-container {
+        width: 100% !important;
+        display: flex !important;
+        justify-content: center !important;
+    }
+
+    .rp-types__img {
+        width: auto !important;
+        max-width: 100% !important;
+        height: auto !important;
+        max-height: 250px !important;
+        /* Altura controlada */
+        object-fit: contain !important;
+    }
+
+    /* GAMA DE COLOR */
+    .rp-types__gamut {
+        margin-top: 20px !important;
+        margin-right: 0 !important;
+        align-items: center !important;
+        width: 100% !important;
+    }
+
+    .rp-types__label {
+        text-align: center !important;
+        margin-bottom: 10px !important;
+        font-size: 10px !important;
+    }
+
+    .rp-types__bars {
+        justify-content: center !important;
+    }
+
+    .rp-types__bars span {
+        width: 35px !important;
+        height: 10px !important;
+    }
+
+    /* Footer */
+    .rp-types__footer {
+        position: relative !important;
+        margin-top: 40px !important;
+        justify-content: center !important;
+        bottom: auto !important;
+        left: auto !important;
+        right: auto !important;
+        padding-top: 10px !important;
+        border-top: 1px solid rgba(255, 255, 255, 0.1) !important;
+    }
+}

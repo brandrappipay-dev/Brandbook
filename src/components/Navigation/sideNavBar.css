@@ -1,0 +1,193 @@
+/* sideNavBar.css */
+
+/* --- SIDEBAR --- */
+.rp-sidenav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 100vh;
+  width: 280px;
+  z-index: 1000;
+  transform: translateX(-100%); 
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  background: rgba(10, 10, 10, 0.9); /* Un poco más oscuro */
+  backdrop-filter: blur(20px);
+  border-right: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 80px 24px 40px;
+  color: #fff;
+  font-family: 'SequelSans', sans-serif;
+}
+
+.rp-sidenav--visible {
+  transform: translateX(0);
+}
+
+.rp-sidenav__close-btn {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  background: none;
+  border: none;
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 24px;
+  cursor: pointer;
+  padding: 5px;
+  transition: color 0.3s;
+}
+.rp-sidenav__close-btn:hover { color: #fff; }
+
+.rp-sidenav__header-btn {
+  background: none;
+  border: none;
+  font-family: inherit;
+  color: #fff;
+  font-size: 20px;
+  font-weight: 700;
+  text-transform: none;
+  letter-spacing: -0.5px;
+  margin-bottom: 32px;
+  padding: 0;
+  cursor: pointer;
+  width: 100%;
+  text-align: left;
+  border-bottom: 1px solid rgba(255,255,255,0.2);
+  padding-bottom: 15px;
+  transition: opacity 0.3s;
+}
+.rp-sidenav__header-btn:hover { opacity: 0.7; }
+
+.rp-sidenav__list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* --- NUEVO: FILA DEL MENÚ PRINCIPAL --- */
+.rp-sidenav__row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  padding: 8px 0;
+  color: #ccc;
+  transition: color 0.3s;
+}
+
+/* Estado activo (cuando la sección está abierta o seleccionada) */
+.rp-sidenav__row.active {
+  color: #fff;
+}
+
+/* El texto del nombre (Clickeable para ir) */
+.rp-sidenav__text {
+  font-size: 16px;
+  font-weight: 500;
+  cursor: pointer;
+  flex-grow: 1; /* Ocupa todo el espacio posible */
+}
+.rp-sidenav__text:hover {
+  color: #fff;
+}
+
+/* El botón de la flecha (Clickeable solo para abrir/cerrar) */
+.rp-sidenav__arrow-btn {
+  background: none;
+  border: none;
+  color: inherit; /* Hereda el color del padre (gris o blanco) */
+  cursor: pointer;
+  padding: 5px 10px; /* Area de click más generosa */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.rp-sidenav__arrow-btn:hover {
+  color: #fff;
+  background: rgba(255,255,255,0.05);
+  border-radius: 4px;
+}
+
+.rp-arrow {
+  font-size: 10px;
+  transition: transform 0.3s ease;
+}
+
+/* Rotar flecha si el padre (.rp-sidenav__row) tiene la clase .active */
+.rp-sidenav__row.active .rp-arrow {
+  transform: rotate(180deg);
+}
+
+/* --- SUBMENU --- */
+.rp-sidenav__submenu {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition: all 0.4s ease;
+  padding-left: 12px;
+  border-left: 1px solid rgba(255, 255, 255, 0.1);
+  margin-left: 4px;
+}
+
+.rp-sidenav__submenu.open {
+  max-height: 700px; /* Aumentado por si hay muchos items */
+  opacity: 1;
+  margin-top: 8px;
+  padding-bottom: 8px;
+}
+
+.rp-sidenav__btn-sub {
+  background: none;
+  border: none;
+  color: rgba(255, 255, 255, 0.5);
+  font-family: inherit;
+  font-size: 14px;
+  text-align: left;
+  cursor: pointer;
+  padding: 6px 0;
+  transition: all 0.2s;
+}
+
+.rp-sidenav__btn-sub:hover {
+  color: #fff;
+  transform: translateX(5px);
+}
+
+/* --- HAMBURGUESA FLOTANTE --- */
+.rp-menu-toggle {
+  position: fixed;
+  top: 22px;
+  left: 10px;
+  z-index: 900;
+  background: rgba(0,0,0,0.5);
+  backdrop-filter: blur(5px);
+  border: 1px solid rgba(255,255,255,0.2);
+  color: #fff;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  font-size: 15px;
+  transition: all 0.3s ease;
+  opacity: 0;
+  transform: scale(0.8);
+  pointer-events: none;
+}
+
+.rp-menu-toggle.visible {
+  opacity: 1;
+  transform: scale(1);
+  pointer-events: all;
+}
+
+.rp-menu-toggle:hover {
+  background: #fff;
+  color: #000;
+}

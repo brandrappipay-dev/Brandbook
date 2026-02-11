@@ -1,0 +1,194 @@
+/* stickersAccount.css */
+
+.rp-stick-acc {
+    position: relative;
+    height: 100%;
+    width: 100%;
+    background: #f4f4f4; /* Fondo Claro */
+    color: #000; /* Texto Negro */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 0 5vw;
+    font-family: 'SequelSans', sans-serif;
+    overflow: hidden;
+}
+
+/* Globales */
+.rp-stick-acc__strip {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 14px;
+    height: 100%;
+    background: linear-gradient(to bottom, #eac5ff 0%, #6168db 100%);
+    z-index: 20;
+    pointer-events: none;
+}
+
+.rp-stick-acc__bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.8;
+    z-index: 1;
+    pointer-events: none;
+}
+
+/* Header */
+.rp-stick-acc__header {
+    position: absolute;
+    top: 4vh;
+    right: 5vw;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    z-index: 10;
+}
+
+.rp-stick-acc__pill {
+    border: 1px solid rgba(0, 0, 0, 0.5);
+    color: #000;
+    border-radius: 100px;
+    padding: 10px 24px;
+    font-size: 14px;
+    font-weight: 500;
+    white-space: nowrap;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    box-sizing: border-box;
+}
+
+.rp-stick-acc__arrow-circle {
+    width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+}
+
+.rp-stick-acc__arrow-circle img {
+    width: 100%;
+    height: auto;
+}
+
+/* Container */
+.rp-stick-acc__container {
+    position: relative;
+    z-index: 10;
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+    height: auto;
+    min-height: 70vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center; /* Centrar todo */
+    justify-content: center;
+}
+
+/* Títulos */
+.rp-stick-acc__titles {
+    text-align: center;
+    margin-bottom: 60px;
+    max-width: 800px;
+}
+
+.rp-stick-acc__title {
+    font-size: clamp(50px, 7vw, 100px);
+    font-weight: 500;
+    margin: 0 0 20px 0;
+    letter-spacing: -2px;
+    color: #000;
+    line-height: 1;
+}
+
+.rp-stick-acc__desc {
+    font-size: 24px;
+    color: #000;
+    line-height: 1.4;
+    font-weight: 400;
+}
+
+/* ROW DE STICKERS */
+.rp-stick-acc__row {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    gap: 30px;
+    width: 100%;
+    flex-wrap: wrap; /* Para que bajen si no caben */
+}
+
+.rp-stick-acc__item {
+    width: 250px; /* Tamaño base del sticker */
+    height: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.rp-stick-acc__item img {
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+    /* Pequeña animación hover opcional */
+    transition: transform 0.3s ease;
+}
+
+.rp-stick-acc__item img:hover {
+    transform: scale(1.05) rotate(3deg);
+}
+
+/* Footer */
+.rp-stick-acc__footer {
+    position: absolute;
+    bottom: 4vh;
+    left: 5vw;
+    right: 8vw;
+    border-top: 1px solid rgba(0, 0, 0, 0.1);
+    padding-top: 2vh;
+    display: flex;
+    justify-content: flex-end;
+    gap: 40px;
+    color: rgba(0, 0, 0, 0.5);
+    font-size: 12px;
+    z-index: 10;
+}
+
+/* --- RESPONSIVE --- */
+@media (max-width: 900px) {
+    .rp-stick-acc {
+        display: block !important;
+        height: 100dvh !important;
+        padding: 110px 20px 100px !important;
+        overflow-y: auto !important;
+    }
+    .rp-stick-acc__strip {
+  width: 6px !important;
+        right: 0 !important;
+    
+}
+    
+    .rp-stick-acc__header { top: 20px !important; right: 20px !important; }
+    .rp-stick-acc__pill { height: 36px !important; font-size: 12px !important; }
+    
+    .rp-stick-acc__titles { margin-bottom: 40px !important; }
+    .rp-stick-acc__title { font-size: 36px !important; margin-bottom: 10px !important; }
+    .rp-stick-acc__desc { font-size: 14px !important; padding: 0 10px !important; }
+
+    /* Grid de stickers en móvil (2x2) */
+    .rp-stick-acc__row {
+        gap: 20px !important;
+    }
+    .rp-stick-acc__item {
+        width: 42% !important; /* Dos por fila */
+    }
+
+    .rp-stick-acc__footer { position: relative !important; margin-top: 40px !important; }
+}

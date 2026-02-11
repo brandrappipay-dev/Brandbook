@@ -1,0 +1,309 @@
+/* 02_legalsFormatsAccount.css */
+
+.rp-leg-fmt-acc {
+    position: relative;
+    height: 100%;
+    width: 100%;
+    background: #f4f4f4; /* Fondo Claro */
+    color: #000;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 0 5vw;
+    font-family: 'SequelSans', sans-serif;
+    overflow: hidden;
+}
+
+/* Globales */
+.rp-leg-fmt-acc__strip {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 14px;
+    height: 100%;
+    background: linear-gradient(to bottom, #eac5ff 0%, #6168db 100%);
+    z-index: 20;
+    pointer-events: none;
+}
+
+.rp-leg-fmt-acc__bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.8;
+    z-index: 1;
+    pointer-events: none;
+}
+
+/* Header */
+.rp-leg-fmt-acc__header {
+    position: absolute;
+    top: 4vh;
+    right: 5vw;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    z-index: 10;
+}
+
+.rp-leg-fmt-acc__pill {
+    border: 1px solid rgba(0, 0, 0, 0.3);
+    background: #fff;
+    color: #000;
+    border-radius: 100px;
+    padding: 10px 24px;
+    font-size: 14px;
+    font-weight: 500;
+    white-space: nowrap;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    box-sizing: border-box;
+    letter-spacing: -0.6px;
+}
+
+.rp-leg-fmt-acc__arrow-circle {
+    width: 44px;
+    height: 44px;
+    border: 1px solid rgba(0, 0, 0, 0.3);
+    border-radius: 50%;
+    background: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+}
+
+.rp-leg-fmt-acc__arrow-circle img {
+    width: 16px;
+    height: 16px;
+    transform: rotate(45deg);
+}
+
+/* Contenido Principal */
+.rp-leg-fmt-acc__container {
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+    height: auto;
+    min-height: 80vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+/* Título Pequeño */
+.rp-leg-fmt-acc__title {
+    font-size: clamp(20px, 2vw, 24px); /* Tamaño breadcrumb */
+    font-weight: 500;
+    margin: 0 0 40px 0;
+    letter-spacing: -0.5px;
+    color: #000;
+    text-transform: capitalize;
+}
+
+/* Grid */
+.rp-leg-fmt-acc__grid {
+    display: grid;
+    grid-template-columns: 0.45fr 0.55fr;
+    gap: 8vw;
+    align-items: start;
+}
+
+/* Columna Izquierda */
+.rp-leg-fmt-acc__left {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.rp-leg-fmt-acc__subtitle {
+    font-size: 48px; /* Título grande */
+    font-weight: 500;
+    line-height: 1;
+    margin-bottom: 0px;
+    letter-spacing: -2px;
+    color: #000;
+}
+
+.rp-leg-fmt-acc__desc {
+    font-size: 20px;
+    line-height: 1.5;
+    color: #000;
+    margin: 0;
+    letter-spacing: -0.8px;
+}
+
+/* Columna Derecha (Cápsulas) */
+.rp-leg-fmt-acc__right {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+    padding-top: 20px;
+}
+
+.rp-leg-fmt-acc__right-title {
+    font-size: 24px;
+    font-weight: 400;
+    margin: 0 0 10px 0;
+    color: #000;
+    letter-spacing: -0.8px;
+}
+
+/* Fila de píldoras */
+.rp-leg-fmt-acc__row {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    width: 100%;
+}
+
+/* Estilos de las cápsulas (Gris sobre blanco) */
+.rp-leg-fmt-acc__capsule {
+    background-color: #dcdcdc; /* Gris medio de la referencia */
+    color: #000;
+    border-radius: 50px;
+    padding: 15px 30px;
+    font-size: 28px;
+    font-weight: 400;
+    display: flex;
+    align-items: center;
+    letter-spacing: -1px;
+}
+
+.rp-leg-fmt-acc__capsule--long {
+    flex: 2;
+}
+
+.rp-leg-fmt-acc__capsule--short {
+    flex: 1;
+    justify-content: center;
+    white-space: nowrap;
+}
+
+/* Texto pequeño debajo */
+.rp-leg-fmt-acc__caption {
+    font-size: 14px;
+    color: #666; /* Gris oscuro para texto legal */
+    margin-top: 10px;
+    display: block;
+    letter-spacing: -0.4px;
+}
+
+/* Footer */
+.rp-leg-fmt-acc__footer {
+    position: absolute;
+    bottom: 4vh;
+    left: 5vw;
+    right: 8vw;
+    border-top: 1px solid rgba(0, 0, 0, 0.1);
+    padding-top: 2vh;
+    display: flex;
+    justify-content: flex-end;
+    gap: 40px;
+    color: rgba(0, 0, 0, 0.5);
+    font-size: 12px;
+    z-index: 10;
+}
+
+/* --- RESPONSIVE MOBILE --- */
+@media (max-width: 900px) {
+
+    .rp-leg-fmt-acc__strip { width: 6px !important; right: 0 !important; }
+
+    /* CONTENEDOR VENTANA (Scroll Activado) */
+    .rp-leg-fmt-acc {
+        display: block !important;
+        width: 100vw !important;
+        height: 100dvh !important;
+        background: #f4f4f4 !important;
+        padding: 110px 20px 150px !important;
+        overflow-y: hidden !important; /* En esta sección no suele hacer falta scroll largo */
+        overflow-x: hidden !important;
+        box-sizing: border-box !important;
+    }
+
+    .rp-leg-fmt-acc__container {
+        display: block !important;
+        height: auto !important;
+        margin: 0 !important;
+    }
+
+    /* HEADER */
+    .rp-leg-fmt-acc__header {
+        top: 20px !important;
+        right: 20px !important;
+        gap: 10px !important;
+    }
+    .rp-leg-fmt-acc__pill { height: 36px !important; padding: 0 16px !important; font-size: 12px !important;}
+    .rp-leg-fmt-acc__arrow-circle { width: 36px !important; height: 36px !important; }
+
+    /* TÍTULO PEQUEÑO */
+    .rp-leg-fmt-acc__title {
+        font-size: 16px !important;
+        margin-bottom: 20px !important;
+        margin-top: 10px !important;
+        opacity: 0.7 !important;
+    }
+
+    /* GRID */
+    .rp-leg-fmt-acc__grid {
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 30px !important;
+        width: 100% !important;
+    }
+
+    /* COLUMNA TEXTO */
+    .rp-leg-fmt-acc__left {
+        width: 100% !important;
+        gap: 20px !important;
+    }
+
+    .rp-leg-fmt-acc__subtitle {
+        font-size: 32px !important;
+    }
+
+    .rp-leg-fmt-acc__desc {
+        font-size: 14px !important;
+        color: #333 !important;
+    }
+
+    /* COLUMNA CÁPSULAS */
+    .rp-leg-fmt-acc__right {
+        width: 100% !important;
+        padding-top: 0 !important;
+        gap: 20px !important;
+    }
+
+    .rp-leg-fmt-acc__right-title {
+        font-size: 20px !important;
+    }
+
+    .rp-leg-fmt-acc__row {
+        flex-direction: column !important;
+        gap: 10px !important;
+    }
+
+    .rp-leg-fmt-acc__capsule {
+        width: 100% !important;
+        justify-content: center !important;
+        font-size: 18px !important;
+        padding: 12px 20px !important;
+    }
+
+    .rp-leg-fmt-acc__caption {
+        font-size: 10px !important;
+    }
+
+    .rp-leg-fmt-acc__footer {
+        position: relative !important;
+        margin-top: 40px !important;
+        justify-content: center !important;
+        padding-top: 20px !important;
+        border-top: 1px solid rgba(0,0,0,0.1) !important;
+    }
+}

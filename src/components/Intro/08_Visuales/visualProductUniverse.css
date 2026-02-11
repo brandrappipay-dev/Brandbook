@@ -1,0 +1,118 @@
+/* visualProductUniverse.css */
+
+/* --- CONTENEDOR PRINCIPAL --- */
+.rp-universe {
+    position: relative;
+    height: 100%;
+    width: 100%;
+    background: #000;
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 0 5vw;
+    font-family: 'SequelSans', sans-serif;
+    overflow: hidden;
+}
+
+/* Franja lateral */
+.rp-universe__strip {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 14px;
+    height: 100%;
+    background: linear-gradient(to bottom, #eac5ff 0%, #6168db 100%);
+    z-index: 20;
+    pointer-events: none;
+}
+
+/* Header (Píldora sola en esta ocasión según la imagen) */
+.rp-universe__header {
+   position: absolute;
+    top: 4vh;
+    right: 5vw;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    z-index: 10;
+}
+
+.rp-universe__pill {
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    border-radius: 100px;
+    padding: 8px 24px;
+    font-size: 14px;
+    font-weight: 400;
+}
+.rp-universe__arrow-circle {
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.rp-universe__arrow-circle img {
+    width: 100%;
+    height: auto;
+}
+/* Footer (Ojo: Cambiamos el número a 02) */
+.rp-universe__footer {
+    position: absolute;
+    bottom: 4vh;
+    left: 5vw;
+    right: 8vw;
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+    padding-top: 2vh;
+    display: flex;
+    justify-content: flex-end;
+    gap: 40px;
+    color: rgba(255, 255, 255, 0.5);
+    font-size: 12px;
+}
+
+/* --- CONTENIDO CENTRAL --- */
+.rp-universe__container {
+    width: 100%;
+    max-width: 1300px;
+    margin: 0 auto; /* Centrado horizontal */
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start; /* Alineación del texto a la izquierda */
+    gap: 40px;
+}
+
+/* Título Gigante */
+.rp-universe__title {
+    font-size: clamp(50px, 7vw, 100px); /* Tamaño responsive grande */
+    font-weight: 500; /* Medium/Bold */
+    line-height: 0.9; /* Interlineado bien apretado (Tight) */
+    letter-spacing: -2px; /* Tracking negativo */
+    margin: 0;
+    max-width: 900px;
+}
+
+/* Párrafo descriptivo */
+.rp-universe__desc {
+    font-size: 22px;
+    line-height: 1.4;
+    color: #e0e0e0;
+    font-weight: 300;
+    max-width: 850px; /* Limitamos el ancho para lectura cómoda */
+    margin: 0;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .rp-universe__title {
+        font-size: 42px;
+    }
+    .rp-universe__desc {
+        font-size: 16px;
+    }
+    .rp-universe__strip  {
+    height: 100% !important;
+    width: 6px !important;
+    right: 0 !important;
+  }
+}

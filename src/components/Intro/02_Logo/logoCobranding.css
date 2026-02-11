@@ -1,0 +1,183 @@
+.rp-cobranding {
+  position: relative;
+  height: 100%;
+  width: 100%;
+  background: #000;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 0 5vw;
+  font-family: 'SequelSans', sans-serif;
+  overflow: hidden;
+}
+
+/* Globales */
+.rp-cobranding__strip {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 14px;
+  height: 100%;
+  background: linear-gradient(to bottom, #eac5ff 0%, #6168db 100%);
+  z-index: 20;
+  pointer-events: none;
+}
+
+.rp-cobranding__tag {
+  position: absolute;
+  top: 4vh;
+  right: 5vw;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: 100px;
+  padding: 8px 24px;
+  font-size: 14px;
+  font-weight: 400;
+  z-index: 10;
+}
+
+/* Container */
+.rp-cobranding__container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  height: 100%; /* Ocupa altura completa */
+}
+
+/* Textos */
+.rp-cobranding__section-title {
+  font-size: 20px;
+  font-weight: 500;
+  margin: 0 0 2vh 0;
+  color: #fff;
+}
+
+.rp-cobranding__title {
+  font-size: clamp(40px, 5vw, 64px);
+  font-weight: 500;
+  margin: 0 0 3vh 0;
+  line-height: 1;
+}
+
+.rp-cobranding__desc {
+  font-size: clamp(16px, 1.2vw, 20px);
+  line-height: 1.5;
+  color: #e0e0e0;
+  max-width: 800px;
+  margin-bottom: 6vh;
+}
+
+/* Imagen Diagrama */
+.rp-cobranding__image-wrapper {
+  width: 100%;
+  display: flex;
+  justify-content: flex-start;
+}
+
+.rp-cobranding__image-wrapper img {
+  width: 100%;
+  max-width: 1000px; /* Control de ancho máximo */
+  height: auto;
+  object-fit: contain;
+}
+
+/* Footer */
+.rp-cobranding__footer {
+  position: absolute;
+  bottom: 4vh;
+  left: 5vw;
+  right: 8vw;
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+  padding-top: 2vh;
+  display: flex;
+  justify-content: flex-end;
+  gap: 40px;
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 12px;
+}
+
+/* --- RESPONSIVE FIX: COBRANDING --- */
+@media (max-width: 900px) {
+
+    /* 1. Franja lateral delgada */
+    .rp-cobranding__strip {
+        width: 6px !important;
+        right: 0 !important;
+    }
+
+    /* 2. CONTENEDOR VENTANA (Scroll + Aire) */
+    .rp-cobranding {
+        display: block !important;
+        width: 100vw !important;
+        height: 100dvh !important; /* Alto dinámico */
+        background: #000 !important;
+        
+        /* PADDING:
+           110px Arriba: Para librar el botón de menú y el tag
+           20px Lados: Margen seguro
+           120px Abajo: Para que el footer no tape la imagen al final
+        */
+        padding: 110px 20px 120px !important;
+        
+        overflow-y: auto !important;
+        overflow-x: hidden !important;
+        box-sizing: border-box !important;
+    }
+
+    .rp-cobranding__container {
+        display: block !important;
+        height: auto !important;
+        margin: 0 !important;
+        justify-content: flex-start !important;
+    }
+
+    /* 3. TEXTOS (Más legibles y espaciados) */
+    .rp-cobranding__section-title {
+        font-size: 16px !important;
+        margin-bottom: 10px !important;
+        opacity: 0.7 !important;
+    }
+
+    .rp-cobranding__title {
+        font-size: 36px !important; /* Título grande */
+        margin-bottom: 20px !important;
+        line-height: 1.1 !important;
+        width: 100% !important;
+    }
+
+    .rp-cobranding__desc {
+        font-size: 16px !important; /* Lectura cómoda */
+        line-height: 1.5 !important;
+        color: #e0e0e0 !important;
+        margin-bottom: 40px !important; /* Separación rica con la imagen */
+        max-width: 100% !important;
+    }
+
+    /* 4. IMAGEN (Aprovechar el ancho) */
+    .rp-cobranding__image-wrapper {
+        width: 100% !important;
+        display: flex !important;
+        justify-content: center !important;
+        margin-bottom: 20px !important;
+    }
+
+    .rp-cobranding__image-wrapper img {
+        width: 100% !important; /* Que ocupe todo el ancho posible */
+        height: auto !important;
+        object-fit: contain !important;
+    }
+
+    /* Footer */
+    .rp-cobranding__footer {
+        position: relative !important;
+        margin-top: 40px !important;
+        padding-top: 20px !important;
+        justify-content: center !important;
+        bottom: auto !important;
+        left: auto !important;
+        right: auto !important;
+    }
+}

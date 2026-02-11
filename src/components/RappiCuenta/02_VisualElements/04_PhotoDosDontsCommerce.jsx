@@ -1,0 +1,97 @@
+// Reutilizamos el mismo CSS porque el diseño es idéntico
+import "./03_VisualDosDontsRC.css";
+
+// Assets generales
+import arrowSmall from "../../../assets/imgs/FlechaNegra.svg";
+import bgShadow from "../../../assets/imgs/Fondo_Ventana.png";
+
+
+import dontImg1 from "../../../assets/imgs/RappiCuenta/Comercio_Dont_1.png"; 
+import dontImg2 from "../../../assets/imgs/RappiCuenta/Comercio_Dont_2.png"; 
+import doImg1 from "../../../assets/imgs/RappiCuenta/Comercio_Do_1.png";     
+import doImg2 from "../../../assets/imgs/RappiCuenta/Comercio_Do_2.png";     
+
+export default function PhotoDosDontsCommerce() {
+  return (
+    <section className="rp-pdd-acc" id="photo-dos-donts-commerce">
+      
+      {/* Franja lateral */}
+      <div className="rp-pdd-acc__strip" />
+      
+      {/* Fondo Sombra */}
+      <img src={bgShadow} alt="" className="rp-pdd-acc__bg" />
+
+      {/* HEADER */}
+      <div className="rp-pdd-acc__header">
+        <div className="rp-pdd-acc__pill">
+          02 Producto RappiCuenta
+        </div>
+        <div className="rp-pdd-acc__arrow-circle">
+          <img src={arrowSmall} alt="Arrow" />
+        </div>
+      </div>
+
+      <div className="rp-pdd-acc__container">
+        
+        {/* Título Principal */}
+        <h2 className="rp-pdd-acc__title">Fotografía</h2>
+
+        {/* FILA DE SUBTÍTULOS */}
+        <div className="rp-pdd-acc__sub-row">
+            <h3 className="rp-pdd-acc__subtitle">Do's y Don'ts</h3>
+            
+            {/* TEXTO ESPECÍFICO DE ESTA SECCIÓN */}
+            <span className="rp-pdd-acc__category">
+                RappiCuenta Persona Natural <span className="rp-text-highlight">con comercio</span>
+            </span>
+        </div>
+
+        {/* --- GRID DO'S & DON'TS --- */}
+        <div className="rp-pdd-acc__grid">
+          
+          {/* COLUMNA DON'T */}
+          <div className="rp-pdd-col">
+            <div className="rp-badge rp-badge--dont">DON'T</div>
+            
+            <div className="rp-pdd-list">
+              <div className="rp-pdd-item">
+                <img src={dontImg1} alt="Incorrecto" className="rp-pdd-img" />
+                <div className="rp-icon-cross">✕</div>
+              </div>
+
+              <div className="rp-pdd-item">
+                <img src={dontImg2} alt="Incorrecto" className="rp-pdd-img" />
+                <div className="rp-icon-cross">✕</div>
+              </div>
+            </div>
+          </div>
+
+          {/* COLUMNA DO */}
+          <div className="rp-pdd-col">
+            <div className="rp-badge rp-badge--do">DO</div>
+            
+            <div className="rp-pdd-list">
+              <div className="rp-pdd-item">
+                <img src={doImg1} alt="Correcto" className="rp-pdd-img" />
+                <div className="rp-icon-check">✓</div>
+              </div>
+
+              <div className="rp-pdd-item">
+                <img src={doImg2} alt="Correcto" className="rp-pdd-img" />
+                <div className="rp-icon-check">✓</div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+      {/* Footer */}
+      <div className="rp-pdd-acc__footer">
+        <span>Brand Style Guide RappiPay</span>
+        <span>02</span>
+      </div>
+    </section>
+  );
+}

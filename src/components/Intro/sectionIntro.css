@@ -1,0 +1,142 @@
+/* sectionIntro.css */
+
+.rp-section-intro {
+  position: relative;
+  height: 100%;
+  width: 100%;
+  background: #000;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 0 5vw;
+  font-family: 'SequelSans', sans-serif;
+  overflow: hidden;
+}
+
+.rp-section-intro__strip {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 14px;
+  height: 100%;
+  background: linear-gradient(to bottom, #eac5ff 0%, #6168db 100%);
+  z-index: 20;
+  pointer-events: none;
+}
+
+.rp-section-intro__container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px; 
+  margin-top: -50px; 
+}
+
+/* Header (Píldora + Flecha) */
+.rp-intro-header {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  opacity: 0;
+  transform: translateY(-20px);
+  transition: opacity 0.8s, transform 0.8s;
+}
+
+.animate-trigger .rp-intro-header {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.rp-intro-pill {
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  border-radius: 100px;
+  padding: 10px 30px; 
+  font-size: 24px;
+  font-weight: 400;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+}
+
+.rp-intro-arrow-circle {
+  width: 54px;
+  height: 54px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.rp-intro-arrow-circle img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* --- TÍTULO (PC AJUSTADO PARA QUE NO SEA ENORME) --- */
+.rp-intro-title {
+  margin: 0;
+  /* Reducido de 180px a 110px para escritorio */
+  font-size: clamp(40px, 8vw, 110px); 
+  font-weight: 500;
+  letter-spacing: -0.04em;
+  line-height: 1.1;
+  text-align: center;
+  width: 100%;
+}
+
+.rp-intro-text-wrapper {
+  display: flex;
+  flex-wrap: wrap; 
+  justify-content: center;
+  overflow: hidden;
+  padding-bottom: 0.2em;
+}
+
+/* --- FIX DE PALABRAS PARA CELULAR --- */
+.rp-intro-word {
+  display: inline-block;
+  white-space: nowrap; /* Evita que la palabra se rompa (Ej: Iconogra-fía) */
+}
+
+.rp-intro-letter {
+  display: inline-block;
+  opacity: 0; 
+  transform: translateY(100%);
+}
+
+.animate-trigger .rp-intro-letter {
+  animation: slideUpLetter 0.8s cubic-bezier(0.2, 1, 0.3, 1) forwards;
+}
+
+@keyframes slideUpLetter {
+  from { opacity: 0; transform: translateY(80px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* --- RESPONSIVE CELULAR --- */
+@media (max-width: 768px) {
+  .rp-intro-title {
+    /* Ajustado para que quepa bien el texto en vertical */
+    font-size: 13vw; 
+    line-height: 1.05;
+  }
+
+  .rp-intro-pill {
+    font-size: 18px;
+    padding: 8px 20px;
+  }
+
+  .rp-intro-arrow-circle {
+    width: 40px;
+    height: 40px;
+  }
+
+  .rp-section-intro__strip {
+    width: 6px;
+  }
+  
+  .rp-intro-header {
+    margin-bottom: 10px;
+  }
+}

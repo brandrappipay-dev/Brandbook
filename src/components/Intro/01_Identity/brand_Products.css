@@ -1,0 +1,244 @@
+.rp-products {
+  position: relative;
+  height: 100%;
+  width: 100%;
+  background: #000;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 0 5vw;
+  font-family: 'SequelSans', sans-serif;
+  overflow: hidden;
+}
+
+/* --- Globales --- */
+.rp-products__strip {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 14px;
+  height: 100%;
+  background: linear-gradient(to bottom, #eac5ff 0%, #6168db 100%);
+  z-index: 20;
+  pointer-events: none;
+}
+
+.rp-products__tag {
+  position: absolute;
+  top: 4vh;
+  right: 5vw;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: 100px;
+  padding: 8px 24px;
+  font-size: 14px;
+  font-weight: 400;
+  z-index: 10;
+}
+
+/* --- Container --- */
+.rp-products__container {
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+  height: 80vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.rp-products__title {
+  text-align: center;
+    font-size: clamp(32px, 4vw, 56px);
+  font-weight: 500;
+  margin-bottom: 3vh;
+  line-height: 1;
+}
+
+/* --- Grid --- */
+.rp-products__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr; /* 2 Columnas */
+  gap: 40px 30px; /* Gap vertical grande para que los badges no choquen */
+  padding-left: 25px; 
+  padding-top: 20px;
+}
+
+/* --- TARJETAS --- */
+.rp-prod-card {
+  position: relative;
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  border-radius: 20px;
+  padding: 35px 30px 30px 50px; 
+  background: transparent;
+  display: flex;
+  align-items: center;
+}
+
+/* Clase para la tarjeta de abajo que ocupa todo el ancho */
+.rp-prod-card--full {
+  grid-column: 1 / -1; /* Span de columna 1 al final */
+  max-width: 800px; /* Limitamos ancho para que no sea eterna */
+  justify-self: center; /* Centrada */
+  width: 100%;
+}
+
+/* --- Badges (Lo importante) --- */
+
+/* 1. Título (Píldora Arriba) */
+.rp-prod-card__title-badge {
+  position: absolute;
+  top: 0;
+  left: 40px; /* Alineado con el inicio del texto */
+  transform: translateY(-50%); /* Lo sube la mitad de su altura */
+  background: #fff;
+  color: #000;
+  padding: 6px 20px;
+  border-radius: 100px;
+  font-size: 18px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* 2. Icono (Círculo Izquierda) */
+.rp-prod-card__icon-badge {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translate(-50%, -50%); /* Lo mueve mitad izquierda, mitad arriba */
+  width: 44px;
+  height: 44px;
+  background: #fff;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+}
+
+.rp-prod-card__icon-badge img {
+  width: 20px;
+  height: 20px;
+}
+
+/* Texto */
+.rp-prod-card__text {
+  margin: 0;
+  font-size: clamp(13px, 1vw, 16px);
+  line-height: 1.5;
+  color: #e0e0e0;
+}
+
+/* Footer */
+.rp-products__footer {
+  position: absolute;
+  bottom: 4vh;
+  left: 5vw;
+  right: 8vw;
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+  padding-top: 2vh;
+  display: flex;
+  justify-content: flex-end;
+  gap: 40px;
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 12px;
+}
+
+/* --- RESPONSIVE FIX: PRODUCTOS (Scroll + Badges Seguros) --- */
+@media (max-width: 900px) {
+
+    /* 1. Franja lateral delgada */
+    .rp-products__strip {
+        width: 6px !important;
+        right: 0 !important;
+    }
+
+    /* 2. CONTENEDOR VENTANA (Scroll + Aire) */
+    .rp-products {
+        display: block !important;
+        width: 100vw !important;
+        height: 100dvh !important;
+        background: #000 !important;
+        
+        /* PADDING:
+           110px Arriba: Para librar el Header
+           20px Lados: Margen básico
+           150px Abajo: Para que el footer no tape la última tarjeta
+        */
+        padding: 110px 20px 150px !important;
+        
+        overflow-y: auto !important;
+        overflow-x: hidden !important;
+        box-sizing: border-box !important;
+    }
+
+    .rp-products__container {
+        display: block !important;
+        height: auto !important;
+        margin: 0 !important;
+    }
+
+    /* 3. TÍTULO */
+    .rp-products__title {
+        font-size: 32px !important;
+        margin-bottom: 50px !important; /* Más espacio antes de la primera tarjeta */
+        line-height: 1.1 !important;
+    }
+
+    /* 4. GRID (1 Columna con espacio para los iconos laterales) */
+    .rp-products__grid {
+        display: flex !important;
+        flex-direction: column !important;
+        /* Gap vertical grande (60px) para que el badge del título no choque con la tarjeta de arriba */
+        gap: 60px !important; 
+        /* Padding izquierdo extra (25px) para que el icono circular no se corte a la izquierda */
+        padding-left: 25px !important; 
+        padding-top: 10px !important;
+        width: 100% !important;
+        box-sizing: border-box !important;
+    }
+
+    /* 5. TARJETAS */
+    .rp-prod-card {
+        width: 100% !important;
+        /* Padding interno ajustado: más espacio arriba para el texto */
+        padding: 50px 20px 30px 30px !important; 
+        margin: 0 !important;
+        box-sizing: border-box !important;
+    }
+    
+    .rp-prod-card--full {
+        width: 100% !important;
+    }
+
+    /* Badges ajustados (Títulos flotantes) */
+    .rp-prod-card__title-badge {
+        font-size: 14px !important;
+        padding: 6px 16px !important;
+        left: 20px !important; /* Ajustado para pantallas angostas */
+        top: 0 !important;
+    }
+
+    /* Iconos flotantes (Círculos) */
+    .rp-prod-card__icon-badge {
+        width: 40px !important;
+        height: 40px !important;
+        left: 0 !important; /* Se queda en el borde exacto */
+    }
+
+    /* Texto descriptivo */
+    .rp-prod-card__text {
+        font-size: 14px !important;
+        line-height: 1.5 !important;
+    }
+
+    /* Footer */
+    .rp-products__footer {
+        position: relative !important;
+        margin-top: 50px !important;
+        justify-content: center !important;
+        bottom: auto !important;
+        left: auto !important;
+        right: auto !important;
+        padding-top: 10px !important;
+    }
+}

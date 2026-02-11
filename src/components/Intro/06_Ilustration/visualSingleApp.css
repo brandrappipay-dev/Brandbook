@@ -1,0 +1,277 @@
+/* visualSingleApp.css */
+
+/* --- CONTENEDOR PRINCIPAL (Namespace único) --- */
+.rp-single {
+    position: relative;
+    height: 100%;
+    width: 100%;
+    background: #000;
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 0 5vw;
+    font-family: 'SequelSans', sans-serif;
+    overflow: hidden;
+}
+
+/* Globales */
+.rp-single__strip {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 14px;
+    height: 100%;
+    background: linear-gradient(to bottom, #eac5ff 0%, #6168db 100%);
+    z-index: 20;
+    pointer-events: none;
+}
+
+.rp-single__tag {
+    position: absolute;
+    top: 4vh;
+    right: 5vw;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    border-radius: 100px;
+    padding: 8px 24px;
+    font-size: 14px;
+    font-weight: 400;
+    z-index: 10;
+}
+
+.rp-single__footer {
+    position: absolute;
+    bottom: 4vh;
+    left: 5vw;
+    right: 8vw;
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+    padding-top: 2vh;
+    display: flex;
+    justify-content: flex-end;
+    gap: 40px;
+    color: rgba(255, 255, 255, 0.5);
+    font-size: 12px;
+}
+
+/* --- LAYOUT INTERNO --- */
+.rp-single__container {
+    width: 100%;
+    max-width: 1600px;
+    margin: 0 auto;
+    height: auto;
+    min-height: 80vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.rp-single__grid {
+    display: grid;
+    grid-template-columns: 0.55fr 0.45fr;
+    gap: 4vw;
+    align-items: center;
+    /* Centrado verticalmente */
+}
+
+/* --- COLUMNA IZQUIERDA (IMAGEN) --- */
+.rp-single__left {
+    display: flex;
+    justify-content: flex-start;
+    /* Alineada a la izquierda */
+    position: relative;
+    /* Margen negativo opcional si quieres que la imagen se salga un poco por la izquierda */
+    margin-left: -5vw;
+}
+
+.rp-single__img {
+    width: 100%;
+    margin-top: 70px;
+    overflow: hidden;
+    max-width: none;
+    height: auto;
+    display: block;
+}
+
+/* --- COLUMNA DERECHA (TEXTO) --- */
+.rp-single__right {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    padding-left: 2vw;
+}
+
+/* La píldora grande "RappiPay" */
+.rp-single__brand-pill {
+    border: 1px solid #fff;
+    border-radius: 100px;
+    padding: 10px 30px;
+    font-size: 32px;
+    /* Tamaño grande */
+    font-weight: 400;
+    letter-spacing: -0.5px;
+    margin-bottom: 40px;
+    display: inline-block;
+}
+
+/* El título gigante */
+.rp-single__title {
+    font-size: clamp(50px, 6vw, 100px);
+    font-weight: 500;
+    line-height: 0.95;
+    letter-spacing: -2px;
+    margin: 0;
+    color: #fff;
+}
+
+/* Ajuste para la línea que tiene la flecha */
+.rp-single__arrow-line {
+    display: flex;
+    align-items: flex-start;
+    /* Alinea flecha con la parte superior de la letra */
+    gap: 15px;
+}
+
+/* La flecha SVG */
+.rp-single__arrow-icon {
+    width: clamp(40px, 5vw, 80px);
+    /* Tamaño responsivo */
+    height: auto;
+    stroke-width: 1.5px;
+    margin-top: 10px;
+    /* Ajuste fino para alinear con el texto */
+}
+/* --- RESPONSIVE FIX: UNA SOLA APP (Ajuste Fino) --- */
+@media (max-width: 900px) {
+
+    /* 1. Franja lateral */
+    .rp-single__strip {
+        width: 6px !important;
+        right: 0 !important;
+    }
+
+    /* 2. CONTENEDOR PRINCIPAL (Sin Scroll, solo ajuste) */
+    .rp-single {
+        padding: 100px 20px 0 !important; /* 100px arriba para bajar el título */
+        justify-content: flex-start !important; /* Alineamos arriba para controlar el orden */
+        display: flex !important;
+        flex-direction: column !important;
+        height: 100dvh !important;
+        overflow: hidden !important; /* Mantenemos sin scroll */
+    }
+
+    .rp-single__container {
+        justify-content: flex-start !important;
+        height: 100% !important;
+        padding-top: 30px !important;
+    }
+
+    /* 3. GRID (Columna Invertida: Texto arriba, Imagen abajo) */
+    .rp-single__grid {
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 30px !important;
+        height: 100% !important;
+        width: 100% !important;
+    }
+
+    /* 4. TEXTO (Arriba) */
+    .rp-single__right {
+        order: 1 !important; /* Primero el texto */
+        align-items: center !important;
+        text-align: center !important;
+        width: 100% !important;
+        padding: 0 !important;
+        flex: 0 0 auto !important; /* Que ocupe solo lo necesario */
+    }
+
+    /* Píldora "RappiPay" */
+    .rp-single__brand-pill {
+        font-size: 24px !important; /* Un poco más pequeña */
+        padding: 8px 24px !important;
+        margin-bottom: 55px !important;
+        border-width: 1px !important;
+    }
+
+    /* Título Gigante */
+    .rp-single__title {
+        font-size: 52px !important; /* Tamaño móvil seguro */
+        line-height: 1 !important;
+        letter-spacing: -1px !important;
+    }
+
+    .rp-single__arrow-icon {
+        width: 30px !important;
+        margin-top: 5px !important;
+    }
+
+    /* 5. IMAGEN (Abajo) */
+    .rp-single__left {
+        order: 2 !important; /* Segundo la imagen */
+        width: 100% !important;
+        height: 100% !important; /* Ocupa el resto del espacio */
+        margin: 0 !important;
+        display: flex !important;
+        align-items: flex-end !important; /* Pegada al fondo */
+        justify-content: center !important;
+        overflow: visible !important;
+    }
+
+    .rp-single__img {
+        width: auto !important;
+        max-width: 100% !important;
+        height: auto !important;
+        max-height: 55vh !important; /* Que ocupe hasta la mitad de la pantalla aprox */
+        object-fit: contain !important;
+        margin-top: 0 !important;
+        margin-bottom: -10px !important; /* Un pequeño empujón para pegarla al borde */
+    }
+
+    /* Footer */
+    .rp-single__footer {
+        display: none !important; /* En esta slide a veces estorba en móvil, mejor ocultarlo o hacerlo muy sutil */
+    }
+}
+/* --- ANIMACIÓN DEL TÍTULO --- */
+
+/* Keyframes (Igual que antes) */
+@keyframes titleRevealSkew {
+    from {
+        opacity: 0;
+        transform: translateY(50px) skewY(3deg);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) skewY(0deg);
+    }
+}
+
+/* 1. Estado inicial: Invisible y sin animación activa */
+.rp-title-line {
+    display: block;
+    opacity: 0;
+    transform-origin: top left;
+}
+
+/* 2. Cuando se activa el trigger, EJECUTAMOS la animación */
+.animate-trigger .rp-title-line {
+    animation: titleRevealSkew 0.8s cubic-bezier(0.215, 0.610, 0.355, 1.000) forwards;
+}
+
+/* Retrasos escalonados (Igual que antes) */
+.rp-title-line.line-1 {
+    animation-delay: 0.1s;
+}
+
+.rp-title-line.line-2 {
+    animation-delay: 0.25s;
+}
+
+.rp-title-line.line-3 {
+    animation-delay: 0.4s;
+}
+
+.rp-title-line.line-4 {
+    animation-delay: 0.55s;
+}

@@ -1,0 +1,65 @@
+*, *::before, *::after {
+  box-sizing: border-box; 
+  margin: 0;
+  padding: 0;
+}
+
+/* 1. BOOK (Peso 300) */
+@font-face {
+  font-family: 'SequelSans';
+  src: url('https://braze-images.com/appboy/communication/assets/font_assets/files/697bb980667b940063ec9828/original.otf?1769716096') format('opentype');
+  font-weight: 300;
+  font-style: normal;
+}
+
+/* 2. ROMAN (Peso 400 - Regular) */
+@font-face {
+  font-family: 'SequelSans';
+  src: url('https://braze-images.com/appboy/communication/assets/font_assets/files/697bb98075b6bb006326956f/original.otf?1769716096') format('opentype');
+  font-weight: 400;
+  font-style: normal;
+}
+
+/* 3. MEDIUM (Peso 500) */
+@font-face {
+  font-family: 'SequelSans';
+  src: url('https://braze-images.com/appboy/communication/assets/font_assets/files/697bb980509f080063a2d3e7/original.otf?1769716096') format('opentype');
+  font-weight: 500;
+  font-style: normal;
+}
+
+/* 4. SEMIBOLD (Peso 600) */
+@font-face {
+  font-family: 'SequelSans';
+  src: url('https://braze-images.com/appboy/communication/assets/font_assets/files/697bb98026e6c800638e616f/original.otf?1769716096') format('opentype');
+  font-weight: 600;
+  font-style: normal;
+}
+
+/* 5. BOLD (Peso 700) */
+@font-face {
+  font-family: 'SequelSans';
+  src: url('https://braze-images.com/appboy/communication/assets/font_assets/files/697bb980f70e310063271646/original.otf?1769716096') format('opentype');
+  font-weight: 700;
+  font-style: normal;
+}
+
+:root {
+  font-family: 'SequelSans', sans-serif;
+  line-height: 1.5;
+  color-scheme: dark;
+  color: rgba(255, 255, 255, 0.87);
+  background-color: #000000; 
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  overflow-x: hidden; 
+}

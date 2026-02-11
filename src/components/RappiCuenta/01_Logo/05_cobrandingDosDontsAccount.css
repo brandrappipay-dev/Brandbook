@@ -1,0 +1,273 @@
+/* NAMESPACE ÚNICO: .rpcob-dd-acc */
+
+.rpcob-dd-acc {
+    position: relative;
+    height: 100%;
+    width: 100%;
+    background: #f4f4f4;
+    color: #000;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 0 5vw;
+    font-family: 'SequelSans', sans-serif;
+    overflow: hidden;
+}
+
+.rpcob-dd-acc__strip {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 14px;
+    height: 100%;
+    background: linear-gradient(to bottom, #eac5ff 0%, #6168db 100%);
+    z-index: 20;
+}
+
+.rpcob-dd-acc__bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.8;
+    z-index: 1;
+}
+
+.rpcob-dd-acc__header {
+    position: absolute;
+    top: 4vh;
+    right: 5vw;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.rpcob-dd-acc__pill {
+    border: 1px solid rgba(0, 0, 0, 0.5);
+    color: #000;
+    border-radius: 100px;
+    padding: 10px 24px;
+    font-size: 14px;
+    font-weight: 500;
+    white-space: nowrap;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    box-sizing: border-box;
+}
+
+.rpcob-dd-acc__arrow-circle {
+    width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+}
+
+.rpcob-dd-acc__arrow-circle img {
+    width: 100%;
+    height: auto;
+}
+
+.rpcob-dd-acc__container {
+    position: relative;
+    z-index: 10;
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+    height: auto;
+    min-height: 80vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.rpcob-dd-acc__title {
+    font-size: clamp(40px, 5vw, 64px);
+    font-weight: 500;
+    margin: 0;
+    line-height: 1;
+    color: #000;
+    letter-spacing: -2px;
+}
+
+.rpcob-dd-acc__subtitle {
+    font-size: 24px;
+    font-weight: 400;
+    color: #666;
+    margin: 10px 0 50px 0;
+    letter-spacing: -0.5px;
+}
+
+.rpcob-dd-acc__grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: center;
+}
+
+/* --- ELEMENTOS DE LA GRILLA --- */
+
+.rpcob-dd-acc__row {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 25px;
+}
+
+.rpcob-dd-acc__img-wrap {
+    flex: 0 0 auto;
+    width: 280px;
+}
+
+.rpcob-dd-acc__img-wrap img {
+    width: 100%;
+    height: auto;
+    display: block;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+}
+
+.rpcob-dd-acc__info-col {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+    max-width: 180px;
+}
+
+.rpcob-dd-acc__badge {
+    display: inline-block;
+    border-radius: 50px;
+    padding: 8px 30px;
+    font-size: 14px;
+    font-weight: 600;
+    text-transform: uppercase;
+    background: transparent;
+    letter-spacing: 0.5px;
+}
+
+.rpcob-dd-acc__badge--dont {
+    border: 1px solid #ff4d4d;
+    color: #000;
+}
+
+.rpcob-dd-acc__badge--do {
+    border: 1px solid #2ecc71;
+    color: #000;
+}
+
+.rpcob-dd-acc__indicator {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    font-weight: bold;
+    flex-shrink: 0;
+}
+
+.rpcob-dd-acc__indicator--cross {
+    background-color: #ff6b6b;
+}
+
+.rpcob-dd-acc__indicator--check {
+    background-color: #2ecc71;
+}
+
+.rpcob-dd-acc__reason {
+    font-size: 18px;
+    line-height: 1.3;
+    color: #333;
+    text-align: left;
+    margin: 0;
+}
+
+.rpcob-dd-acc__footer {
+    position: absolute;
+    bottom: 4vh;
+    left: 5vw;
+    right: 8vw;
+    border-top: 1px solid rgba(0, 0, 0, 0.1);
+    padding-top: 2vh;
+    display: flex;
+    justify-content: flex-end;
+    gap: 40px;
+    color: rgba(0, 0, 0, 0.5);
+    font-size: 12px;
+    z-index: 10;
+}
+
+/* --- MEDIA QUERIES ORIGINALES (SIN TOCAR VALORES) --- */
+
+@media (max-width: 1680px), (max-height: 900px) {
+    .rpcob-dd-acc__container {
+        max-width: 1000px;
+        min-height: 60vh;
+    }
+    .rpcob-dd-acc__img-wrap {
+        width: 210px;
+    }
+    .rpcob-dd-acc__title {
+        font-size: 48px; 
+    }
+    .rpcob-dd-acc__subtitle {
+        font-size: 20px;
+        margin: 5px 0 30px 0;
+    }
+    .rpcob-dd-acc__reason {
+        font-size: 15px;
+    }
+    .rpcob-dd-acc__row {
+        gap: 15px;
+    }
+    .rpcob-dd-acc__info-col {
+        gap: 15px;
+    }
+    .rpcob-dd-acc__badge {
+        padding: 6px 20px;
+        font-size: 12px; 
+    }
+    .rpcob-dd-acc__indicator {
+        width: 32px;
+        height: 32px;
+        font-size: 16px;
+    }
+}
+
+@media (max-width: 900px) {
+    .rpcob-dd-acc {
+        padding: 110px 20px 100px !important;
+        display: block !important;
+        overflow-y: scroll !important;
+    }
+    .rpcob-dd-acc__grid {
+        grid-template-columns: 1fr !important;
+        gap: 60px !important;
+    }
+    .rpcob-dd-acc__img-wrap {
+        width: 200px;
+    }
+    .rpcob-dd-acc__row {
+        flex-direction: column !important;
+        text-align: center !important;
+    }
+    .rpcob-dd-acc__info-col {
+        align-items: center !important;
+        max-width: 100% !important;
+    }
+    .rpcob-dd-acc__reason {
+        text-align: center !important;
+    }
+    .rpcob-dd-acc__footer {
+        position: relative !important;
+        margin-top: 40px !important;
+    }
+}

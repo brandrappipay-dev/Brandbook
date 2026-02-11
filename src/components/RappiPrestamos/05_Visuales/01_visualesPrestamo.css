@@ -1,0 +1,266 @@
+/* 08_visualesPrestamo.css */
+
+.rp-vis-prestamo {
+    position: relative;
+    height: 100%;
+    width: 100%;
+    /* FONDO OSCURO */
+    background: #0d0d0d;
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 0 5vw;
+    font-family: 'SequelSans', sans-serif;
+    overflow-y: auto;
+    /* Scroll si es necesario */
+}
+
+/* Globales */
+.rp-vis-prestamo__strip {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 14px;
+    height: 100%;
+    background: linear-gradient(to bottom, #eac5ff 0%, #6168db 100%);
+    z-index: 20;
+    pointer-events: none;
+}
+
+.rp-vis-prestamo__bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.3;
+    z-index: 1;
+    pointer-events: none;
+}
+
+/* Header */
+.rp-vis-prestamo__header {
+    position: absolute;
+    top: 4vh;
+    right: 5vw;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    z-index: 10;
+}
+
+.rp-vis-prestamo__pill {
+    border: 1px solid rgba(255, 255, 255, 0.7);
+    border-radius: 100px;
+    padding: 10px 24px;
+    font-size: 14px;
+    font-weight: 500;
+    white-space: nowrap;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    box-sizing: border-box;
+    color: #fff;
+}
+
+.rp-vis-prestamo__arrow-icon {
+    width: 40px;
+    height: 40px;
+}
+
+/* Contenido Principal */
+.rp-vis-prestamo__container {
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+    height: auto;
+    min-height: 80vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.rp-vis-prestamo__title {
+    font-size: clamp(40px, 5vw, 64px);
+    font-weight: 500;
+    margin: 0 0 10px 0;
+    letter-spacing: -2px;
+    color: #fff;
+    line-height: 1;
+}
+
+.rp-vis-prestamo__subtitle {
+    font-size: 24px;
+    font-weight: 400;
+    text-align: center;
+    margin-bottom: 40px;
+    letter-spacing: -0.5px;
+}
+
+.highlight-coral {
+    color: #ff6b6b;
+    /* Ajusta este color al rojo/coral exacto de tu marca */
+    font-weight: 500;
+}
+
+/* Grid de Imágenes */
+.rp-vis-prestamo__grid {
+    display: flex;
+    justify-content: center;
+    /* Centrado horizontal */
+    align-items: center;
+    /* Centrado vertical */
+    gap: 30px;
+    width: 100%;
+    height: 50vh;
+    max-height: 550px;
+}
+
+.rp-vis-prestamo__item {
+
+    flex: 0 0 auto;
+    height: 100%;
+    width: auto;
+
+    border-radius: 26px;
+    overflow: hidden;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+
+    display: flex;
+}
+
+.rp-vis-prestamo__item img {
+
+    height: 100%;
+    width: auto;
+
+    display: block;
+    max-width: none;
+
+    transition: transform 0.3s ease;
+}
+
+.rp-vis-prestamo__item:hover img {
+    transform: scale(1.02);
+}
+
+/* Footer */
+.rp-vis-prestamo__footer {
+    position: absolute;
+    bottom: 4vh;
+    left: 5vw;
+    right: 8vw;
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+    padding-top: 2vh;
+    display: flex;
+    justify-content: flex-end;
+    gap: 40px;
+    color: rgba(255, 255, 255, 0.5);
+    font-size: 12px;
+    z-index: 10;
+}
+
+/* --- AJUSTE PARA LAPTOPS (1600x900) --- */
+@media (max-height: 950px) and (min-width: 901px) {
+    .rp-vis-prestamo__container {
+        transform: scale(0.9);
+        transform-origin: center center;
+    }
+
+    .rp-vis-prestamo__subtitle {
+        margin-bottom: 20px;
+    }
+}
+
+@media (max-width: 900px) {
+
+    .rp-vis-prestamo__strip {
+        width: 6px !important;
+        right: 0 !important;
+    }
+
+    .rp-vis-prestamo {
+        display: block !important;
+        width: 100vw !important;
+        height: auto !important;
+        min-height: 100dvh;
+        background: #0d0d0d !important;
+        padding: 100px 20px 40px !important;
+        overflow-y: auto !important;
+    }
+
+    /* Títulos y Header (Sin cambios) */
+    .rp-vis-prestamo__header {
+        top: 20px !important;
+        right: 20px !important;
+    }
+
+    .rp-vis-prestamo__pill {
+        height: 36px !important;
+        padding: 0 16px !important;
+        font-size: 12px !important;
+    }
+
+    .rp-vis-prestamo__arrow-icon {
+        width: 34px !important;
+        height: 34px !important;
+    }
+
+    .rp-vis-prestamo__title {
+        font-size: 32px !important;
+        text-align: left;
+        margin-bottom: 10px !important;
+    }
+
+    .rp-vis-prestamo__subtitle {
+        font-size: 18px !important;
+        text-align: left;
+        margin-bottom: 30px !important;
+    }
+
+    .rp-vis-prestamo__footer {
+        position: relative !important;
+        margin-top: 40px !important;
+        justify-content: center !important;
+        padding-top: 20px !important;
+        border-top: 1px solid rgba(255, 255, 255, 0.1) !important;
+    }
+
+    /* --- CORRECCIÓN GRID MÓVIL --- */
+    .rp-vis-prestamo__grid {
+        display: flex !important;
+        flex-direction: column !important;
+        /* Apilar verticalmente */
+        height: auto !important;
+        /* Altura libre, NO fija */
+        max-height: none !important;
+        gap: 20px !important;
+    }
+
+    .rp-vis-prestamo__item {
+        /* RESETEO CLAVE: */
+        flex: none !important;
+        /* Quitamos flex grow/shrink */
+        width: 100% !important;
+        /* Ancho completo del celular */
+        height: auto !important;
+        /* Altura automática según la imagen */
+        border-radius: 16px !important;
+        display: block !important;
+        /* Ya no es flex */
+    }
+
+    .rp-vis-prestamo__item img {
+        /* RESETEO DE LA IMAGEN: */
+        width: 100% !important;
+        /* Ocupa todo el ancho del contenedor */
+        height: auto !important;
+        /* Altura proporcional */
+        max-width: 100% !important;
+        object-fit: cover !important;
+        /* Cubre el espacio sin deformar */
+        display: block !important;
+    }
+}

@@ -1,0 +1,374 @@
+/* 03_legalsScreensAccount.css */
+
+.rp-scr-acc {
+    position: relative;
+    height: 100%;
+    width: 100%;
+    background: #f4f4f4; /* Fondo Claro */
+    color: #000;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 0 5vw;
+    font-family: 'SequelSans', sans-serif;
+    overflow: hidden;
+}
+
+/* Globales */
+.rp-scr-acc__strip {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 14px;
+    height: 100%;
+    background: linear-gradient(to bottom, #eac5ff 0%, #6168db 100%);
+    z-index: 20;
+    pointer-events: none;
+}
+
+.rp-scr-acc__bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.8;
+    z-index: 1;
+    pointer-events: none;
+}
+
+/* Header */
+.rp-scr-acc__header {
+    position: absolute;
+    top: 4vh;
+    right: 5vw;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    z-index: 10;
+}
+
+.rp-scr-acc__pill {
+    border: 1px solid rgba(0, 0, 0, 0.3);
+    background: #fff;
+    color: #000;
+    border-radius: 100px;
+    padding: 10px 24px;
+    font-size: 14px;
+    font-weight: 500;
+    white-space: nowrap;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    box-sizing: border-box;
+    letter-spacing: -0.6px;
+}
+
+.rp-scr-acc__arrow-circle {
+    width: 44px;
+    height: 44px;
+    border: 1px solid rgba(0, 0, 0, 0.3);
+    border-radius: 50%;
+    background: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+}
+
+.rp-scr-acc__arrow-circle img {
+    width: 16px;
+    height: 16px;
+    transform: rotate(45deg);
+}
+
+/* Contenido Interno */
+.rp-scr-acc__container {
+    width: 100%;
+    max-width: 1500px;
+    margin: 0 auto;
+    margin-top: -2%;
+    height: auto;
+    min-height: 80vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.rp-scr-acc__title {
+    font-size: clamp(20px, 2vw, 24px); /* Breadcrumb style */
+    font-weight: 500;
+    margin: 0 0 10px 0;
+    letter-spacing: -0.5px;
+    color: #000;
+}
+
+/* Bloque de Texto Centrado */
+.rp-scr-acc__center-block {
+    text-align: center;
+    max-width: 1000px;
+    margin: 0 auto 40px auto;
+}
+
+.rp-scr-acc__subtitle {
+    font-size: clamp(32px, 4vw, 48px);
+    font-weight: 500;
+    margin-bottom: 20px;
+    line-height: 1.2;
+    color: #000;
+    letter-spacing: -2px;
+}
+
+.rp-scr-acc__desc {
+    font-size: 20px;
+    line-height: 1.5;
+    color: #000;
+    margin: 0;
+    letter-spacing: -0.8px;
+}
+
+/* Grid de 4 Columnas */
+.rp-scr-acc__grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1.8fr; 
+    gap: 2vw;
+    align-items: flex-start; 
+    width: 100%;
+}
+
+.rp-scr-acc__item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+}
+
+.rp-scr-acc__format-name {
+    font-size: 20px;
+    font-weight: 400;
+    color: #000;
+}
+
+/* Píldora de dimensiones */
+.rp-scr-acc__dim-pill {
+    background-color: #e5e5e5; /* Gris claro */
+    color: #000;
+    border-radius: 50px;
+    padding: 8px 25px;
+    font-size: 16px;
+    font-weight: 500;
+    margin-bottom: 20px;
+    white-space: nowrap;
+}
+
+.rp-scr-acc__img-container {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+}
+
+.rp-scr-acc__img {
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+    max-height: 450px; /* Control de altura máxima */
+}
+
+/* Footer */
+.rp-scr-acc__footer {
+    position: absolute;
+    bottom: 4vh;
+    left: 5vw;
+    right: 8vw;
+    border-top: 1px solid rgba(0, 0, 0, 0.1);
+    padding-top: 2vh;
+    display: flex;
+    justify-content: flex-end;
+    gap: 40px;
+    color: rgba(0, 0, 0, 0.5);
+    font-size: 12px;
+    z-index: 10;
+}
+/* --- AJUSTE AGRESIVO PARA MONITORES 1600x900 O LAPTOPS (RappiCuenta / Claro) --- */
+@media (max-height: 950px) and (min-width: 901px) {
+    
+    .rp-scr-acc__container {
+        /* Zoom out agresivo (75%) para que quepa todo sin scroll */
+        transform: scale(0.95); 
+        transform-origin: center center;
+        width: 100%;
+        height: 100%;
+        /* Subimos el bloque para centrarlo verticalmente */
+        margin-top: -3vh !important; 
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+    }
+
+    /* Ajustes de Espaciado */
+    .rp-scr-acc__title {
+        margin-bottom: 0px; 
+    }
+
+    .rp-scr-acc__subtitle {
+        font-size: 34px; /* Subtítulo más pequeño */
+        margin-bottom: 10px;
+    }
+
+    .rp-scr-acc__center-block {
+        margin-bottom: 15px; /* Menos aire antes del grid */
+    }
+
+    /* Grid más compacto */
+    .rp-scr-acc__grid {
+        gap: 1vw; 
+        align-items: flex-end; /* Alineación inferior para orden */
+    }
+
+    /* Imágenes Controladas */
+    .rp-scr-acc__img-container {
+        height: auto;
+        min-height: 0;
+        margin-bottom: 0;
+    }
+
+    .rp-scr-acc__img {
+        /* CLAVE: Imágenes mucho más pequeñas */
+        max-height: 40vh !important; 
+        width: auto;
+        object-fit: contain;
+    }
+
+    /* Ajustes de Texto y Píldoras */
+    .rp-scr-acc__dim-pill {
+        padding: 5px 15px;
+        font-size: 20px;
+        margin-bottom: 8px;
+    }
+
+    .rp-scr-acc__format-name {
+        font-size: 20px;
+        margin-bottom: 4px;
+    }
+    
+    .rp-scr-acc__desc {
+        font-size: 20px;
+        line-height: 1.4;
+    }
+
+    /* Footer pegado al borde */
+    .rp-scr-acc__footer {
+        bottom: 1vh; 
+    }
+}
+
+/* --- RESPONSIVE MOBILE --- */
+@media (max-width: 900px) {
+
+    .rp-scr-acc__strip { width: 6px !important; right: 0 !important; }
+
+    /* CONTENEDOR (Scroll Vertical) */
+    .rp-scr-acc {
+        display: block !important;
+        width: 100vw !important;
+        height: 100dvh !important;
+        background: #f4f4f4 !important;
+        padding: 110px 20px 100px !important;
+        overflow-y:scroll; /* Scroll lo maneja el grid horizontal */
+        overflow-x: hidden !important;
+        box-sizing: border-box !important;
+    }
+
+    .rp-scr-acc__container {
+        display: block !important;
+        height: auto !important;
+        margin: 0 !important;
+    }
+
+    /* Header */
+    .rp-scr-acc__header {
+        top: 20px !important;
+        right: 20px !important;
+        gap: 10px !important;
+    }
+    .rp-scr-acc__pill { height: 36px !important; padding: 0 16px !important; font-size: 12px !important;}
+    .rp-scr-acc__arrow-circle { width: 36px !important; height: 36px !important; }
+
+    /* Títulos */
+    .rp-scr-acc__title {
+        font-size: 16px !important;
+        margin-bottom: 20px !important;
+        margin-top: 10px !important;
+    }
+
+    .rp-scr-acc__center-block {
+        text-align: left !important;
+        margin-bottom: 30px !important;
+        width: 100% !important;
+    }
+
+    .rp-scr-acc__subtitle {
+        font-size: 32px !important;
+        margin-bottom: 15px !important;
+    }
+
+    .rp-scr-acc__desc {
+        font-size: 14px !important;
+    }
+
+    /* GRID CON SCROLL HORIZONTAL */
+    .rp-scr-acc__grid {
+        display: flex !important;
+        flex-direction: row !important;
+        overflow-x: auto !important;
+        gap: 20px !important;
+        padding-bottom: 20px !important;
+        width: 100% !important;
+        scroll-snap-type: x mandatory; 
+        -webkit-overflow-scrolling: touch;
+        align-items: flex-start !important;
+    }
+
+    /* Items */
+    .rp-scr-acc__item {
+        flex: 0 0 70% !important; /* Tarjetas al 70% del ancho */
+        scroll-snap-align: center;
+        background: rgba(0,0,0,0.05) !important; /* Fondo grisecito suave */
+        border-radius: 20px !important;
+        padding: 20px !important;
+        box-sizing: border-box !important;
+    }
+
+    .rp-scr-acc__img-container {
+        height: 200px !important;
+        align-items: center !important;
+    }
+
+    .rp-scr-acc__img {
+        max-height: 100% !important;
+        width: auto !important;
+        max-width: 100% !important;
+    }
+
+    .rp-scr-acc__format-name {
+        font-size: 16px !important;
+        margin-top: 10px !important;
+    }
+
+    .rp-scr-acc__dim-pill {
+        font-size: 14px !important;
+        padding: 6px 14px !important;
+    }
+
+    /* Footer */
+    .rp-scr-acc__footer {
+        position: relative !important;
+        margin-top:20px !important;
+        justify-content: center !important;
+        padding-top: 10px !important;
+        border-top: 1px solid rgba(0,0,0,0.1) !important;
+    }
+}

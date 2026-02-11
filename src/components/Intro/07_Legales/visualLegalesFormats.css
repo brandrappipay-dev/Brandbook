@@ -1,0 +1,304 @@
+/* visualLegalesFormats.css */
+
+/* --- CONTENEDOR PRINCIPAL --- */
+.rp-leg-fmt {
+    position: relative;
+    height: 100%;
+    width: 100%;
+    background: #000;
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 0 5vw;
+    font-family: 'SequelSans', sans-serif;
+    overflow: hidden;
+}
+
+/* Globales (Strip, Header, Footer) */
+.rp-leg-fmt__strip {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 14px;
+    height: 100%;
+    background: linear-gradient(to bottom, #eac5ff 0%, #6168db 100%);
+    z-index: 20;
+    pointer-events: none;
+}
+
+.rp-leg-fmt__header {
+    position: absolute;
+    top: 4vh;
+    right: 5vw;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    z-index: 10;
+}
+
+.rp-leg-fmt__pill-header {
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    border-radius: 100px;
+    padding: 8px 24px;
+    font-size: 14px;
+    font-weight: 400;
+}
+
+.rp-leg-fmt__arrow-circle {
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.rp-leg-fmt__arrow-circle img {
+    width: 100%;
+    height: auto;
+}
+
+.rp-leg-fmt__footer {
+    position: absolute;
+    bottom: 4vh;
+    left: 5vw;
+    right: 8vw;
+    /* Mantenemos el ajuste solicitado */
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+    padding-top: 2vh;
+    display: flex;
+    justify-content: flex-end;
+    gap: 40px;
+    color: rgba(255, 255, 255, 0.5);
+    font-size: 12px;
+}
+
+/* --- LAYOUT INTERNO --- */
+.rp-leg-fmt__container {
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+    height: auto;
+    min-height: 80vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.rp-leg-fmt__title {
+    font-size: clamp(40px, 5vw, 64px);
+    font-weight: 500;
+    margin: 0 0 40px 0;
+    letter-spacing: -1px;
+}
+
+.rp-leg-fmt__grid {
+    display: grid;
+    grid-template-columns: 0.45fr 0.55fr;
+    gap: 8vw;
+    align-items: start;
+}
+
+/* Columna Izquierda (Texto) */
+.rp-leg-fmt__left {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.rp-leg-fmt__subtitle {
+    font-size: 32px;
+    font-weight: 500;
+    line-height: 1.1;
+    margin-bottom: 0px;
+}
+
+.rp-leg-fmt__desc {
+    font-size: 20px;
+    line-height: 1.5;
+    color: #e0e0e0;
+    margin: 0;
+}
+
+/* Columna Derecha (Bloques de Tamaño) */
+.rp-leg-fmt__right {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+    padding-top: 20px;
+}
+
+.rp-leg-fmt__right-title {
+    font-size: 24px;
+    font-weight: 400;
+    margin-bottom: 10px;
+}
+
+/* Fila de píldoras */
+.rp-leg-fmt__row {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    width: 100%;
+}
+
+/* Estilos de las cápsulas blancas */
+.rp-leg-fmt__capsule {
+    background-color: #f2f2f2;
+    color: #000;
+    border-radius: 50px;
+    padding: 10px 25px;
+    font-size: 28px;
+    font-weight: 400;
+    display: flex;
+    align-items: center;
+}
+
+/* Cápsula larga ("Vigilado SFC") */
+.rp-leg-fmt__capsule--long {
+    flex: 2;
+}
+
+/* Cápsula corta ("2,5 cm") */
+.rp-leg-fmt__capsule--short {
+    flex: 1;
+    justify-content: center;
+    white-space: nowrap;
+}
+
+/* Texto pequeño debajo */
+.rp-leg-fmt__caption {
+    font-size: 14px;
+    color: #999;
+    margin-top: 10px;
+    display: block;
+}
+
+/* --- RESPONSIVE FIX: FORMATOS LEGALES (Scroll + Cápsulas) --- */
+@media (max-width: 900px) {
+
+    /* 1. Franja lateral */
+    .rp-leg-fmt__strip {
+        width: 6px !important;
+        right: 0 !important;
+    }
+
+    /* 2. CONTENEDOR VENTANA (Scroll Activado) */
+    .rp-leg-fmt {
+        display: block !important;
+        width: 100vw !important;
+        height: 100dvh !important;
+        background: #000 !important;
+
+        padding: 110px 20px 150px !important;
+        
+        overflow-y: hidden;
+        overflow-x: hidden !important;
+        box-sizing: border-box !important;
+    }
+
+    .rp-leg-fmt__container {
+        display: block !important;
+        height: auto !important;
+        margin: 0 !important;
+    }
+
+    /* 3. HEADER (Tag + Flecha) */
+    .rp-leg-fmt__header {
+        top: 30px !important;
+        right: 20px !important;
+        gap: 10px !important;
+    }
+
+    .rp-leg-fmt__pill-header {
+        padding: 6px 16px !important;
+        font-size: 12px !important;
+    }
+
+    .rp-leg-fmt__arrow-circle {
+        width: 30px !important;
+        height: 30px !important;
+    }
+
+    /* 4. TÍTULO PRINCIPAL */
+    .rp-leg-fmt__title {
+        font-size: 16px !important; /* Título pequeño estilo breadcrumb */
+        margin-bottom: 20px !important;
+        margin-top: 10px !important;
+        opacity: 0.7 !important;
+        text-transform: uppercase !important;
+        letter-spacing: 1px !important;
+    }
+
+    /* 5. GRID EN UNA COLUMNA */
+    .rp-leg-fmt__grid {
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 30px !important;
+        width: 100% !important;
+    }
+
+    /* --- COLUMNA IZQUIERDA (Texto) --- */
+    .rp-leg-fmt__left {
+        width: 100% !important;
+        padding: 0 !important;
+        gap: 20px !important;
+    }
+
+    .rp-leg-fmt__subtitle {
+        font-size: 32px !important;
+        line-height: 1.1 !important;
+        margin-bottom: 10px !important;
+    }
+
+    .rp-leg-fmt__desc {
+        font-size: 14px !important;
+        line-height: 1.5 !important;
+        color: #d1d1d1 !important;
+    }
+
+    /* --- COLUMNA DERECHA (Cápsulas) --- */
+    .rp-leg-fmt__right {
+        width: 100% !important;
+        padding-top: 0 !important;
+        gap: 20px !important;
+    }
+
+    .rp-leg-fmt__right-title {
+        font-size: 20px !important;
+        margin-bottom: 0px !important;
+    }
+
+    /* Filas de Cápsulas */
+    .rp-leg-fmt__row {
+        flex-direction: column !important; /* Una debajo de otra en móvil */
+        gap: 10px !important;
+        width: 100% !important;
+    }
+
+    .rp-leg-fmt__capsule {
+        width: 100% !important;
+        justify-content: center !important;
+        font-size: 15px !important; /* Texto un poco más pequeño para que quepa */
+        padding: 12px 20px !important;
+        box-sizing: border-box !important;
+    }
+
+    .rp-leg-fmt__caption {
+        font-size: 10px !important;
+        margin-top: 10px !important;
+        line-height: 1.4 !important;
+    }
+
+    /* Footer */
+    .rp-leg-fmt__footer {
+        position: relative !important;
+        margin-top: 10px !important;
+        justify-content: center !important;
+        bottom: auto !important;
+        left: auto !important;
+        right: auto !important;
+        padding-top: 10px !important;
+        border-top: 1px solid rgba(255,255,255,0.1) !important;
+    }
+}

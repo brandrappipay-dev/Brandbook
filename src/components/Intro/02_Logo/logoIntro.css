@@ -1,0 +1,121 @@
+.rp-logo-intro {
+  position: relative;
+  height: 100%;
+  width: 100%;
+  background: #000;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 0 5vw;
+  font-family: 'SequelSans', sans-serif;
+  overflow: hidden;
+}
+
+/* Franja lateral */
+.rp-logo-intro__strip {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 14px;
+  height: 100%;
+  background: linear-gradient(to bottom, #eac5ff 0%, #6168db 100%);
+  z-index: 20;
+  pointer-events: none;
+}
+
+/* Container */
+.rp-logo-intro__container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px; 
+  margin-top: -50px;
+}
+
+/* --- PÍLDORA SUPERIOR (CORREGIDA) --- */
+.rp-logo-intro__pill {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  border-radius: 100px;
+  /* Aumentamos tamaño */
+  padding: 12px 15px 12px 30px; 
+  font-size: 18px; /* Texto más grande */
+  font-weight: 400;
+  letter-spacing: 0.5px;
+  
+  opacity: 0; /* Estado inicial oculto */
+  transform: translateY(-20px);
+  transition: opacity 0.8s, transform 0.8s;
+}
+
+/* Estado animado de la píldora */
+.animate-trigger .rp-logo-intro__pill {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.rp-logo-intro__pill-icon {
+  width: 32px; /* Un poco más grande */
+  height: 32px;
+  display: grid;
+  place-items: center;
+}
+
+.rp-logo-intro__pill-icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transform: none; 
+}
+
+/* --- TÍTULO LOGOTIPO (CORREGIDO) --- */
+.rp-main-logo {
+  margin: 0;
+  font-size: clamp(60px, 15vw, 200px); 
+  font-weight: 500;
+  letter-spacing: -0.04em;
+  line-height: 1.1; /* Un poco más de aire para evitar cortes superiores */
+}
+
+.rp-main-logo__text-wrapper {
+  display: flex;
+  overflow: hidden; 
+  padding-bottom: 0.2em; 
+  margin-bottom: -0.2em;
+}
+
+.rp-main-logo__letter {
+  display: inline-block;
+  opacity: 0; 
+  transform: translateY(100%); /* Inicialmente abajo */
+}
+
+/* ANIMACIÓN SOLO CUANDO SE ACTIVA EL TRIGGER */
+.animate-trigger .rp-main-logo__letter {
+  animation: slideUpLetter 0.8s cubic-bezier(0.2, 1, 0.3, 1) forwards;
+}
+
+/* Keyframes */
+@keyframes slideUpLetter {
+  from { opacity: 0; transform: translateY(80px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .rp-main-logo {
+    font-size: 18vw;
+  }
+  .rp-logo-intro__pill {
+    padding: 8px 12px 8px 20px;
+    font-size: 14px;
+  }
+  .rp-logo-intro__pill-icon {
+    width: 24px;
+    height: 24px;
+  }
+}

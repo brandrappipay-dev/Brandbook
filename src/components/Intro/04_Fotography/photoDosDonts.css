@@ -1,0 +1,247 @@
+/* photoDosDonts.css */
+
+.rpbds-photo-section {
+  position: relative;
+  height: 100vh;
+  width: 100%;
+  background: #000;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 0 5vw;
+  font-family: 'SequelSans', sans-serif;
+  overflow: hidden;
+  /* Evita scrolls accidentales en desktop */
+}
+
+/* Globales */
+.rpbds-photo-accent-strip {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 14px;
+  height: 100%;
+  background: linear-gradient(to bottom, #eac5ff 0%, #6168db 100%);
+  z-index: 20;
+  pointer-events: none;
+}
+
+.rpbds-photo-category-tag {
+  position: absolute;
+  top: 4vh;
+  right: 5vw;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: 100px;
+  padding: 8px 24px;
+  font-size: 14px;
+  font-weight: 400;
+  z-index: 10;
+}
+
+.rpbds-photo-main-wrapper {
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  transition: transform 0.3s ease;
+  /* IMPORTANTE: Aseguramos que el contenedor ocupe el espacio pero no bloquee clics */
+  position: relative;
+  z-index: 5;
+}
+
+.rpbds-photo-hero-title {
+  font-size: clamp(32px, 4vw, 56px);
+  font-weight: 500;
+  margin-bottom: 10px;
+  line-height: 1;
+}
+
+.rpbds-photo-hero-subtitle {
+  font-size: 20px;
+  font-weight: 400;
+  margin-bottom: 4vh;
+}
+
+/* Grid Desktop */
+.rpbds-photo-comparison-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4vw;
+  width: 100%;
+  align-items: start;
+}
+
+.rpbds-photo-col-status {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  width: 100%;
+}
+
+/* Badges */
+.rpbds-photo-badge {
+  padding: 6px 24px;
+  border-radius: 100px;
+  font-size: 16px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.rpbds-photo-badge--negative {
+  border: 1px solid #ff6b6b;
+  color: #fff;
+}
+
+.rpbds-photo-badge--positive {
+  border: 1px solid #4ade80;
+  color: #fff;
+}
+
+.rpbds-photo-items-list {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  width: 100%;
+}
+
+.rpbds-photo-card-item {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  width: 100%;
+}
+
+.rpbds-photo-media-frame {
+  flex: 1;
+  border-radius: 4px;
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+}
+
+.rpbds-photo-media-frame img {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* Iconos de Estado */
+.rpbds-photo-status-icon {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  font-weight: bold;
+  flex-shrink: 0;
+}
+
+.rpbds-photo-status-icon--fail {
+  background: #ff6b6b;
+  font-size: 16px;
+}
+
+.rpbds-photo-status-icon--success {
+  background: #4ade80;
+  font-size: 18px;
+}
+
+/* Footer Blindado */
+.rpbds-photo-legal-footer {
+  position: absolute;
+  bottom: 4vh;
+  left: 5vw;
+  right: 8vw;
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+  padding-top: 2vh;
+  display: flex;
+  justify-content: flex-end;
+  gap: 40px;
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 12px;
+}
+
+/* --- EFECTO "ILLUSTRATOR" (Scaling para 1600x900) --- */
+@media (max-height: 920px) and (min-width: 901px) {
+  .rpbds-photo-main-wrapper {
+    /* Reducimos el tamaño para que quepa en pantallas de baja altura */
+    transform: scale(0.65);
+    transform-origin: center center;
+  }
+}
+
+/* --- FIX TOTAL PARA MÓVIL: CARRUSEL HORIZONTAL --- */
+@media (max-width: 900px) {
+  .rpbds-palette-section {
+    display: block !important;
+    height: 100dvh !important;
+    padding: 100px 0 0 0 !important;
+    overflow: hidden !important;
+  }
+
+  .rpbds-photo-main-wrapper {
+    transform: scale(1) !important;
+    /* Sin escalado en móvil */
+    padding: 0 20px !important;
+  }
+
+  .rpbds-photo-hero-title {
+    font-size: 32px !important;
+    padding: 0 20px;
+  }
+
+  .rpbds-photo-hero-subtitle {
+    font-size: 18px !important;
+    padding: 0 20px;
+    margin-bottom: 20px !important;
+  }
+
+  /* Carrusel Horizontal */
+  .rpbds-photo-comparison-grid {
+    display: flex !important;
+    flex-direction: row !important;
+    overflow-x: auto !important;
+    scroll-snap-type: x mandatory;
+    gap: 20px !important;
+    padding: 20px !important;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .rpbds-photo-col-status {
+    flex: 0 0 85% !important;
+    /* Cada bloque (DON'T/DO) ocupa el 85% del ancho */
+    max-width: none !important;
+    scroll-snap-align: center;
+    background: rgba(255, 255, 255, 0.05);
+    padding: 25px 20px;
+    border-radius: 20px;
+  }
+
+  /* Ajuste de iconos y frames para móvil */
+  .rpbds-photo-card-item {
+    justify-content: space-between;
+  }
+
+  .rpbds-photo-media-frame {
+    max-width: 80%;
+  }
+
+  .rpbds-palette-legal-footer {
+    position: absolute !important;
+    bottom: 30px !important;
+    left: 20px !important;
+    right: 20px !important;
+    background: transparent !important;
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+    justify-content: space-between !important;
+    z-index: 10;
+  }
+
+  .rpbds-photo-accent-strip {
+    width: 6px !important;
+  }
+}

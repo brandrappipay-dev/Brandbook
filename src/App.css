@@ -1,0 +1,25 @@
+/* Reseteamos el contenedor principal para que ocupe todo el ancho */
+#root {
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+  width: 100%;
+}
+/* --- SCROLL SNAP (MAGNÉTICO) --- */
+.snap-container {
+  height: 100vh;
+  width: 100vw;
+  /* Esto activa el magnetismo vertical */
+  scroll-snap-type: y mandatory; 
+  overflow-y: auto;
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+}
+
+.snap-section {
+  height: 100vh; 
+  width: 100%;
+  scroll-snap-align: start; 
+  overflow: hidden; 
+  position: relative;
+}

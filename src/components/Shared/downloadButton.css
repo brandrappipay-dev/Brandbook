@@ -1,0 +1,60 @@
+/* src/components/Shared/downloadButton.css */
+
+.rp-download-btn {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 24px;
+    border-radius: 100px;
+    text-decoration: none;
+    font-family: 'SequelSans', sans-serif;
+    font-size: 16px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    width: fit-content;
+    white-space: nowrap;
+    z-index: 99;
+}
+
+/* --- TEMA DARK (Para fondos negros - RappiPay) --- */
+.rp-download-btn--dark {
+    border: 1px solid rgba(255, 255, 255, 1);
+    color: #fff;
+    background: #000;
+}
+
+.rp-download-btn--dark:hover {
+    background: rgb(39, 39, 39);
+    border-color: #fff;
+    transform: translateY(-2px);
+}
+
+/* --- TEMA LIGHT (Para fondos claros - RappiCuenta) --- */
+.rp-download-btn--light {
+    border: 1px solid rgba(0, 0, 0, 0.5);
+    color: #000;
+    background: #f1f1f1;
+}
+
+.rp-download-btn--light:hover {
+    background: white;
+    border-color: #000;
+    transform: translateY(-2px);
+}
+
+/* Icono */
+.rp-download-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* --- RESPONSIVE --- */
+@media (max-width: 900px) {
+    .rp-download-btn {
+        padding: 8px 20px;
+        font-size: 14px;
+    }
+}

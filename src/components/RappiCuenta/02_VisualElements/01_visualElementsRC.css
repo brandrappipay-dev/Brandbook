@@ -1,0 +1,284 @@
+/* 05_visualElementsAccount.css */
+
+.rp-vis-acc {
+    position: relative;
+    height: 100%;
+    width: 100%;
+    background: #f4f4f4; /* Fondo Claro */
+    color: #000;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 0 5vw;
+    font-family: 'SequelSans', sans-serif;
+    overflow: hidden;
+}
+
+/* Globales */
+.rp-vis-acc__strip {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 14px;
+    height: 100%;
+    background: linear-gradient(to bottom, #eac5ff 0%, #6168db 100%);
+    z-index: 20;
+    pointer-events: none;
+}
+
+.rp-vis-acc__bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.8;
+    z-index: 1;
+    pointer-events: none;
+}
+
+/* Header */
+.rp-vis-acc__header {
+    position: absolute;
+    top: 4vh;
+    right: 5vw;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.rp-vis-acc__pill {
+    border: 1px solid rgba(0, 0, 0, 0.5);
+    color: #000;
+    border-radius: 100px;
+    padding: 10px 24px;
+    font-size: 14px;
+    font-weight: 500;
+    white-space: nowrap;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    box-sizing: border-box;
+}
+
+.rp-vis-acc__arrow-circle {
+    width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+}
+
+.rp-vis-acc__arrow-circle img {
+    width: 100%;
+    height: auto;
+}
+
+/* Layout Interno */
+.rp-vis-acc__container {
+    position: relative;
+    z-index: 10;
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+    height: auto;
+    min-height: 80vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+/* Grid Principal */
+.rp-vis-acc__grid {
+    display: grid;
+    grid-template-columns: 0.5fr 0.5fr; /* Mitad y mitad */
+    gap: 6vw;
+    align-items: center;
+}
+
+/* --- COLUMNA IZQUIERDA --- */
+.rp-vis-acc__left {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 40px; 
+    text-align: left;
+}
+
+/* Título */
+.rp-vis-acc__title {
+    font-size: clamp(40px, 5vw, 64px);
+    font-weight: 500;
+    letter-spacing: -2px; /* Tracking ajustado */
+    color: #000;
+    margin: 0;
+    line-height: 1;
+}
+
+/* Texto */
+.rp-vis-acc__text-block {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.rp-vis-acc__desc {
+  font-size: clamp(16px, 1.2vw, 20px);
+
+    line-height: 1.4;
+    color: #000;
+    margin: 0;
+    letter-spacing: -0.5px; /* Tracking cuerpo */
+}
+
+/* BOTONES (Píldoras) */
+.rp-vis-acc__buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-top: 20px;
+    width: fit-content; 
+}
+
+.rp-vis-acc__btn {
+    display: block;
+    width: 100%; 
+    
+    padding: 12px 30px;
+    border: 1px solid #000; 
+    border-radius: 50px;
+    
+    font-size: 20px;
+    font-weight: 400;
+    color: #000;
+    letter-spacing: -0.8px;
+    
+    background: transparent; 
+    text-align: left; 
+    
+    box-sizing: border-box;
+    white-space: nowrap; 
+}
+
+/* --- COLUMNA DERECHA --- */
+.rp-vis-acc__right {
+    display: flex;
+    justify-content: flex-end; /* Alineado a la derecha */
+    align-items: center;
+}
+
+.rp-vis-acc__img-wrapper {
+    width: 100%;
+    height: auto;
+    border-radius: 0; /* La imagen de referencia parece cortada al borde o cuadrada */
+    overflow: hidden;
+}
+
+.rp-vis-acc__img {
+    width: 100%;
+    height: auto;
+    display: block;
+    object-fit: cover;
+    max-height: 80vh; /* Limitamos altura para que no se salga */
+}
+
+/* Footer */
+.rp-vis-acc__footer {
+    position: absolute;
+    bottom: 4vh;
+    left: 5vw;
+    right: 8vw;
+    border-top: 1px solid rgba(0, 0, 0, 0.1);
+    padding-top: 2vh;
+    display: flex;
+    justify-content: flex-end;
+    gap: 40px;
+    color: rgba(0, 0, 0, 0.5);
+    font-size: 12px;
+    z-index: 10;
+}
+
+/* --- RESPONSIVE --- */
+@media (max-width: 900px) {
+    .rp-vis-acc {
+        display: block !important;
+        height: 100dvh !important;
+        overflow-y: auto !important;
+        overflow-x: hidden !important;
+        padding: 110px 20px 100px !important;
+        background: #f4f4f4 !important;
+    }
+
+    .rp-vis-acc__strip { width: 6px !important; right: 0 !important; }
+    
+    .rp-vis-acc__header {
+        top: 20px !important;
+        right: 20px !important;
+        gap: 10px !important;
+    }
+    .rp-vis-acc__pill {
+        height: 36px !important;
+        font-size: 12px !important;
+        padding: 0 16px !important;
+    }
+    .rp-vis-acc__arrow-circle {
+        width: 36px !important;
+        height: 36px !important;
+    }
+
+    .rp-vis-acc__container {
+        display: block !important;
+        height: auto !important;
+        margin: 0 !important;
+    }
+
+    /* Stack vertical */
+    .rp-vis-acc__grid {
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 40px !important;
+    }
+
+    .rp-vis-acc__title {
+        font-size: 36px !important;
+        margin-bottom: 20px !important;
+    }
+
+    .rp-vis-acc__left {
+        gap: 20px !important;
+    }
+
+    .rp-vis-acc__desc {
+        font-size: 16px !important;
+    }
+
+    /* Botones en móvil */
+    .rp-vis-acc__buttons {
+        gap: 10px !important;
+        width: 100% !important;
+    }
+
+    .rp-vis-acc__btn {
+        width: 100% !important; /* Botones full width en móvil */
+        text-align: center !important;
+        font-size: 16px !important;
+        box-sizing: border-box !important;
+    }
+
+    .rp-vis-acc__right {
+        order: -1; /* Opcional: Imagen arriba del texto */
+        width: 100% !important;
+        justify-content: center !important;
+    }
+
+    .rp-vis-acc__footer {
+        position: relative !important;
+        margin-top: 40px !important;
+        justify-content: center !important;
+        padding-top: 20px !important;
+        border-top: 1px solid rgba(0,0,0,0.1) !important;
+    }
+}

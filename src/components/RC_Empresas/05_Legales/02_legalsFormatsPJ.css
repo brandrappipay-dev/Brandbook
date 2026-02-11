@@ -1,0 +1,307 @@
+/* src/components/RC_Empresas/03_Legales/09_legalsFormatsPJ.css */
+/* PREFIJO: .rc-pj-leg-fmt */
+
+.rc-pj-leg-fmt {
+    position: relative;
+    height: 100%;
+    width: 100%;
+    background: #f4f4f4;
+    color: #000;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 0 5vw;
+    font-family: 'SequelSans', sans-serif;
+    overflow: hidden;
+}
+
+/* Globales */
+.rc-pj-leg-fmt__strip {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 14px;
+    height: 100%;
+    background: linear-gradient(to bottom, #eac5ff 0%, #6168db 100%);
+    z-index: 20;
+    pointer-events: none;
+}
+
+.rc-pj-leg-fmt__bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.8;
+    z-index: 1;
+    pointer-events: none;
+}
+
+/* Header */
+.rc-pj-leg-fmt__header {
+    position: absolute;
+    top: 4vh;
+    right: 5vw;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    z-index: 10;
+}
+
+.rc-pj-leg-fmt__pill {
+    border: 1px solid rgba(0, 0, 0, 0.5);
+    color: #000;
+    border-radius: 100px;
+    padding: 10px 24px;
+    font-size: 14px;
+    font-weight: 500;
+    white-space: nowrap;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    box-sizing: border-box;
+}
+
+.rc-pj-leg-fmt__arrow-circle {
+    width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+}
+
+.rc-pj-leg-fmt__arrow-circle img {
+    width: 100%;
+    height: auto;
+}
+
+/* Container */
+.rc-pj-leg-fmt__container {
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+    height: auto;
+    min-height: 80vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+/* Título Pequeño */
+.rc-pj-leg-fmt__title {
+    font-size: 20px;
+    font-weight: 500;
+    margin: 0 0 40px 0;
+    color: #000;
+}
+
+/* Grid */
+.rc-pj-leg-fmt__grid {
+    display: grid;
+    grid-template-columns: 0.45fr 0.55fr;
+    gap: 8vw;
+    align-items: start;
+}
+
+/* Columna Izquierda */
+.rc-pj-leg-fmt__left {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.rc-pj-leg-fmt__subtitle {
+    font-size: 48px;
+    font-weight: 500;
+    line-height: 1;
+    margin: 0;
+    letter-spacing: -2px;
+    color: #000;
+}
+
+.rc-pj-leg-fmt__desc {
+    font-size: 18px;
+    line-height: 1.5;
+    color: #000;
+    margin: 0;
+}
+
+/* Columna Derecha (Cápsulas) */
+.rc-pj-leg-fmt__right {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+    padding-top: 10px;
+}
+
+.rc-pj-leg-fmt__right-title {
+    font-size: 24px;
+    font-weight: 400;
+    margin: 0 0 15px 0;
+    color: #000;
+}
+
+.rc-pj-leg-fmt__block {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.rc-pj-leg-fmt__row {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    width: 100%;
+}
+
+/* Cápsulas */
+.rc-pj-leg-fmt__capsule {
+    background-color: #dcdcdc;
+    /* Gris medio */
+    color: #000;
+    border-radius: 50px;
+    padding: 15px 30px;
+    font-size: 24px;
+    font-weight: 400;
+    display: flex;
+    align-items: center;
+}
+
+.rc-pj-leg-fmt__capsule--long {
+    flex: 2;
+}
+
+.rc-pj-leg-fmt__capsule--short {
+    flex: 1;
+    justify-content: center;
+    white-space: nowrap;
+}
+
+.rc-pj-leg-fmt__caption {
+    font-size: 14px;
+    color: #666;
+    letter-spacing: -0.4px;
+}
+
+/* Footer */
+.rc-pj-leg-fmt__footer {
+    position: absolute;
+    bottom: 4vh;
+    left: 5vw;
+    right: 8vw;
+    border-top: 1px solid rgba(0, 0, 0, 0.1);
+    padding-top: 2vh;
+    display: flex;
+    justify-content: flex-end;
+    gap: 40px;
+    color: rgba(0, 0, 0, 0.5);
+    font-size: 12px;
+    z-index: 10;
+}
+
+/* --- AJUSTE LAPTOPS (1600x900) --- */
+@media (max-width: 1680px),
+(max-height: 900px) {
+    .rc-pj-leg-fmt__container {
+        max-width: 1100px;
+        min-height: 70vh;
+    }
+
+    .rc-pj-leg-fmt__subtitle {
+        font-size: 40px;
+    }
+
+    .rc-pj-leg-fmt__desc {
+        font-size: 16px;
+    }
+
+    .rc-pj-leg-fmt__right {
+        gap: 30px;
+    }
+
+    .rc-pj-leg-fmt__capsule {
+        padding: 10px 25px;
+        font-size: 20px;
+    }
+}
+
+/* --- RESPONSIVE MOBILE --- */
+@media (max-width: 900px) {
+    .rc-pj-leg-fmt {
+        display: block !important;
+        height: 100dvh !important;
+        overflow-y: auto !important;
+        padding: 110px 20px 100px !important;
+    }
+
+    .rc-pj-leg-fmt__strip {
+        width: 6px !important;
+        right: 0 !important;
+    }
+
+    .rc-pj-leg-fmt__header {
+        top: 20px !important;
+        right: 20px !important;
+        gap: 10px !important;
+    }
+
+    .rc-pj-leg-fmt__pill {
+        height: 36px !important;
+        padding: 0 16px !important;
+        font-size: 12px !important;
+    }
+
+    .rc-pj-leg-fmt__arrow-circle {
+        width: 36px !important;
+        height: 36px !important;
+    }
+
+    .rc-pj-leg-fmt__container {
+        display: block !important;
+        height: auto !important;
+        margin: 0 !important;
+    }
+
+    .rc-pj-leg-fmt__title {
+        font-size: 16px !important;
+        margin-bottom: 20px !important;
+        opacity: 0.7 !important;
+    }
+
+    .rc-pj-leg-fmt__grid {
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 40px !important;
+    }
+
+    .rc-pj-leg-fmt__subtitle {
+        font-size: 32px !important;
+    }
+
+    .rc-pj-leg-fmt__desc {
+        font-size: 16px !important;
+    }
+
+    .rc-pj-leg-fmt__row {
+        flex-direction: column !important;
+        gap: 10px !important;
+    }
+
+    .rc-pj-leg-fmt__capsule {
+        width: 100% !important;
+        justify-content: center !important;
+        font-size: 18px !important;
+    }
+
+    .rc-pj-leg-fmt__footer {
+        position: relative !important;
+        margin-top: 40px !important;
+        justify-content: center !important;
+    }
+    .rc-pj-leg-fmt__bg {
+    height: 165vh !important;
+}
+}

@@ -1,0 +1,280 @@
+/* src/components/RC_Empresas/02_VisualElements/01_visualElementsPJ.css */
+/* PREFIJO ÚNICO: .rc-pj-visuals */
+
+.rc-pj-visuals {
+    position: relative;
+    height: 100%;
+    width: 100%;
+    background: #f4f4f4;
+    color: #000;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 0 5vw;
+    font-family: 'SequelSans', sans-serif;
+    overflow: hidden;
+}
+
+/* Globales */
+.rc-pj-visuals__strip {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 14px;
+    height: 100%;
+    background: linear-gradient(to bottom, #eac5ff 0%, #6168db 100%);
+    z-index: 20;
+    pointer-events: none;
+}
+
+.rc-pj-visuals__bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.8;
+    z-index: 1;
+    pointer-events: none;
+}
+
+/* Header */
+.rc-pj-visuals__header {
+    position: absolute;
+    top: 4vh;
+    right: 5vw;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.rc-pj-visuals__pill {
+    border: 1px solid #000;
+    color: #000;
+    border-radius: 100px;
+    padding: 10px 20px;
+    font-size: 15px;
+    font-weight: 500;
+    white-space: nowrap;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    letter-spacing: -0.6px;
+}
+
+.rc-pj-visuals__arrow-circle {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.rc-pj-visuals__arrow-circle img {
+    width: 100%;
+    height: auto;
+}
+
+/* Container */
+.rc-pj-visuals__container {
+    position: relative;
+    z-index: 10;
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+    height: auto;
+    min-height: 80vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+/* Grid */
+.rc-pj-visuals__grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5vw;
+    align-items: center;
+}
+
+/* Columna Izquierda */
+.rc-pj-visuals__left {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 25px;
+    text-align: left;
+}
+
+.rc-pj-visuals__title {
+    font-size: clamp(36px, 4vw, 56px);
+    font-weight: 600;
+    margin: 0;
+    line-height: 1;
+    letter-spacing: -2px;
+}
+
+.rc-pj-visuals__desc {
+    font-size: 16px;
+    line-height: 1.4;
+    color: #000;
+    margin: 0;
+    max-width: 550px;
+}
+
+/* --- BADGE NEGRO "NO GRADIENT" --- */
+.rc-pj-visuals__alert-badge {
+    background-color: #000;
+    color: #fff;
+    font-weight: 700;
+    font-size: 14px;
+    padding: 12px 24px;
+    border-radius: 100px;
+    width: fit-content;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-top: 10px;
+    min-width: 500px;
+    text-align: left;
+}
+
+/* --- CATEGORÍAS (Pill List) --- */
+.rc-pj-visuals__categories {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.rc-pj-cat-pill {
+    border: 1px solid #979797;
+    border-radius: 100px;
+    padding: 8px 20px;
+    font-size: 14px;
+    color: #333;
+    width: fit-content;
+    min-width: 500px;
+    text-align: left;
+}
+
+/* Columna Derecha (Imagen) */
+.rc-pj-visuals__right {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.rc-pj-visuals__img-wrapper {
+    width: 100%;
+    max-width: 500px;
+    height: auto;
+    border-radius: 40px;
+    overflow: hidden;
+    position: relative;
+}
+
+.rc-pj-visuals__img {
+    width: 100%;
+    height: auto;
+    display: block;
+    object-fit: cover;
+}
+
+/* Footer */
+.rc-pj-visuals__footer {
+    position: absolute;
+    bottom: 4vh;
+    left: 5vw;
+    right: 8vw;
+    border-top: 1px solid rgba(0, 0, 0, 0.1);
+    padding-top: 2vh;
+    display: flex;
+    justify-content: flex-end;
+    gap: 40px;
+    color: rgba(0, 0, 0, 0.5);
+    font-size: 12px;
+    z-index: 10;
+}
+
+/* --- RESPONSIVE CORREGIDO --- */
+@media (max-width: 900px) {
+    .rc-pj-visuals {
+        display: block !important;
+        height: 100dvh !important;
+        overflow-y: auto !important;
+        padding: 110px 20px 100px !important;
+        box-sizing: border-box !important;
+    }
+
+    .rc-pj-visuals__strip {
+        width: 6px !important;
+    }
+
+    /* HEADER ESCALADO (Igual que en Intro) */
+    .rc-pj-visuals__header {
+        top: 20px !important;
+        right: 15px !important;
+        transform: scale(0.7);
+        /* Reducimos tamaño visual */
+        transform-origin: top right;
+    }
+
+    /* Aseguramos que la píldora no se rompa */
+    .rc-pj-visuals__pill {
+        white-space: nowrap !important;
+    }
+
+    .rc-pj-visuals__container {
+        display: block !important;
+        height: auto !important;
+        margin: 0 !important;
+    }
+
+    .rc-pj-visuals__grid {
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 30px !important;
+    }
+
+    .rc-pj-visuals__title {
+        font-size: 32px !important;
+        margin-bottom: 10px;
+    }
+
+    .rc-pj-visuals__desc {
+        font-size: 15px !important;
+    }
+
+    /* --- FIX CLAVE: RESET DE ANCHO MÍNIMO --- */
+    .rc-pj-visuals__alert-badge,
+    .rc-pj-cat-pill {
+        min-width: 0 !important;
+        /* Eliminamos el ancho forzado de 500px */
+        width: 100% !important;
+        /* Ocupan el ancho disponible del cel */
+        box-sizing: border-box !important;
+        /* Padding incluido en el ancho */
+        font-size: 12px !important;
+        padding: 10px 15px !important;
+        text-align: center !important;
+    }
+
+    .rc-pj-visuals__img-wrapper {
+        border-radius: 20px !important;
+        margin-top: 10px;
+        width: 100% !important;
+        max-width: 100% !important;
+    }
+
+    .rc-pj-visuals__footer {
+        position: relative !important;
+        margin-top: 40px !important;
+        justify-content: center !important;
+    }
+    .rc-pj-visuals__bg {
+        height: 178vh !important;
+}
+
+}

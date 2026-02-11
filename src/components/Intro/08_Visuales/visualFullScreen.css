@@ -1,0 +1,52 @@
+/* visualFullScreen.css */
+
+.rp-full-screen {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    background-color: #000;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Franja lateral */
+.rp-full-screen__strip {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 14px;
+    height: 100%;
+    background: linear-gradient(to bottom, #eac5ff 0%, #6168db 100%);
+    z-index: 20;
+    pointer-events: none;
+}
+
+/* La Imagen por defecto (Para el Mobile Mockup está bien así) */
+.rp-full-screen__img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; 
+    object-position: center;
+    display: block;
+}
+
+/* --- RESPONSIVE --- */
+@media (max-width: 900px) {
+    
+    /* 1. Ajuste de la Barra (Más delgada) */
+    .rp-full-screen__strip {
+        width: 6px !important;
+        right: 0 !important;
+    }
+
+    /* 2. CLASE ESPECIAL: Para imágenes horizontales (Outdoor) */
+    /* Esto hará que la imagen se vea entera sin recortarse, aunque deje bandas negras */
+    .rp-img-contain-mobile {
+        object-fit: contain !important;
+        width: 150% !important;
+        height: auto !important; /* Altura natural */
+        max-height: 100% !important;
+    }
+}

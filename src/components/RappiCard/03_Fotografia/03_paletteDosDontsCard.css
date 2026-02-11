@@ -1,0 +1,317 @@
+/* 08_paletteDosDontsCard.css */
+
+.rp-pal-dd-card {
+    position: relative;
+    height: 100%;
+    width: 100%;
+    /* FONDO OSCURO */
+    background: #0d0d0d;
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 0 5vw;
+    font-family: 'SequelSans', sans-serif;
+    overflow: hidden;
+}
+
+/* Globales */
+.rp-pal-dd-card__strip {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 14px;
+    height: 100%;
+    background: linear-gradient(to bottom, #eac5ff 0%, #6168db 100%);
+    z-index: 20;
+    pointer-events: none;
+}
+
+.rp-pal-dd-card__bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.3;
+    z-index: 1;
+    pointer-events: none;
+}
+
+/* Header */
+.rp-pal-dd-card__header {
+    position: absolute;
+    top: 4vh;
+    right: 5vw;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.rp-pal-dd-card__pill {
+    border: 1px solid rgba(255, 255, 255, 0.7);
+    border-radius: 100px;
+    padding: 10px 24px;
+    font-size: 14px;
+    font-weight: 500;
+    white-space: nowrap;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    box-sizing: border-box;
+    color: #fff;
+}
+
+.rp-pal-dd-card__arrow-icon {
+    width: 40px;
+    height: 40px;
+}
+
+/* Container */
+.rp-pal-dd-card__container {
+    position: relative;
+    z-index: 10;
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+    height: auto;
+    /* Eliminamos el min-height que empuja todo hacia abajo */
+    min-height: unset; 
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    transition: transform 0.3s ease;
+}
+/* Títulos */
+.rp-pal-dd-card__title {
+    font-size: clamp(40px, 5vw, 64px);
+    font-weight: 500;
+    margin: 0;
+    line-height: 1;
+    color: #fff;
+    letter-spacing: -2px;
+}
+
+.rp-pal-dd-card__subtitle {
+    font-size: 24px;
+    font-weight: 400;
+    color: #ccc;
+    margin: 10px 0 50px 0;
+    letter-spacing: -0.5px;
+}
+
+/* --- GRID --- */
+.rp-pal-dd-card__grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5vw;
+    align-items: start;
+}
+
+.rp-pal-dd-card__col {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    align-items: center;
+    width: 100%;
+}
+
+/* Reutilizamos las clases de Badge de RappiCard que creamos antes */
+.rp-badge-rc {
+    display: inline-block;
+    border-radius: 50px;
+    padding: 8px 30px;
+    font-size: 16px;
+    font-weight: 500;
+    width: fit-content;
+    text-transform: uppercase;
+    background: transparent !important;
+    letter-spacing: 0.5px;
+    color: #fff;
+}
+
+.rp-badge-rc--dont {
+    border: 1px solid #ff4d4d;
+}
+
+.rp-badge-rc--do {
+    border: 1px solid #2ecc71;
+}
+
+
+/* Lista de Imágenes */
+.rp-pal-dd-card__list {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    /* Espacio entre las dos imágenes de la misma columna */
+    width: 100%;
+    align-items: center;
+}
+
+.rp-pal-dd-card__item {
+    position: relative;
+    width: 100%;
+    max-width: 450px;
+    /* Si las imágenes son rectangulares, no forzamos aspect-ratio cuadrado */
+}
+
+.rp-pal-img {
+    width: 100%;
+    height: auto;
+    display: block;
+    /* Borde sutil opcional */
+    /* border: 1px solid rgba(255,255,255,0.1); */
+}
+
+/* Iconos flotantes */
+.rp-icon-indicator {
+    position: absolute;
+    top: 50%;
+    right: -25px;
+    transform: translateY(-50%);
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    font-weight: bold;
+    z-index: 5;
+}
+
+.rp-icon-cross {
+    background-color: #ff6b6b;
+}
+
+.rp-icon-check {
+    background-color: #2ecc71;
+}
+
+
+/* Footer */
+.rp-pal-dd-card__footer {
+    position: absolute;
+    bottom: 4vh;
+    left: 5vw;
+    right: 8vw;
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+    padding-top: 2vh;
+    display: flex;
+    justify-content: flex-end;
+    gap: 40px;
+    color: rgba(255, 255, 255, 0.5);
+    font-size: 12px;
+    z-index: 10;
+}
+/* --- ESCALADO PARA LAPTOPS PEQUEÑAS (Pantallas muy bajitas) --- */
+@media (max-height: 800px) and (min-width: 901px) {
+    .rp-pal-dd-card__container {
+        /* Un escalado mucho más suave, solo el 15% */
+        transform: scale(0.85); 
+        transform-origin: center center;
+    }
+}
+
+/* --- PANTALLAS ESTÁNDAR Y GRANDES (Aquí es donde se veía mal) --- */
+@media (min-height: 801px) and (min-width: 901px) {
+    .rp-pal-dd-card__container {
+        /* Tamaño real */
+        transform: scale(1);
+        /* Centrado manual para que no flote arriba */
+        margin-top: 2vh; 
+    }
+    
+    .rp-pal-dd-card__grid {
+        /* Aumentamos el gap para llenar más espacio horizontal */
+        gap: 6vw; 
+    }
+
+    .rp-pal-dd-card__title {
+        /* Forzamos el tamaño máximo del clamp */
+        font-size: 64px; 
+    }
+}
+/* --- RESPONSIVE FIX --- */
+@media (max-width: 900px) {
+    .rp-pal-dd-card {
+        display: block !important;
+        height: 100dvh !important;
+        overflow-y: auto !important;
+        overflow-x: hidden !important;
+        padding: 110px 20px 100px !important;
+        background: #0d0d0d !important;
+    }
+
+    .rp-pal-dd-card__strip {
+        width: 6px !important;
+        right: 0 !important;
+    }
+
+    .rp-pal-dd-card__header {
+        top: 20px !important;
+        right: 20px !important;
+        gap: 10px !important;
+    }
+    .rp-pal-dd-card__bg {
+        height: 200vh !important;
+
+}
+
+
+    .rp-pal-dd-card__pill {
+        height: 36px !important;
+        padding: 0 16px !important;
+        font-size: 12px !important;
+    }
+
+    .rp-pal-dd-card__arrow-icon {
+        width: 34px !important;
+        height: 34px !important;
+    }
+
+    .rp-pal-dd-card__container {
+        display: block !important;
+        height: auto !important;
+        margin: 0 !important;
+    }
+
+    .rp-pal-dd-card__title {
+        font-size: 36px !important;
+        margin-bottom: 5px !important;
+    }
+
+    .rp-pal-dd-card__subtitle {
+        font-size: 18px !important;
+        margin-bottom: 30px !important;
+    }
+
+    /* GRID Vertical */
+    .rp-pal-dd-card__grid {
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 50px !important;
+    }
+
+    .rp-pal-dd-card__col {
+        width: 100% !important;
+    }
+
+    /* Iconos dentro en móvil */
+    .rp-icon-indicator {
+        right: 10px !important;
+        top: 10px !important;
+        transform: none !important;
+    }
+
+    .rp-pal-dd-card__footer {
+        position: relative !important;
+        margin-top: 40px !important;
+        justify-content: center !important;
+        padding-top: 20px !important;
+    }
+}

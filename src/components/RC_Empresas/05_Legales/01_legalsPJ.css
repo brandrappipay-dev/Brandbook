@@ -1,0 +1,250 @@
+/* src/components/RC_Empresas/03_Legales/08_legalsPJ.css */
+/* PREFIJO: .rc-pj-leg */
+
+.rc-pj-leg {
+    position: relative;
+    height: 100%;
+    width: 100%;
+    background: #f4f4f4; 
+    color: #000;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 0 5vw;
+    font-family: 'SequelSans', sans-serif;
+    overflow: hidden;
+}
+
+/* Globales */
+.rc-pj-leg__strip {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 14px;
+    height: 100%;
+    background: linear-gradient(to bottom, #eac5ff 0%, #6168db 100%);
+    z-index: 20;
+    pointer-events: none;
+}
+
+.rc-pj-leg__bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.8;
+    z-index: 1;
+    pointer-events: none;
+}
+
+/* Header */
+.rc-pj-leg__header {
+    position: absolute;
+    top: 4vh;
+    right: 5vw;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.rc-pj-leg__pill {
+    border: 1px solid rgba(0, 0, 0, 0.5);
+    color: #000;
+    border-radius: 100px;
+    padding: 10px 24px;
+    font-size: 14px;
+    font-weight: 500;
+    white-space: nowrap;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    box-sizing: border-box;
+}
+
+.rc-pj-leg__arrow-circle {
+    width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+}
+
+.rc-pj-leg__arrow-circle img {
+    width: 100%;
+    height: auto;
+}
+
+/* Container */
+.rc-pj-leg__container {
+    position: relative;
+    z-index: 10;
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+    height: auto;
+    min-height: 80vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+/* Título */
+.rc-pj-leg__title {
+    font-size: clamp(40px, 5vw, 64px);
+    font-weight: 600;
+    letter-spacing: -2px;
+    color: #000;
+    margin: 0 0 40px 0;
+    line-height: 1;
+}
+
+/* Grid */
+.rc-pj-leg__grid {
+    display: grid;
+    grid-template-columns: 0.45fr 0.55fr; /* Proporción para texto e imagen */
+    gap: 5vw;
+    align-items: start;
+}
+
+/* Columna Izquierda (Texto) */
+.rc-pj-leg__left {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.rc-pj-leg__intro {
+    font-size: 18px;
+    line-height: 1.5;
+    color: #000;
+    margin: 0;
+}
+
+/* Lista Legal */
+.rc-pj-leg__list {
+    margin-top: 10px;
+}
+
+.rc-pj-leg__divider {
+    border: none;
+    border-top: 1px solid rgba(0,0,0,0.15); /* Línea gris sutil */
+    margin: 0;
+    width: 100%;
+}
+
+.rc-pj-leg__item {
+    font-size: 16px;
+    line-height: 1.4;
+    color: #000;
+    padding: 15px 0;
+    margin: 0;
+}
+
+/* Columna Derecha (Imagen) */
+.rc-pj-leg__right {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+}
+
+.rc-pj-leg__img {
+    width: 100%;
+    height: auto;
+    max-width: 800px; /* Tamaño controlado */
+    object-fit: contain;
+}
+
+/* Footer */
+.rc-pj-leg__footer {
+    position: absolute;
+    bottom: 4vh;
+    left: 5vw;
+    right: 8vw;
+    border-top: 1px solid rgba(0, 0, 0, 0.1);
+    padding-top: 2vh;
+    display: flex;
+    justify-content: flex-end;
+    gap: 40px;
+    color: rgba(0, 0, 0, 0.5);
+    font-size: 12px;
+    z-index: 10;
+}
+
+/* --- RESPONSIVE FIX --- */
+@media (max-width: 900px) {
+    .rc-pj-leg__strip { width: 6px !important; right: 0 !important; }
+    
+    .rc-pj-leg__header {
+        top: 20px !important;
+        right: 20px !important;
+        gap: 10px !important;
+    }
+    .rc-pj-leg__pill { height: 36px !important; padding: 0 16px !important; font-size: 12px !important; }
+    .rc-pj-leg__arrow-circle { width: 36px !important; height: 36px !important; }
+
+    /* Scrollable */
+    .rc-pj-leg {
+        display: block !important;
+        width: 100vw !important;
+        height: 100dvh !important;
+        padding: 110px 20px 150px !important;
+        overflow-y: auto !important;
+        overflow-x: hidden !important;
+    }
+
+    .rc-pj-leg__container {
+        display: block !important;
+        height: auto !important;
+        margin: 0 !important;
+    }
+
+    .rc-pj-leg__title {
+        font-size: 36px !important;
+        margin-bottom: 30px !important;
+    }
+
+    /* Grid vertical */
+    .rc-pj-leg__grid {
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 40px !important;
+    }
+
+    /* Imagen primero en móvil (opcional, pero ayuda a entender de qué hablamos) */
+    .rc-pj-leg__right {
+        order: -1 !important;
+        width: 100% !important;
+    }
+
+    .rc-pj-leg__img {
+        width: 100% !important;
+    }
+
+    /* Textos */
+    .rc-pj-leg__left {
+        width: 100% !important;
+        gap: 20px !important;
+    }
+
+    .rc-pj-leg__intro {
+        font-size: 16px !important;
+    }
+
+    .rc-pj-leg__item {
+        font-size: 15px !important;
+        padding: 12px 0 !important;
+    }
+
+    .rc-pj-leg__footer {
+        position: relative !important;
+        margin-top: 40px !important;
+        justify-content: center !important;
+    }
+    .rc-pj-leg__bg {
+    height: 165vh !important;
+}
+}

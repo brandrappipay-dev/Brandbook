@@ -1,0 +1,193 @@
+.rp-tool {
+  position: relative;
+  height: 100%; /* Ocupa el 100% de la sección */
+  width: 100%;
+  background: #000;
+  color: #fff;
+  display: flex;
+  /* VOLVEMOS AL CENTRO AUTOMÁTICO */
+  align-items: center; 
+  justify-content: center;
+  padding: 0 5vw; /* Sin padding arriba extra */
+  font-family: 'SequelSans', sans-serif;
+  overflow: hidden;
+}
+
+/* Franja lateral */
+.rp-tool__strip {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 14px;
+  height: 100%;
+  background: linear-gradient(to bottom, #eac5ff 0%, #6168db 100%);
+  z-index: 20;
+  pointer-events: none;
+}
+
+/* Tag superior */
+.rp-tool__tag {
+  position: absolute;
+  top: 4vh;
+  right: 5vw;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: 100px;
+  padding: 8px 24px;
+  font-size: 14px;
+  font-weight: 400;
+  z-index: 10;
+}
+
+/* Grid Layout */
+.rp-tool__container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  width: 100%;
+  max-width: 1400px;
+  /* CAMBIO: Usamos una altura flexible pero contenida para centrar el bloque entero */
+  height: auto;
+  max-height: 90vh; 
+  align-items: center;
+  gap: 4vw;
+}
+
+/* Imagen */
+.rp-tool__image-col {
+  display: flex;
+  align-items: center;
+  justify-content: center; /* Centrar la imagen en su columna */
+  height: 100%;
+}
+
+.rp-tool__img {
+  width: auto; /* Dejamos que el ancho se ajuste */
+  max-width: 100%;
+  /* CAMBIO CLAVE: Aumentamos el tamaño permitido de la imagen */
+  /* Antes era 55vh, ahora 75vh para que se vea GRANDE */
+  max-height: 75vh; 
+  object-fit: contain;
+}
+
+/* Texto */
+.rp-tool__text-col {
+  display: flex;
+  align-items: center;
+  /* Un pequeño margen negativo a la izquierda para acercarlo a la foto si es necesario */
+  padding-left: 20px; 
+}
+
+.rp-tool__title {
+  /* Hacemos la fuente un poco más masiva */
+  font-size: clamp(45px, 6.5vw, 100px); 
+  line-height: 0.95; /* Más pegadito */
+  font-weight: 400;
+  letter-spacing: -0.04em;
+  color: #fff;
+}
+
+/* Efecto de Subrayado */
+.rp-tool__underline {
+  position: relative;
+  display: inline-block;
+  font-weight: 500;
+}
+
+.rp-tool__underline::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 2px;
+  width: 100%;
+  height: 3px;
+  background-color: #fff;
+}
+
+/* Footer */
+.rp-tool__footer {
+  position: absolute;
+  bottom: 4vh;
+  left: 5vw;
+  right: 8vw;
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+  padding-top: 2vh;
+  display: flex;
+  justify-content: flex-end;
+  gap: 40px;
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 12px;
+}
+/* --- RESPONSIVE FIX: HERRAMIENTA LIFEHACKERS --- */
+@media (max-width: 900px) {
+
+    /* 1. Franja lateral delgada */
+    .rp-tool__strip {
+        width: 6px !important;
+        right: 0 !important;
+    }
+
+    /* 2. CONTENEDOR VENTANA (Scroll + Aire) */
+    .rp-tool {
+        display: block !important;
+        width: 100vw !important;
+        height: 100dvh !important;
+        background: #000 !important;
+        
+        /* PADDING: 
+           110px Arriba (Header)
+           20px Lados
+           120px Abajo (Footer)
+        */
+        padding: 110px 20px 120px !important;
+        
+        overflow-y: auto !important;
+        overflow-x: hidden !important;
+        box-sizing: border-box !important;
+    }
+
+    .rp-tool__container {
+        display: flex !important;
+        flex-direction: column !important;
+        height: auto !important;
+        margin: 0 !important;
+        gap: 40px !important; /* Separación rica entre foto y texto */
+    }
+
+    /* 3. IMAGEN (Collage) */
+    .rp-tool__image-col {
+        width: 100% !important;
+        justify-content: center !important;
+        height: auto !important;
+    }
+
+    .rp-tool__img {
+        width: 100% !important;
+        max-width: 350px !important; /* Controlamos que no sea gigante */
+        height: auto !important;
+        object-fit: contain !important;
+    }
+
+    /* 4. TEXTO */
+    .rp-tool__text-col {
+        width: 100% !important;
+        padding-left: 0 !important;
+        justify-content: center !important;
+    }
+
+    .rp-tool__title {
+        font-size: 36px !important; /* Tamaño seguro para "Lifehackers" */
+        line-height: 1.1 !important;
+        text-align: center !important;
+        width: 100% !important;
+    }
+
+    /* Footer */
+    .rp-tool__footer {
+        position: relative !important;
+        margin-top: 40px !important;
+        justify-content: center !important;
+        bottom: auto !important;
+        left: auto !important;
+        right: auto !important;
+        padding-top: 10px !important;
+    }
+}

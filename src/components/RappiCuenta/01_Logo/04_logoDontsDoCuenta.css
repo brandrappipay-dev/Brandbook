@@ -1,0 +1,291 @@
+/* 04_logoDontsDoCuenta.css */
+/* PREFIJO ÚNICO PARA CLASES INTERNAS: .logo-dd-* */
+
+.rp-logo-dd-acc {
+    position: relative;
+    height: 100%;
+    width: 100%;
+    background: #f4f4f4;
+    color: #000;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 0 5vw;
+    font-family: 'SequelSans', sans-serif;
+    overflow: hidden;
+}
+
+/* Globales del componente */
+.rp-logo-dd-acc__strip {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 14px;
+    height: 100%;
+    background: linear-gradient(to bottom, #eac5ff 0%, #6168db 100%);
+    z-index: 20;
+}
+
+.rp-logo-dd-acc__bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.8;
+    z-index: 1;
+}
+
+.rp-logo-dd-acc__header {
+    position: absolute;
+    top: 4vh;
+    right: 5vw;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.rp-logo-dd-acc__pill {
+    border: 1px solid rgba(0, 0, 0, 0.5);
+    color: #000;
+    border-radius: 100px;
+    padding: 10px 24px;
+    font-size: 14px;
+    font-weight: 500;
+    white-space: nowrap;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    box-sizing: border-box;
+}
+
+.rp-logo-dd-acc__arrow-circle {
+    width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+}
+
+.rp-logo-dd-acc__arrow-circle img {
+    width: 100%;
+    height: auto;
+}
+
+.rp-logo-dd-acc__container {
+    position: relative;
+    z-index: 10;
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+    height: auto;
+    min-height: 80vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.rp-logo-dd-acc__title {
+    font-size: clamp(40px, 5vw, 64px);
+    font-weight: 500;
+    margin: 0;
+    line-height: 1;
+    color: #000;
+    letter-spacing: -2px;
+}
+
+.rp-logo-dd-acc__subtitle {
+    font-size: 24px;
+    font-weight: 400;
+    color: #666;
+    margin: 10px 0 50px 0;
+    letter-spacing: -0.5px;
+}
+
+/* GRID PRINCIPAL */
+.rp-logo-dd-acc__grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5vw;
+    align-items: start;
+}
+
+.rp-logo-dd-acc__col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    width: 100%;
+}
+
+/* --- CLASES ÚNICAS (Renombradas) --- */
+
+/* 1. BADGES */
+.logo-dd-row-badge {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+
+.logo-dd-badge {
+    display: inline-block;
+    border-radius: 50px;
+    padding: 8px 30px;
+    font-size: 16px;
+    font-weight: 500;
+    text-transform: uppercase;
+    background: transparent;
+    letter-spacing: 0.5px;
+}
+
+.logo-dd-badge--dont {
+    border: 1px solid #ff4d4d;
+    color: #000;
+}
+
+.logo-dd-badge--do {
+    border: 1px solid #2ecc71;
+    color: #000;
+}
+
+/* 2. IMAGEN */
+.logo-dd-row-img {
+    width: 100%;
+    max-width: 550px;
+    display: flex;
+    justify-content: center;
+}
+
+.logo-dd-row-img img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* 3. ICONOS */
+.logo-dd-row-icon {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    padding: 10px 0;
+}
+
+.logo-dd-indicator {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    font-weight: bold;
+    flex-shrink: 0;
+}
+
+.logo-dd-cross {
+    background-color: #ff6b6b;
+}
+
+.logo-dd-check {
+    background-color: #2ecc71;
+}
+
+/* 4. TEXTO */
+.logo-dd-row-text {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+
+.rp-logo-dd-acc__reason {
+    font-size: 18px;
+    line-height: 1.4;
+    color: #333;
+    text-align: center;
+    max-width: 420px;
+    margin: 0;
+}
+
+.rp-logo-dd-acc__footer {
+    position: absolute;
+    bottom: 4vh;
+    left: 5vw;
+    right: 8vw;
+    border-top: 1px solid rgba(0, 0, 0, 0.1);
+    padding-top: 2vh;
+    display: flex;
+    justify-content: flex-end;
+    gap: 40px;
+    color: rgba(0, 0, 0, 0.5);
+    font-size: 12px;
+    z-index: 10;
+}
+
+/* --- AJUSTE RESPONSIVE (Laptops / 1600x900) --- */
+/* Aplicamos esto para pantallas menores a 1680px o con poca altura */
+@media (max-width: 1680px), (max-height: 900px) {
+    
+    /* Reducimos el contenedor un poco */
+    .rp-logo-dd-acc__container {
+        max-width: 1100px; /* Antes 1400px */
+        min-height: 70vh;  /* Permitimos que se encoja verticalmente */
+    }
+
+    /* Reducimos el tamaño de la imagen significativamente (el mayor problema) */
+    .logo-dd-row-img {
+        max-width: 400px; /* Antes 550px */
+    }
+
+    /* Ajustamos textos un tris más pequeños */
+    .rp-logo-dd-acc__title {
+        font-size: 42px; /* Forzamos menor tamaño */
+    }
+
+    .rp-logo-dd-acc__subtitle {
+        font-size: 20px;
+        margin: 5px 0 30px 0; /* Menos margen inferior */
+    }
+
+    .rp-logo-dd-acc__reason {
+        font-size: 15px; /* Un poco más pequeño para que no ocupe tanto alto */
+        max-width: 380px;
+    }
+
+    /* Reducimos espacios del grid y columnas */
+    .rp-logo-dd-acc__grid {
+        gap: 2vw;
+    }
+    
+    .rp-logo-dd-acc__col {
+        gap: 10px; /* Menos espacio entre badge, img, icono y texto */
+    }
+    
+    .logo-dd-badge {
+        padding: 6px 20px; /* Badge un poco más compacto */
+        font-size: 14px;
+    }
+}
+
+/* --- RESPONSIVE MOBILE ORIGINAL (Mantener abajo) --- */
+@media (max-width: 900px) {
+    .rp-logo-dd-acc {
+        padding: 110px 20px 100px !important;
+        display: block !important;
+        overflow-y: scroll !important;
+    }
+
+    .rp-logo-dd-acc__grid {
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 60px !important;
+    }
+
+    .rp-logo-dd-acc__footer {
+        position: relative !important;
+        margin-top: 40px !important;
+    }
+}

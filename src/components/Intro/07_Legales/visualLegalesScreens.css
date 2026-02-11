@@ -1,0 +1,309 @@
+/* visualLegalesScreens.css */
+
+/* --- CONTENEDOR PRINCIPAL --- */
+.rp-leg-screens {
+    position: relative;
+    height: 100%;
+    width: 100%;
+    background: #000;
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 0 5vw;
+    font-family: 'SequelSans', sans-serif;
+    overflow: hidden;
+}
+
+/* Globales */
+.rp-leg-screens__strip {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 14px;
+    height: 100%;
+    background: linear-gradient(to bottom, #eac5ff 0%, #6168db 100%);
+    z-index: 20;
+    pointer-events: none;
+}
+
+.rp-leg-screens__header {
+    position: absolute;
+    top: 4vh;
+    right: 5vw;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    z-index: 10;
+}
+
+.rp-leg-screens__pill-header {
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    border-radius: 100px;
+    padding: 8px 24px;
+    font-size: 14px;
+    font-weight: 400;
+}
+
+.rp-leg-screens__arrow-circle {
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.rp-leg-screens__arrow-circle img {
+    width: 100%;
+    height: auto;
+}
+
+.rp-leg-screens__footer {
+    position: absolute;
+    bottom: 4vh;
+    left: 5vw;
+    right: 8vw;
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+    padding-top: 2vh;
+    display: flex;
+    justify-content: flex-end;
+    gap: 40px;
+    color: rgba(255, 255, 255, 0.5);
+    font-size: 12px;
+}
+/* --- ------------------------------------------------------------------------------------------------ --- */
+
+/* --- CONTENIDO INTERNO --- */
+.rp-leg-screens__container {
+width: 100%;
+    max-width: 1500px;
+    margin: 0 auto;
+
+    margin-top: -2%; 
+    height: auto;
+    min-height: unset; /* Quitamos la altura mínima forzada */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    /* Transición suave */
+    transition: transform 0.3s ease;
+}
+
+.rp-leg-screens__title {
+    font-size: clamp(34px, 4.5vw, 56px);
+    font-weight: 500;
+    margin: 0 0 10px 0;
+    letter-spacing: -1px;
+}
+
+/* Bloque de Texto Centrado */
+.rp-leg-screens__center-block {
+    text-align: center;
+    max-width: 1000px;
+    margin: 0 auto 40px auto;
+}
+
+.rp-leg-screens__subtitle {
+    font-size: 32px;
+    font-weight: 500;
+    margin-bottom: 10px;
+    line-height: 1.2;
+}
+
+.rp-leg-screens__desc {
+    font-size: 20px;
+    line-height: 1.5;
+    color: #e0e0e0;
+    margin: 0;
+}
+
+/* Grid de 4 Columnas para los Formatos */
+.rp-leg-screens__grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1.8fr; 
+    gap: 0.5vw;
+    align-items: flex-start; /* Alineamos abajo para que se vea ordenado */
+    width: 100%;
+}
+.rp-leg-screens__item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+.rp-leg-screens__format-name {
+    font-size: 18px;
+    font-weight: 400;
+}
+
+/* Píldora de dimensiones ("Al: 180 px") */
+.rp-leg-screens__dim-pill {
+    background-color: #fff;
+    color: #000;
+    border-radius: 50px;
+    padding: 8px 20px;
+    font-size: 16px;
+    font-weight: 500;
+    margin-bottom: 10px;
+}
+
+.rp-leg-screens__img-container {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    /* Alineamos abajo para que se vean parejos */
+}
+
+.rp-leg-screens__img {
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+    max-height: 370px; 
+}
+@media (max-height: 850px) and (min-width: 901px) {
+    .rp-leg-screens__container {
+        /* Escalamos al 80% para que los formatos verticales quepan */
+        transform: scale(0.80);
+        transform-origin: center center;
+    }
+}
+
+/* --- FIX PARA PANTALLAS GRANDES --- */
+@media (min-height: 851px) and (min-width: 901px) {
+    .rp-leg-screens__container {
+        transform: scale(1);
+        /* Ajustamos el margen superior para pantallas altas */
+        margin-top: 4vh; 
+    }
+}
+/* --- RESPONSIVE FIX: FORMATOS DE PANTALLA (Scroll Horizontal) --- */
+@media (max-width: 900px) {
+
+    /* 1. Franja lateral */
+    .rp-leg-screens__strip {
+        width: 6px !important;
+        right: 0 !important;
+    }
+
+    /* 2. CONTENEDOR VENTANA (Scroll Vertical) */
+    .rp-leg-screens {
+        display: block !important;
+        width: 100vw !important;
+        height: 100dvh !important;
+        background: #000 !important;
+        padding: 110px 20px 100px !important;
+        
+        overflow-y: hidden;
+        overflow-x: hidden !important;
+        box-sizing: border-box !important;
+    }
+
+    .rp-leg-screens__container {
+        display: block !important;
+        height: auto !important;
+        margin: 0 !important;
+    }
+
+    /* 3. HEADER (Tag + Flecha) */
+    .rp-leg-screens__header {
+        top: 30px !important;
+        right: 20px !important;
+        gap: 10px !important;
+    }
+
+    .rp-leg-screens__pill-header {
+        padding: 6px 16px !important;
+        font-size: 12px !important;
+    }
+
+    .rp-leg-screens__arrow-circle {
+        width: 30px !important;
+        height: 30px !important;
+    }
+
+    /* 4. TÍTULO Y TEXTOS */
+    .rp-leg-screens__title {
+        font-size: 16px !important;
+        margin-bottom: 20px !important;
+        margin-top: 10px !important;
+        opacity: 0.7 !important;
+        text-transform: uppercase !important;
+        letter-spacing: 1px !important;
+    }
+
+    .rp-leg-screens__center-block {
+        text-align: left !important; /* Alineamos a la izquierda en móvil */
+        margin-bottom: 30px !important;
+        width: 100% !important;
+    }
+
+    .rp-leg-screens__subtitle {
+        font-size: 28px !important;
+        line-height: 1.1 !important;
+        margin-bottom: 15px !important;
+    }
+
+    .rp-leg-screens__desc {
+        font-size: 14px !important;
+        line-height: 1.5 !important;
+        color: #d1d1d1 !important;
+    }
+
+    /* 5. GRID DE CELULARES (¡SCROLL HORIZONTAL!) */
+    .rp-leg-screens__grid {
+        display: flex !important;
+        flex-direction: row !important; /* Fila horizontal */
+        overflow-x: auto !important; /* Permitir scroll lateral */
+        gap: 20px !important;
+        padding-bottom: 20px !important; /* Espacio para la barra de scroll */
+        width: 100% !important;
+        /* Scroll suave */
+        scroll-snap-type: x mandatory; 
+        -webkit-overflow-scrolling: touch;
+    }
+
+    /* Cada item (celular) */
+    .rp-leg-screens__item {
+        flex: 0 0 70% !important; /* Cada celular ocupa el 70% del ancho */
+        scroll-snap-align: center; /* Se centra al soltar */
+        background: rgba(255,255,255,0.05) !important;
+        border-radius: 20px !important;
+        padding: 20px !important;
+        box-sizing: border-box !important;
+    }
+
+    .rp-leg-screens__img-container {
+        height: 300px !important; /* Altura fija para alinear */
+        align-items: center !important;
+    }
+
+    .rp-leg-screens__img {
+        max-height: 100% !important;
+        width: auto !important;
+        max-width: 100% !important;
+    }
+
+    .rp-leg-screens__format-name {
+        font-size: 16px !important;
+        margin-top: 10px !important;
+    }
+
+    .rp-leg-screens__dim-pill {
+        font-size: 14px !important;
+        padding: 6px 14px !important;
+    }
+
+    /* Footer */
+    .rp-leg-screens__footer {
+        position: relative !important;
+        margin-top: 10px !important;
+        justify-content: center !important;
+        bottom: auto !important;
+        left: auto !important;
+        right: auto !important;
+        padding-top: 10px !important;
+        border-top: 1px solid rgba(255,255,255,0.1) !important;
+    }
+}

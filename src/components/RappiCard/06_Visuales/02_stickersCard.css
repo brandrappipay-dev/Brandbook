@@ -1,0 +1,214 @@
+/* stickersCard.css */
+
+.rc-stick-card {
+    position: relative;
+    height: 100%;
+    width: 100%;
+    background: #0d0d0d;
+    /* Fondo Oscuro */
+    color: #fff;
+    /* Texto Blanco */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 0 5vw;
+    font-family: 'SequelSans', sans-serif;
+    overflow: hidden;
+}
+
+/* Globales */
+.rc-stick-card__strip {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 14px;
+    height: 100%;
+    background: linear-gradient(to bottom, #eac5ff 0%, #6168db 100%);
+    z-index: 20;
+    pointer-events: none;
+}
+
+.rc-stick-card__bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.3;
+    z-index: 1;
+    pointer-events: none;
+}
+
+/* Header */
+.rc-stick-card__header {
+    position: absolute;
+    top: 4vh;
+    right: 5vw;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    z-index: 10;
+}
+
+.rc-stick-card__pill {
+    border: 1px solid rgba(255, 255, 255, 0.7);
+    border-radius: 100px;
+    padding: 10px 24px;
+    font-size: 14px;
+    font-weight: 500;
+    color: #fff;
+    height: 44px;
+    display: flex;
+    align-items: center;
+}
+
+.rc-stick-card__arrow {
+    width: 40px;
+    height: 40px;
+}
+
+/* Container */
+.rc-stick-card__container {
+    position: relative;
+    z-index: 10;
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+    height: auto;
+    min-height: 70vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Títulos */
+.rc-stick-card__titles {
+    text-align: center;
+    margin-bottom: 60px;
+    max-width: 800px;
+}
+
+.rc-stick-card__title {
+    font-size: clamp(50px, 7vw, 100px);
+    font-weight: 500;
+    margin: 0 0 20px 0;
+    letter-spacing: -2px;
+    color: #fff;
+    line-height: 1;
+}
+
+.rc-stick-card__desc {
+    font-size: 24px;
+    color: #ccc;
+    line-height: 1.4;
+    font-weight: 400;
+}
+
+/* ROW DE STICKERS */
+.rc-stick-card__row {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    gap: 30px;
+    width: 100%;
+    flex-wrap: wrap;
+}
+
+.rc-stick-card__item {
+    width: 250px;
+    height: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.rc-stick-card__item img {
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+    transition: transform 0.3s ease;
+}
+
+.rc-stick-card__item img:hover {
+    transform: scale(1.05) rotate(3deg);
+}
+
+/* Footer */
+.rc-stick-card__footer {
+    position: absolute;
+    bottom: 4vh;
+    left: 5vw;
+    right: 8vw;
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+    padding-top: 2vh;
+    display: flex;
+    justify-content: flex-end;
+    gap: 40px;
+    color: rgba(255, 255, 255, 0.5);
+    font-size: 12px;
+    z-index: 10;
+}
+
+/* --- RESPONSIVE --- */
+@media (max-width: 900px) {
+    .rc-stick-card {
+        display: block !important;
+        height: 100dvh !important;
+        padding: 110px 20px 100px !important;
+        overflow-y: hidden !important;
+        background: #0d0d0d !important;
+    }
+    .rc-stick-card__bg {
+        height: 200vh !important;
+
+}
+    .rc-stick-card__strip {
+        width: 6px !important;
+        right: 0 !important;
+        height: 120% !important;
+    }
+
+
+    .rc-stick-card__header {
+        top: 20px !important;
+        right: 20px !important;
+    }
+    .rc-stick-card__arrow {
+       width: 34px !important;
+        height: 34px !important;
+}
+
+    .rc-stick-card__pill {
+        height: 36px !important;
+        font-size: 12px !important;
+    }
+
+    .rc-stick-card__titles {
+        margin-bottom: 40px !important;
+    }
+
+    .rc-stick-card__title {
+        font-size: 36px !important;
+        margin-bottom: 10px !important;
+    }
+
+    .rc-stick-card__desc {
+        font-size: 14px !important;
+        padding: 0 10px !important;
+    }
+
+    .rc-stick-card__row {
+        gap: 20px !important;
+    }
+
+    .rc-stick-card__item {
+        width: 42% !important;
+    }
+
+    .rc-stick-card__footer {
+        position: relative !important;
+        margin-top: 40px !important;
+    }
+}

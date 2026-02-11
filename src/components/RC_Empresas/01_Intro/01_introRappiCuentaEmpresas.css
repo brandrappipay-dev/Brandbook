@@ -1,0 +1,275 @@
+/* src/components/RC_Empresas/00_Intro/introRappiCuentaEmpresas_Part1.css */
+/* PREFIJO ÚNICO: .rc-pj-product */
+
+.rc-pj-product {
+    position: relative;
+    height: 100%;
+    width: 100%;
+    background: #f4f4f4; 
+    color: #000;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 0 5vw;
+    font-family: 'SequelSans', sans-serif;
+    overflow: hidden;
+}
+
+/* Franja y Fondo */
+.rc-pj-product__strip {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 14px;
+    height: 100%;
+    background: linear-gradient(to bottom, #eac5ff 0%, #6168db 100%);
+    z-index: 20;
+    pointer-events: none;
+}
+
+.rc-pj-product__bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.8;
+    z-index: 1;
+    pointer-events: none;
+}
+
+/* Header */
+.rc-pj-product__header {
+    position: absolute;
+    top: 4vh;
+    right: 5vw;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.rc-pj-product__pill {
+    border: 1px solid #000;
+    color: #000;
+    border-radius: 100px;
+    padding: 10px 20px;
+    font-size: 15px;
+    font-weight: 500;
+    white-space: nowrap;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    letter-spacing: -0.6px;
+}
+
+.rc-pj-product__arrow-circle {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.rc-pj-product__arrow-circle img {
+    width: 100%;
+    height: auto;
+}
+
+/* Container */
+.rc-pj-product__container {
+    position: relative;
+    z-index: 10;
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+    height: auto;
+    min-height: 80vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+/* Grid Layout */
+.rc-pj-product__grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* 50/50 equilibrado para este slide */
+    gap: 5vw;
+    align-items: center;
+}
+
+/* Columna Izquierda (Texto) */
+.rc-pj-product__left {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 30px;
+    text-align: left;
+}
+
+/* Logo en vez de texto */
+.rc-pj-product__logo-title {
+    width: 100%;
+    max-width: 380px; /* Ajusta según el tamaño de tu logo */
+    height: auto;
+    margin-bottom: 10px;
+}
+
+.rc-pj-product__text-content {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.rc-pj-product__desc {
+    font-size: 18px;
+    line-height: 1.4;
+    color: #000;
+    margin: 0;
+}
+
+/* Lista de beneficios */
+.rc-pj-product__list-block {
+    margin-top: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.rc-pj-product__list-title {
+    font-size: 18px;
+    font-weight: 600; /* Bold fuerte */
+    margin: 0;
+}
+
+.rc-pj-product__list-item {
+    font-size: 16px;
+    line-height: 1.4;
+    color: #333;
+    margin: 0;
+}
+
+/* Columna Derecha (Imagen) */
+.rc-pj-product__right {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+}
+
+.rc-pj-product__img-wrapper {
+    width: 100%;
+    max-width: 550px;
+    height: auto;
+    border-radius: 40px;
+    overflow: hidden;
+    position: relative;
+}
+
+.rc-pj-product__img {
+    width: 100%;
+    height: auto;
+    display: block;
+    object-fit: cover;
+}
+
+
+
+/* Footer */
+.rc-pj-product__footer {
+    position: absolute;
+    bottom: 4vh;
+    left: 5vw;
+    right: 8vw;
+    border-top: 1px solid rgba(0, 0, 0, 0.1);
+    padding-top: 2vh;
+    display: flex;
+    justify-content: flex-end;
+    gap: 40px;
+    color: rgba(0, 0, 0, 0.5);
+    font-size: 12px;
+    z-index: 10;
+}
+@media (max-height: 920px) and (min-width: 901px) {
+    .rc-pj-product__container {
+        /* Escalamos al 75% para que la lista de beneficios quepa completa */
+        transform: scale(0.9);
+        transform-origin: center center;
+    }
+}
+
+/* --- FIX PARA PANTALLAS GRANDES --- */
+@media (min-height: 921px) {
+    .rc-pj-product__container {
+        transform: scale(1.3);
+    }
+}
+
+/* --- RESPONSIVE --- */
+@media (max-width: 900px) {
+    .rc-pj-product {
+        display: block !important;
+        height: 100dvh !important;
+        overflow-y: auto !important;
+        padding: 110px 20px 100px !important;
+    }
+
+    .rc-pj-product__strip {
+        width: 6px !important;
+    }
+
+    .rc-pj-product__header {
+        top: 20px !important;
+        right: 20px !important;
+    }
+    
+    .rc-pj-product__pill {
+        height: 36px !important;
+        font-size: 12px !important;
+        padding: 0 16px !important;
+    }
+
+    .rc-pj-product__container {
+        display: block !important;
+        height: auto !important;
+    }
+
+    .rc-pj-product__grid {
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 40px !important;
+    }
+
+    /* Orden: Primero imagen (opcional), luego texto. Aquí mantengo texto primero por lógica de lectura */
+    .rc-pj-product__logo-title {
+        max-width: 280px;
+        margin-bottom: 20px;
+    }
+
+    .rc-pj-product__desc {
+        font-size: 16px !important;
+    }
+    
+    .rc-pj-product__list-title,
+    .rc-pj-product__list-item {
+        font-size: 15px !important;
+    }
+
+    .rc-pj-product__img-wrapper {
+        border-radius: 20px !important;
+    }
+    
+    .rc-pj-product__img-icon {
+        width: 40px;
+        height: 40px;
+        top: 15px;
+        right: 15px;
+    }
+
+    .rc-pj-product__footer {
+        position: relative !important;
+        margin-top: 40px !important;
+        justify-content: center !important;
+    }
+}

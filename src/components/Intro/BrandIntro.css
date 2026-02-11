@@ -1,0 +1,225 @@
+.rp-intro {
+    position: relative;
+    height: 100vh;
+    width: 100%;
+    max-width: 100vw;
+    background: #000;
+    overflow: hidden;
+
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 0 7vw;
+    isolation: isolate;
+    font-family: 'SequelSans', sans-serif;
+}
+
+/* --- Marco sutil --- */
+.rp-intro__frame {
+    position: absolute;
+    bottom: 40px;
+    left: 5vw;
+    right: 5vw;
+    height: 1px;
+    background: rgba(255, 255, 255, 0.2);
+    z-index: 2;
+}
+
+/* --- Contenido de Texto (Izquierda) --- */
+.rp-intro__content {
+    position: relative;
+    z-index: 10;
+    width: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+
+    /* --- ¡AQUÍ ESTÁ LA SOLUCIÓN DEL BOTÓN! --- */
+    /* Esto evita que el botón se estire a todo el ancho */
+    align-items: flex-start;
+}
+
+.rp-intro__title {
+    margin: 0;
+    line-height: 0.85;
+    letter-spacing: -0.04em;
+    color: #fff;
+    font-weight: 500;
+    font-size: clamp(80px, 22vw, 300px);
+    text-align: left;
+}
+
+.rp-intro__titleLine {
+    display: block;
+}
+
+/* --- Subtítulo / Footer --- */
+.rp-intro__subtitle {
+    position: absolute;
+    bottom: 48px;
+    right: 5vw;
+    margin: 0;
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 14px;
+    text-align: right;
+    z-index: 10;
+    font-weight: 400;
+    letter-spacing: 0.02em;
+}
+
+/* --- Botón --- */
+.rp-intro__cta {
+    display: inline-block;
+    margin-top: 40px;
+    background: transparent;
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    padding: 12px 32px;
+    border-radius: 100px;
+    font-family: 'SequelSans', sans-serif;
+    font-size: 16px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+
+    /* Asegura que el ancho sea el del contenido */
+    width: fit-content;
+}
+
+.rp-intro__cta:hover {
+    background: #fff;
+    color: #000;
+    border-color: #fff;
+}
+
+/* --- Shape  --- */
+.rp-intro__shape {
+    position: absolute;
+    top: -20%;
+    right: -10vw;
+    bottom: 0;
+    left: auto;
+    width: 70vw;
+    height: 150%;
+    z-index: 1;
+    pointer-events: none;
+    display: flex;
+    justify-content: flex-end;
+    opacity: 0.8;
+    
+}
+
+.rp-intro__shapeSvg {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: right center;
+}
+
+/* --- Sello (Badge) --- */
+.rp-intro__seal {
+    position: absolute;
+    top: 50%;
+    right: 15vw;
+    transform: translateY(-50%);
+    z-index: 5;
+width: clamp(200px, 25vw, 350px);
+    height: clamp(200px, 25vw, 350px);
+    display: grid;
+    place-items: center;
+}
+
+.rp-intro__sealImg {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    /* Animación de rotación opcional para el sello */
+    animation: spin 20s linear infinite;
+}
+
+@keyframes spin {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+/* --- RESPONSIVE FIX: PORTADA (Sello Arriba) --- */
+@media (max-width: 900px) {
+
+    /* 1. Ajuste del Contenedor Principal */
+    .rp-intro {
+        justify-content: center !important;
+        align-items: center !important;
+        padding: 0 20px !important;
+        overflow: hidden !important; 
+    }
+
+    /* 2. Trazo Gris (Fondo Sutil) */
+    .rp-intro__shape {
+        width: 160% !important;
+        right: -30% !important;
+        opacity: 0.3 !important;
+        top: -10% !important;
+    }
+
+    /* 3. SELLO: AHORA ARRIBA Y CENTRADO */
+    .rp-intro__seal {
+        position: absolute !important;
+        top: 25% !important; /* Lo subimos bien arriba */
+        left: 50% !important; /* Centrado horizontal */
+        right: auto !important; /* Anulamos el right */
+        transform: translateX(-50%) !important; /* Centrado perfecto */
+        width: 100px !important; /* Un poquito más grande para que luzca */
+        height: 100px !important;
+        opacity: 0.9 !important;
+        z-index: 15 !important;
+    }
+
+    /* 4. CONTENIDO (Título + Botón) */
+    .rp-intro__content {
+        align-items: center !important;
+        text-align: center !important;
+        z-index: 20 !important;
+        /* Margen superior para que el título no tape el sello */
+        margin-top: 10px !important; 
+        gap: 20px !important;
+    }
+
+    .rp-intro__title {
+        font-size: 80px !important; /* Ajuste fino */
+        line-height: 0.9 !important;
+        margin-bottom: 10px !important;
+        text-align: center;
+    }
+
+    /* 5. Botón "Comenzar" */
+    .rp-intro__cta {
+        margin-top: 20px !important;
+        font-size: 14px !important;
+        padding: 12px 36px !important;
+        background: rgba(0,0,0,0.6) !important;
+        backdrop-filter: blur(4px) !important;
+        border: 1px solid rgba(255,255,255,0.6) !important;
+    }
+
+    /* Footer */
+    .rp-intro__subtitle {
+        bottom: 30px !important;
+        text-align: center !important;
+        width: 100% !important;
+        left: 0 !important;
+        right: 0 !important;
+        font-size: 12px !important;
+        opacity: 0.6 !important;
+    }
+    
+    .rp-intro__frame {
+        left: 20px !important;
+        right: 20px !important;
+        bottom: 60px !important;
+    }
+}

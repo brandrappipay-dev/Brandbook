@@ -1,0 +1,296 @@
+/* 09_legalsAccount.css */
+
+.rp-leg-acc {
+    position: relative;
+    height: 100%;
+    width: 100%;
+    background: #f4f4f4;
+    /* Fondo Claro */
+    color: #000;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 0 5vw;
+    font-family: 'SequelSans', sans-serif;
+    overflow: hidden;
+}
+
+/* Globales */
+.rp-leg-acc__strip {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 14px;
+    height: 100%;
+    background: linear-gradient(to bottom, #eac5ff 0%, #6168db 100%);
+    z-index: 20;
+    pointer-events: none;
+}
+
+.rp-leg-acc__bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.8;
+    z-index: 1;
+    pointer-events: none;
+}
+
+/* Header */
+.rp-leg-acc__header {
+    position: absolute;
+    top: 4vh;
+    right: 5vw;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    z-index: 10;
+}
+
+.rp-leg-acc__pill {
+    border: 1px solid rgba(0, 0, 0, 0.3);
+    background: #fff;
+    color: #000;
+    border-radius: 100px;
+    padding: 10px 24px;
+    font-size: 14px;
+    font-weight: 500;
+    white-space: nowrap;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    box-sizing: border-box;
+    letter-spacing: -0.6px;
+}
+
+.rp-leg-acc__arrow-circle {
+    width: 44px;
+    height: 44px;
+    border: 1px solid rgba(0, 0, 0, 0.3);
+    border-radius: 50%;
+    background: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+}
+
+.rp-leg-acc__arrow-circle img {
+    width: 16px;
+    height: 16px;
+    transform: rotate(45deg);
+}
+
+/* Container */
+.rp-leg-acc__container {
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+    height: auto;
+    min-height: unset;
+    /* Quitamos el min-height fijo para evitar scroll innecesario */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    /* Transición para un escalado suave */
+    transition: transform 0.3s ease;
+}
+
+.rp-leg-acc__title {
+    font-size: clamp(40px, 5vw, 64px);
+    font-weight: 500;
+    margin: 0 0 30px 0;
+    letter-spacing: -2px;
+    color: #000;
+    line-height: 1;
+}
+
+/* Grid Principal */
+.rp-leg-acc__grid {
+    display: grid;
+    grid-template-columns: 0.4fr 0.6fr;
+    gap: 5vw;
+    align-items: start;
+}
+
+/* Columna Izquierda (Texto) */
+.rp-leg-acc__left {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding-top: 10px;
+}
+
+.rp-leg-acc__intro {
+    font-size: 18px;
+    line-height: 1.5;
+    color: #000;
+    margin-bottom: 20px;
+    letter-spacing: -0.5px;
+}
+
+.rp-leg-acc__list-item {
+    font-size: 18px;
+    line-height: 1.5;
+    color: #000;
+    padding: 15px 0;
+    letter-spacing: -0.5px;
+}
+
+/* Líneas Divisorias */
+.rp-leg-acc__divider {
+    width: 100%;
+    height: 1px;
+    background-color: rgba(0, 0, 0, 0.2);
+    /* Línea gris */
+    border: none;
+    margin: 0;
+}
+
+/* Columna Derecha (Imagen Técnica) */
+.rp-leg-acc__right {
+    display: flex;
+    justify-content: flex-start;
+    align-items: flex-start;
+}
+
+.rp-leg-acc__img {
+    width: 100%;
+    height: auto;
+    max-width: 900px;
+    object-fit: contain;
+}
+
+/* Footer */
+.rp-leg-acc__footer {
+    position: absolute;
+    bottom: 4vh;
+    left: 5vw;
+    right: 8vw;
+    border-top: 1px solid rgba(0, 0, 0, 0.1);
+    padding-top: 2vh;
+    display: flex;
+    justify-content: flex-end;
+    gap: 40px;
+    color: rgba(0, 0, 0, 0.5);
+    font-size: 12px;
+    z-index: 10;
+}
+@media (max-height: 850px) and (min-width: 901px) {
+    .rp-leg-acc__container {
+        /* Escalamos al 80% para que la lista legal y la imagen quepan juntas */
+        transform: scale(0.80);
+        transform-origin: center center;
+    }
+}
+
+/* --- FIX PARA PANTALLAS GRANDES --- */
+@media (min-height: 851px) and (min-width: 901px) {
+    .rp-leg-acc__container {
+        transform: scale(1);
+        margin-top: 2vh;
+    }
+}
+
+/* --- RESPONSIVE MOBILE --- */
+@media (max-width: 900px) {
+
+    .rp-leg-acc__strip {
+        width: 6px !important;
+        right: 0 !important;
+    }
+
+    /* CONTENEDOR VENTANA (Scroll Activado) */
+    .rp-leg-acc {
+        display: block !important;
+        width: 100vw !important;
+        height: 100dvh !important;
+        background: #f4f4f4 !important;
+        padding: 110px 20px 150px !important;
+        overflow-y: auto !important;
+        overflow-x: hidden !important;
+        box-sizing: border-box !important;
+    }
+
+    .rp-leg-acc__container {
+        display: block !important;
+        height: auto !important;
+        margin: 0 !important;
+    }
+
+    /* HEADER */
+    .rp-leg-acc__header {
+        top: 20px !important;
+        right: 20px !important;
+        gap: 10px !important;
+    }
+
+    .rp-leg-acc__pill {
+        height: 36px !important;
+        padding: 0 16px !important;
+        font-size: 12px !important;
+    }
+
+    .rp-leg-acc__arrow-circle {
+        width: 36px !important;
+        height: 36px !important;
+    }
+
+    /* TÍTULO */
+    .rp-leg-acc__title {
+        font-size: 36px !important;
+        margin-bottom: 30px !important;
+        margin-top: 10px !important;
+    }
+
+    /* GRID EN UNA COLUMNA */
+    .rp-leg-acc__grid {
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 40px !important;
+        width: 100% !important;
+    }
+
+    /* IMAGEN PRIMERO */
+    .rp-leg-acc__right {
+        order: -1 !important;
+        width: 100% !important;
+        display: flex !important;
+        justify-content: center !important;
+    }
+
+    .rp-leg-acc__img {
+        width: 100% !important;
+        max-width: 100% !important;
+        height: auto !important;
+        background: transparent !important;
+    }
+
+    /* TEXTO */
+    .rp-leg-acc__left {
+        width: 100% !important;
+        padding: 0 !important;
+        gap: 20px !important;
+    }
+
+    .rp-leg-acc__intro {
+        font-size: 16px !important;
+        margin-bottom: 15px !important;
+    }
+
+    .rp-leg-acc__list-item {
+        font-size: 16px !important;
+        padding: 15px 0 !important;
+    }
+
+    .rp-leg-acc__footer {
+        position: relative !important;
+        margin-top: 40px !important;
+        justify-content: center !important;
+        padding-top: 20px !important;
+        border-top: 1px solid rgba(0, 0, 0, 0.1) !important;
+    }
+}

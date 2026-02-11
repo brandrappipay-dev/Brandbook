@@ -1,0 +1,210 @@
+/* src/components/RC_Empresas/02_VisualElements/02_mockupsPJ.css */
+/* PREFIJO: .rc-pj-mockups */
+
+.rc-pj-mockups {
+    position: relative;
+    height: 100%;
+    width: 100%;
+    background: #f4f4f4;
+    color: #000;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 0 5vw;
+    font-family: 'SequelSans', sans-serif;
+    overflow: hidden;
+}
+
+/* Globales */
+.rc-pj-mockups__strip {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 14px;
+    height: 100%;
+    background: linear-gradient(to bottom, #eac5ff 0%, #6168db 100%);
+    z-index: 20;
+    pointer-events: none;
+}
+
+.rc-pj-mockups__bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.8;
+    z-index: 1;
+    pointer-events: none;
+}
+
+/* Header */
+.rc-pj-mockups__header {
+    position: absolute;
+    top: 4vh;
+    right: 5vw;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.rc-pj-mockups__pill {
+    border: 1px solid rgba(0, 0, 0, 0.5);
+    color: #000;
+    border-radius: 100px;
+    padding: 10px 24px;
+    font-size: 14px;
+    font-weight: 500;
+    white-space: nowrap;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    box-sizing: border-box;
+}
+
+.rc-pj-mockups__arrow-circle {
+    width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+}
+
+.rc-pj-mockups__arrow-circle img {
+    width: 100%;
+    height: auto;
+}
+
+/* Container */
+.rc-pj-mockups__container {
+    position: relative;
+    z-index: 10;
+    width: 100%;
+    max-width: 1600px;
+    /* Ancho amplio para los mockups */
+    margin: 0 auto;
+    height: auto;
+    min-height: 80vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+/* Título Principal (Alineado a la Izquierda) */
+.rc-pj-mockups__title {
+    font-size: clamp(36px, 4vw, 56px);
+    font-weight: 600;
+    margin: 0;
+    line-height: 1;
+    letter-spacing: -2px;
+    text-align: left;
+}
+
+/* Subtítulo MOCKUPS (Centrado y espaciado) */
+.rc-pj-mockups__subtitle {
+    font-size: 20px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 8px;
+    /* Espaciado amplio entre letras característico */
+    text-align: center;
+    margin: 30px 0;
+    color: #000;
+}
+
+/* Imagen Collage */
+.rc-pj-mockups__image-wrapper {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+
+.rc-pj-mockups__img {
+    width: 100%;
+    max-width: 1400px;
+    height: auto;
+    object-fit: contain;
+}
+
+/* Footer */
+.rc-pj-mockups__footer {
+    position: absolute;
+    bottom: 4vh;
+    left: 5vw;
+    right: 8vw;
+    border-top: 1px solid rgba(0, 0, 0, 0.1);
+    padding-top: 2vh;
+    display: flex;
+    justify-content: flex-end;
+    gap: 40px;
+    color: rgba(0, 0, 0, 0.5);
+    font-size: 12px;
+    z-index: 10;
+}
+
+/* --- RESPONSIVE FIX --- */
+@media (max-width: 900px) {
+    .rc-pj-mockups__strip {
+        width: 6px !important;
+        right: 0 !important;
+    }
+
+    .rc-pj-mockups__header {
+        top: 20px !important;
+        right: 20px !important;
+        gap: 10px !important;
+    }
+
+    .rc-pj-mockups__pill {
+        height: 36px !important;
+        font-size: 12px !important;
+        padding: 0 16px !important;
+    }
+
+    .rc-pj-mockups__arrow-circle {
+        width: 36px !important;
+        height: 36px !important;
+    }
+
+    /* Scrollable */
+    .rc-pj-mockups {
+        display: block !important;
+        width: 100vw !important;
+        height: 100dvh !important;
+        padding: 110px 20px 150px !important;
+        overflow-y: hidden !important;
+        overflow-x: hidden !important;
+    }
+
+    .rc-pj-mockups__container {
+        display: block !important;
+        height: auto !important;
+        margin: 0 !important;
+    }
+
+    .rc-pj-mockups__title {
+        font-size: 32px !important;
+        margin-bottom: 20px !important;
+    }
+
+    .rc-pj-mockups__subtitle {
+        font-size: 16px !important;
+        letter-spacing: 4px !important;
+        margin: 10px 0 20px 0 !important;
+        text-align: left !important;
+        /* En móvil queda mejor alineado a izq junto al título */
+    }
+
+    .rc-pj-mockups__img {
+        width: 100% !important;
+    }
+
+    .rc-pj-mockups__footer {
+        position: relative !important;
+        margin-bottom: 40px;
+        justify-content: center !important;
+    }
+}

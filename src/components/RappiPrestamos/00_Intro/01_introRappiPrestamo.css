@@ -1,0 +1,288 @@
+/* =========================================
+   BASE CONTAINER
+   ========================================= */
+.iprestamo-section {
+    position: relative;
+    height: 100%;
+    width: 100%;
+    background-color: #0d0d0d;
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    font-family: 'SequelSans', sans-serif;
+}
+
+.iprestamo-strip {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 14px;
+    height: 100%;
+    background: linear-gradient(to bottom, #eac5ff 0%, #6168db 100%);
+    z-index: 20;
+    pointer-events: none;
+}
+
+.iprestamo-bg-shadow {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: .3;
+    z-index: 1;
+    pointer-events: none;
+}
+
+/* =========================================
+   ANIMACIÓN: LLUVIA DE MONEDAS 3D
+   ========================================= */
+
+.iprestamo-rain-wrapper {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 5;
+    pointer-events: none;
+    perspective: 1000px;
+}
+
+.iprestamo-coin-wrapper {
+    position: absolute;
+    width: 80px; 
+    height: 80px;
+    top: -150px; /* Empiezan arriba */
+    opacity: 0;
+    will-change: transform, top, opacity;
+    transform-style: preserve-3d; 
+}
+
+.iprestamo-coin-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+}
+
+/* Capas más oscuras para simular metal sólido en el borde */
+.ip-coin-layer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    filter: brightness(0.85); /* Un poco más oscuras para dar volumen */
+    backface-visibility: visible;
+}
+.ip-coin-layer:first-child,
+.ip-coin-layer:last-child {
+    filter: brightness(1); /* Caras brillantes */
+}
+
+/* --- ANIMACIÓN DE CAÍDA --- */
+
+.iprestamo-active .iprestamo-coin-wrapper {
+    animation-name: coinFall3D;
+    animation-timing-function: ease-in; /* Caen acelerando por gravedad */
+    
+    /* CAMBIO CLAVE: Solo sucede 1 vez */
+    animation-iteration-count: 1; 
+    
+    animation-fill-mode: forwards; /* Se quedan abajo al terminar (fuera de pantalla) */
+}
+
+@keyframes coinFall3D {
+    0% {
+        top: -150px;
+        opacity: 0;
+        transform: rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+    }
+    5% {
+        opacity: 1; 
+    }
+    100% {
+        top: 120vh; /* Caen hasta el fondo */
+        opacity: 1;
+        transform: rotateX(360deg) rotateY(720deg) rotateZ(45deg);
+    }
+}
+
+
+.ip-c1 { 
+    left: 5%; 
+    animation-duration: 2.5s; 
+    animation-delay: 0s; /* Cae de inmediato */
+    z-index: 6; 
+}
+
+.ip-c2 { 
+    left: 20%; 
+    animation-duration: 3s; 
+    animation-delay: 0.5s; 
+    transform: scale(0.9); 
+}
+
+.ip-c3 { 
+    left: 35%; 
+    animation-duration: 2.2s; /* Cae rápido */
+    animation-delay: 0.2s; 
+    transform: scale(1.1); 
+    z-index: 7; 
+}
+
+.ip-c4 { 
+    left: 55%; 
+    animation-duration: 3.2s; 
+    animation-delay: 0.8s; /* Cae al final */
+    transform: scale(0.85); 
+}
+
+.ip-c5 { 
+    left: 70%; 
+    animation-duration: 2.8s; 
+    animation-delay: 0.5s; 
+    transform: scale(1.15); 
+    z-index: 7;
+}
+
+.ip-c6 { 
+    left: 85%; 
+    animation-duration: 2.6s; 
+    animation-delay: 1s; 
+    z-index: 6; 
+}
+
+.ip-c7 { 
+    left: 45%; 
+    animation-duration: 3.5s; /* La más lenta */
+    animation-delay: 0.6s; 
+    transform: scale(0.6); 
+    opacity: 0.5; 
+    z-index: 4; 
+}
+
+/* =========================================
+   CONTENIDO: TÍTULO Y HEADER
+   ========================================= */
+
+.iprestamo-content-box {
+    position: relative;
+    z-index: 15;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 30px;
+    opacity: 0;
+    transform: scale(0.95) translateY(30px);
+    transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.2, 1, 0.3, 1);
+    transition-delay: 0.3s;
+}
+
+.iprestamo-active .iprestamo-content-box {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+}
+
+.iprestamo-header-row {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.iprestamo-badge {
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    border-radius: 100px;
+    padding: 10px 30px;
+    font-size: 24px;
+    font-weight: 400;
+    letter-spacing: -1px;
+    color: #fff;
+}
+
+.iprestamo-icon-arrow {
+    width: 54px;
+    height: 54px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.iprestamo-icon-arrow img {
+    width: 100%;
+    height: auto;
+}
+
+.iprestamo-main-title {
+    font-size: clamp(50px, 9vw, 130px);
+    font-weight: 500;
+    letter-spacing: -4px;
+    margin: 0;
+    line-height: 1;
+    color: #fff;
+}
+
+.iprestamo-char {
+    display: inline-block;
+    opacity: 0;
+    transform: translateY(60px);
+    will-change: transform, opacity;
+}
+
+.iprestamo-active .iprestamo-char {
+    animation: slideUpCharUnique 0.8s cubic-bezier(0.2, 1, 0.3, 1) forwards;
+}
+
+@keyframes slideUpCharUnique {
+    from {
+        opacity: 0;
+        transform: translateY(60px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =========================================
+   RESPONSIVE
+   ========================================= */
+@media (max-width: 768px) {
+    .iprestamo-main-title {
+        font-size: 42px;
+        letter-spacing: -2px;
+    }
+
+    .iprestamo-strip {
+        width: 6px;
+    }
+
+    .iprestamo-header-row {
+        transform: scale(0.8);
+        margin-bottom: 10px;
+    }
+
+    .iprestamo-badge {
+        font-size: 18px;
+        padding: 8px 20px;
+    }
+
+    .iprestamo-icon-arrow {
+        width: 34px !important;
+        height: 34px !important;
+    }
+
+    .iprestamo-coin {
+        width: 60px;
+    }
+
+    .iprestamo-active .iprestamo-coin {
+        animation-duration: 4s !important;
+    }
+}

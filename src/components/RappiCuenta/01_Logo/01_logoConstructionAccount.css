@@ -1,0 +1,391 @@
+/* 01_logoConstructionAccount.css */
+/* PREFIJO ÚNICO: .rc-acc-logo */
+
+.rc-acc-logo {
+  position: relative;
+  height: 100%;
+  width: 100%;
+  background: #f4f4f4;
+  /* Fondo Claro */
+  color: #000;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 0 5vw;
+  font-family: 'SequelSans', sans-serif;
+  overflow: hidden;
+}
+
+/* Franja lateral */
+.rc-acc-logo__strip {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 14px;
+  height: 100%;
+  background: linear-gradient(to bottom, #eac5ff 0%, #6168db 100%);
+  z-index: 20;
+  pointer-events: none;
+}
+
+/* Fondo Ventana */
+.rc-acc-logo__bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.8;
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* --- HEADER SUPERIOR --- */
+.rc-acc-logo__header {
+  position: absolute;
+  top: 4vh;
+  right: 5vw;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.rc-acc-logo__pill {
+  border: 1px solid rgba(0, 0, 0, 0.5);
+  color: #000;
+  border-radius: 100px;
+  padding: 10px 24px;
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+}
+
+.rc-acc-logo__arrow-circle {
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+}
+
+.rc-acc-logo__arrow-circle img {
+  width: 100%;
+  height: auto;
+}
+
+
+/* Container */
+.rc-acc-logo__container {
+  width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+    height: auto;
+    min-height: unset; /* Quitamos el min-height fijo para evitar scroll innecesario */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    transition: transform 0.3s ease;
+}
+
+/* Título */
+.rc-acc-logo__section-title {
+  font-size: 20px;
+  letter-spacing: -0.7px;
+  font-weight: 500;
+  margin-bottom: 3vh;
+  color: #000;
+  margin-top: 0;
+}
+
+/* --- BLOQUE SUPERIOR --- */
+.rc-acc-logo__top-row {
+  display: grid;
+  grid-template-columns: 0.45fr 0.55fr;
+  gap: 4vw;
+  align-items: start;
+  margin-bottom: 5vh;
+}
+
+.rc-acc-logo__main-title {
+  font-size: clamp(36px, 4vw, 56px);
+  font-weight: 500;
+  line-height: 1.05;
+  margin-bottom: 24px;
+  color: #000;
+  letter-spacing: -2px;
+}
+
+.rc-acc-logo__desc {
+  font-size: clamp(18px, 1.2vw, 22px);
+  letter-spacing: -1px;
+  line-height: 1.4;
+  color: #333;
+  max-width: 500px;
+}
+
+.rc-acc-logo__img-col {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.rc-acc-logo__grid-img {
+  width: 100%;
+  max-width: 700px;
+  height: auto;
+  object-fit: contain;
+}
+
+/* --- DIVIDER --- */
+.rc-acc-logo__divider {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 6vh;
+  width: 100%;
+}
+
+.rc-acc-logo__divider-text {
+  font-size: 20px;
+  letter-spacing: -0.7px;
+  font-weight: 500;
+  white-space: nowrap;
+  color: #000;
+}
+
+.rc-acc-logo__divider-line {
+  height: 1px;
+  width: 100%;
+  background: rgba(0, 0, 0, 0.2);
+}
+
+/* --- BLOQUE INFERIOR --- */
+.rc-acc-logo__bottom-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1.2fr;
+  gap: 40px;
+  align-items: center;
+}
+
+.rc-acc-logo__item {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.rc-acc-logo__label {
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #666;
+  /* Color explícito para que no sea blanco */
+  font-weight: 600;
+}
+
+.rc-acc-logo__box {
+  width: 100%;
+  max-width: 320px;
+  height: auto;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  padding: 20px;
+  display: grid;
+  place-items: center;
+}
+
+.rc-acc-logo__box--light {
+  background: #fff;
+}
+
+.rc-acc-logo__box--dark {
+  background: #000;
+}
+
+.rc-acc-logo__box img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Columna Legal */
+.rc-acc-logo__legal-col {
+  padding-left: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+  /* Separación entre texto y botón */
+}
+
+.rc-acc-logo__legal-col p {
+  font-size: 16px;
+  line-height: 1.5;
+  color: #333;
+  margin: 0;
+}
+.rp-logorc-download-btn {
+    /* margin-top: 30px;  <- Ya no hace falta si es absolute */
+    position: absolute;
+    left: 0;
+    right: 0;
+    margin: 0 auto; 
+    width: fit-content; /* Importante: el ancho se ajusta al contenido */
+    z-index: 99;
+    bottom: 6%;
+}
+
+
+
+/* Footer */
+.rc-acc-logo__footer {
+  position: absolute;
+  bottom: 4vh;
+  left: 5vw;
+  right: 8vw;
+  border-top: 1px solid rgba(0, 0, 0, 0.1);
+  padding-top: 2vh;
+  display: flex;
+  justify-content: flex-end;
+  gap: 40px;
+  color: rgba(0, 0, 0, 0.5);
+  font-size: 12px;
+  z-index: 10;
+}
+
+
+@media (max-height: 850px) and (min-width: 901px) {
+    .rc-acc-logo__container {
+        transform: scale(0.9);
+        transform-origin: center center;
+    }
+}
+
+/* --- FIX PARA PANTALLAS GRANDES --- */
+@media (min-height: 851px) and (min-width: 901px) {
+    .rp-leg-acc__container {
+        transform: scale(1);
+        margin-top: 2vh;
+    }
+}
+/* --- RESPONSIVE FIX --- */
+@media (max-width: 900px) {
+  .rc-acc-logo__strip {
+    width: 6px !important;
+    right: 0 !important;
+  }
+
+  .rc-acc-logo__header {
+    top: 20px !important;
+    right: 20px !important;
+    gap: 10px !important;
+  }
+
+  .rc-acc-logo__pill {
+    height: 36px !important;
+    font-size: 12px !important;
+    padding: 0 16px !important;
+  }
+
+  .rc-acc-logo__arrow-circle {
+    width: 36px !important;
+    height: 36px !important;
+  }
+
+  .rc-acc-logo {
+    display: block !important;
+    height: 100dvh !important;
+    padding: 110px 20px 150px !important;
+    overflow-y: auto !important;
+  }
+
+  .rc-acc-logo__container {
+    display: block !important;
+    height: auto !important;
+  }
+
+  /* Top Row */
+  .rc-acc-logo__top-row {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 30px !important;
+    margin-bottom: 40px !important;
+  }
+
+  .rc-acc-logo__section-title {
+    font-size: 16px !important;
+    opacity: 0.7 !important;
+  }
+
+  .rc-acc-logo__main-title {
+    font-size: 32px !important;
+    line-height: 1.1 !important;
+    margin-bottom: 20px !important;
+  }
+
+  .rc-acc-logo__desc {
+    font-size: 16px !important;
+    max-width: 100% !important;
+  }
+
+  .rc-acc-logo__img-col {
+    width: 100% !important;
+    align-items: center !important;
+  }
+
+  /* Divider */
+  .rc-acc-logo__divider {
+    margin-bottom: 40px !important;
+    gap: 15px !important;
+  }
+
+  .rc-acc-logo__divider-text {
+    font-size: 16px !important;
+  }
+
+  /* Bottom Row */
+  .rc-acc-logo__bottom-row {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 50px !important;
+  }
+
+  .rc-acc-logo__item {
+    width: 100% !important;
+    align-items: center !important;
+  }
+
+  .rc-acc-logo__box {
+    max-width: 280px !important;
+  }
+
+  .rc-acc-logo__legal-col {
+    padding-left: 0 !important;
+    margin-top: 10px !important;
+    padding-top: 20px !important;
+    border-top: 1px solid rgba(0, 0, 0, 0.1) !important;
+    align-items: center !important;
+  }
+
+  .rc-acc-logo__legal-col p {
+    font-size: 14px !important;
+    color: #666 !important;
+    text-align: center !important;
+  }
+
+  /* Botón en móvil */
+.rp-logorc-download-btn {
+    width: 100% !important;
+    justify-content: center !important;
+  }
+
+  .rc-acc-logo__footer {
+    position: relative !important;
+    margin-top: 40px !important;
+    justify-content: center !important;
+  }
+}

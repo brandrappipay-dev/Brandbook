@@ -1,0 +1,241 @@
+/* src/components/RappiCuenta/00_Intro/introRappiCuenta.css */
+
+.rp-cuenta-intro {
+    position: relative;
+    height: 100%;
+    width: 100%;
+    background-color: #f4f4f4;
+    color: #000;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    font-family: 'SequelSans', sans-serif;
+    perspective: 1500px;
+}
+
+/* Globales: Franja y Fondo */
+.rp-cuenta-intro__strip {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 14px;
+    height: 100%;
+    background: linear-gradient(to bottom, #eac5ff 0%, #6168db 100%);
+    z-index: 20;
+    pointer-events: none;
+}
+
+.rp-cuenta-intro__bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.8;
+    z-index: 1;
+    transition: transform 1s ease;
+}
+
+/* =========================================
+   FASE 1: LAS TARJETAS 3D
+   ========================================= */
+
+.rp-cards-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 10;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.8s ease;
+}
+
+.stage-cards .rp-cards-container {
+    opacity: 1;
+}
+
+.rp-floating-card {
+    position: absolute;
+    width: 280px;
+    height: auto;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+    border-radius: 16px;
+    will-change: transform, opacity;
+}
+
+/* Animación de flotación */
+@keyframes floatSpinScale {
+    0% {
+        opacity: 0;
+        transform: translateZ(-800px) rotateY(45deg) rotateX(30deg) scale(0.5);
+    }
+
+    50% {
+        opacity: 1;
+        transform: translateZ(0px) rotateY(-20deg) rotateX(-10deg) scale(1);
+    }
+
+    100% {
+        opacity: 0.8;
+        transform: translateZ(-200px) rotateY(10deg) rotateX(20deg) scale(0.9);
+    }
+}
+
+/* Variaciones de posición y VELOCIDAD (Aumentada) */
+.card-v1 {
+    top: 30%;
+    left: 25%;
+    /* Antes 7s -> Ahora 5s */
+    animation: floatSpinScale 5s ease-in-out infinite alternate;
+}
+
+.card-v2 {
+    top: 50%;
+    left: 60%;
+    width: 320px;
+    /* Antes 8.5s -> Ahora 6s */
+    animation: floatSpinScale 6s ease-in-out infinite alternate-reverse;
+}
+
+.card-v3 {
+    top: 65%;
+    left: 35%;
+    width: 240px;
+    /* Antes 6s -> Ahora 4s */
+    animation: floatSpinScale 4s ease-in-out infinite alternate;
+}
+
+.card-v4 {
+    top: 20%;
+    left: 65%;
+    /* Antes 9s -> Ahora 6.5s */
+    animation: floatSpinScale 6.5s ease-in-out infinite alternate;
+}
+
+.card-v5 {
+    top: 45%;
+    left: 45%;
+    width: 350px;
+    filter: brightness(1.1);
+    /* Antes 10s -> Ahora 7s */
+    animation: floatSpinScale 7s ease-in-out infinite alternate;
+    z-index: 5;
+}
+
+
+/* =========================================
+   FASE 2: EL TÍTULO (Intro Final)
+   ========================================= */
+
+.rp-cuenta-intro__content {
+    position: relative;
+    z-index: 15;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 30px;
+    opacity: 0;
+    transform: scale(0.9);
+    transition: opacity 1s ease, transform 1s cubic-bezier(0.2, 1, 0.3, 1);
+}
+
+.stage-title .rp-cuenta-intro__content {
+    opacity: 1;
+    transform: scale(1);
+}
+
+/* --- Estilos del Header y Título --- */
+.rp-cuenta-header {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.rp-cuenta-pill {
+    border: 1px solid #000;
+    border-radius: 100px;
+    padding: 10px 30px;
+    font-size: 24px;
+    font-weight: 400;
+    letter-spacing: -1px;
+    
+    /* AGREGA ESTA LÍNEA: */
+    white-space: nowrap; 
+}
+.rp-cuenta-arrow {
+    width: 54px;
+    height: 54px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.rp-cuenta-arrow img {
+    width: 100%;
+    height: 100%;
+    filter: invert(1);
+}
+
+/* Título */
+.rp-cuenta-title {
+    font-size: clamp(60px, 10vw, 150px);
+    font-weight: 500;
+    letter-spacing: -10px;
+    margin: 0;
+    line-height: 1;
+}
+
+/* Animación de letras */
+.rp-cuenta-letter {
+    display: inline-block;
+    opacity: 0;
+    transform: translateY(100px);
+}
+
+.stage-title .rp-cuenta-letter {
+    animation: slideUpLetterDark 0.8s cubic-bezier(0.2, 1, 0.3, 1) forwards;
+}
+
+@keyframes slideUpLetterDark {
+    from {
+        opacity: 0;
+        transform: translateY(80px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* --- RESPONSIVE FIX --- */
+@media (max-width: 768px) {
+    .rp-cuenta-title {
+        font-size: 52px;
+        letter-spacing: -1px;
+        text-align: center;
+        padding: 0 20px;
+    }
+    .rp-cuenta-intro__strip {
+        width: 6px;
+    }
+    .rp-cuenta-header {
+        transform: scale(0.8);
+        margin-bottom: 20px;
+    }
+    .rp-floating-card {
+        width: 180px;
+    }
+    
+    .card-v1 { top: 20%; left: 10%; }
+    .card-v2 { top: 60%; left: 40%; width: 200px; }
+    .card-v3 { top: 70%; left: 10%; }
+    .card-v4 { top: 15%; left: 50%; }
+    .card-v5 { top: 40%; left: 25%; width: 220px; }
+}

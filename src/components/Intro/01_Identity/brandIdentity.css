@@ -1,0 +1,229 @@
+.rp-identity {
+  position: relative;
+  min-height: 100vh;
+  width: 100%;
+  background: #000;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 100px 8vw 100px 8vw;
+  overflow: hidden;
+  font-family: 'SequelSans', sans-serif;
+}
+
+/* Efecto Glow Morado a la derecha */
+.rp-identity__glow {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 100px;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(120, 100, 255, 0.15));
+  pointer-events: none;
+}
+
+/* Tag superior derecha (Píldora) */
+.rp-identity__tag {
+  position: absolute;
+  top: 40px;
+  right: 5vw;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: 100px;
+  padding: 8px 24px;
+  font-size: 14px;
+  font-weight: 400;
+  letter-spacing: 0.5px;
+}
+
+/* Grid de dos columnas */
+.rp-identity__container {
+  display: grid;
+  grid-template-columns: 1fr 1fr; /* Mitad y mitad */
+  gap: 6vw;
+  align-items: center;
+  width: 100%;
+  max-width: 1400px;
+}
+
+/* --- Textos --- */
+.rp-identity__title {
+  font-size: clamp(40px, 5vw, 72px);
+  font-weight: 500;
+  margin-bottom: 40px;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+.rp-identity__description p {
+  font-size: clamp(16px, 1.2vw, 20px);
+  line-height: 1.5;
+  color: #d1d1d1; /* Gris claro para lectura cómoda */
+  margin-bottom: 24px;
+  font-weight: 400;
+}
+
+.rp-identity__description p:last-child {
+  margin-bottom: 0;
+}
+
+/* --- Imagen --- */
+.rp-identity__image-col {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.rp-identity__image-wrapper {
+  position: relative;
+  width: 100%;
+  max-width: 600px;
+  border-radius: 40px; /* Bordes redondeados de la foto */
+  overflow: hidden;
+}
+
+.rp-identity__img {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: cover;
+  background-color: #1a1a1a; /* Placeholder si no carga */
+}
+
+/* Flecha Icono */
+.rp-identity__arrow-badge {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  width: 60px;
+  height: 60px;
+  background: #fff;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+}
+
+.rp-identity__arrow-badge img {
+  width: 30px;
+  height: 30px;
+  transform: rotate(45deg); /* Ajustar según tu SVG */
+}
+
+
+/* --- Footer --- */
+.rp-identity__footer {
+  position: absolute;
+  bottom: 40px;
+  left: 5vw;
+  right: 8vw;
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+  padding-top: 20px;
+  display: flex;
+  justify-content: flex-end; /* Alineado a la derecha como la ref */
+  gap: 40px;
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 12px;
+}
+.rp-identity__glow {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 12px; /* Grosor de la franja */
+  height: 100%;
+  background: linear-gradient(to bottom, #eac5ff 0%, #6168db 100%);
+  z-index: 20; /* Asegura que esté por encima del fondo */
+  pointer-events: none;
+}
+
+/* --- RESPONSIVE FIX: QUÉ SOMOS (Identidad) --- */
+@media (max-width: 900px) {
+
+    /* 1. Franja lateral delgada */
+    .rp-identity__glow {
+        width: 6px !important;
+        right: 0 !important;
+        background: linear-gradient(to bottom, #eac5ff 0%, #6168db 100%) !important;
+    }
+
+    /* 2. CONTENEDOR VENTANA (Scroll Activado) */
+    .rp-identity {
+        display: block !important;
+        width: 100vw !important;
+        height: 100dvh !important;
+        background: #000 !important;
+        
+        /* PADDING: 
+           110px Arriba (Header)
+           20px Lados
+           150px Abajo (Footer + Espacio para imagen)
+        */
+        padding: 110px 20px 150px !important;
+        
+        overflow-y: auto !important;
+        overflow-x: hidden !important;
+        box-sizing: border-box !important;
+    }
+
+    .rp-identity__container {
+        display: flex !important;
+        flex-direction: column !important;
+        height: auto !important;
+        margin: 0 !important;
+        gap: 40px !important;
+    }
+
+    /* 3. TEXTOS */
+    .rp-identity__text-col {
+        width: 100% !important;
+    }
+
+    .rp-identity__title {
+        font-size: 36px !important;
+        margin-bottom: 20px !important;
+        line-height: 1.1 !important;
+    }
+
+    .rp-identity__description p {
+        font-size: 14px !important; /* Letra cómoda */
+        line-height: 1.6 !important;
+        color: #d1d1d1 !important;
+        margin-bottom: 15px !important;
+        text-align: left !important;
+    }
+
+    /* 4. IMAGEN (Centrada y con altura máxima) */
+    .rp-identity__image-col {
+        width: 100% !important;
+        justify-content: center !important;
+        margin-top: 10px !important;
+    }
+
+    .rp-identity__image-wrapper {
+        width: 100% !important;
+        max-width: 100% !important;
+        border-radius: 20px !important;
+        display: flex !important;
+        justify-content: center !important;
+        overflow: hidden !important;
+    }
+
+    .rp-identity__img {
+        width: 100% !important;
+        height: auto !important;
+        max-height: 240px !important; 
+        object-fit: cover !important;
+        object-position: center top !important; /* Enfocamos la cara */
+    }
+
+    /* Footer */
+    .rp-identity__footer {
+        position: relative !important;
+        margin-top: 40px !important;
+        justify-content: center !important;
+        bottom: auto !important;
+        left: auto !important;
+        right: auto !important;
+        padding-top: 10px !important;
+        border-top: 1px solid rgba(255, 255, 255, 0.2) !important;
+    }
+}

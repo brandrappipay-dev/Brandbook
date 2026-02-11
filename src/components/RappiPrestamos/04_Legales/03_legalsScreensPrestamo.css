@@ -1,0 +1,351 @@
+/* 07_legalsScreensPrestamo.css */
+
+.rp-scr-prestamo {
+    position: relative;
+    height: 100%;
+    width: 100%;
+    /* FONDO OSCURO */
+    background: #0d0d0d;
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 0 5vw;
+    font-family: 'SequelSans', sans-serif;
+    overflow: hidden;
+}
+
+/* Globales */
+.rp-scr-prestamo__strip {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 14px;
+    height: 100%;
+    background: linear-gradient(to bottom, #eac5ff 0%, #6168db 100%);
+    z-index: 20;
+    pointer-events: none;
+}
+
+.rp-scr-prestamo__bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.3;
+    z-index: 1;
+    pointer-events: none;
+}
+
+/* Header */
+.rp-scr-prestamo__header {
+    position: absolute;
+    top: 4vh;
+    right: 5vw;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    z-index: 10;
+}
+
+.rp-scr-prestamo__pill {
+    border: 1px solid rgba(255, 255, 255, 0.7);
+    border-radius: 100px;
+    padding: 10px 24px;
+    font-size: 14px;
+    font-weight: 500;
+    white-space: nowrap;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    box-sizing: border-box;
+    color: #fff;
+}
+
+.rp-scr-prestamo__arrow-icon {
+    width: 40px;
+    height: 40px;
+}
+
+/* Contenido Interno */
+.rp-scr-prestamo__container {
+    width: 100%;
+    max-width: 1500px;
+    margin: 0 auto;
+    margin-top: -2%;
+    height: auto;
+    min-height: 80vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.rp-scr-prestamo__title {
+    font-size: clamp(20px, 2vw, 24px);
+    font-weight: 500;
+    margin: 0 0 10px 0;
+    letter-spacing: -0.5px;
+    color: #fff;
+}
+
+/* Bloque de Texto Centrado */
+.rp-scr-prestamo__center-block {
+    text-align: center;
+    max-width: 1000px;
+    margin: 0 auto 40px auto;
+}
+
+.rp-scr-prestamo__subtitle {
+    font-size: clamp(32px, 4vw, 48px);
+    font-weight: 500;
+    margin-bottom: 20px;
+    line-height: 1.2;
+    color: #fff;
+    letter-spacing: -2px;
+}
+
+.rp-scr-prestamo__desc {
+    font-size: 20px;
+    line-height: 1.5;
+    color: #e0e0e0;
+    margin: 0;
+    letter-spacing: -0.8px;
+}
+
+.rp-scr-prestamo__grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1.8fr; 
+    gap: 2vw;
+    align-items: flex-start; 
+    width: 100%;
+}
+
+.rp-scr-prestamo__item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+}
+
+.rp-scr-prestamo__format-name {
+    font-size: 20px;
+    font-weight: 400;
+    color: #fff;
+}
+
+/* Píldora de dimensiones */
+.rp-scr-prestamo__dim-pill {
+    background-color: #fff;
+    color: #000;
+    border-radius: 50px;
+    padding: 8px 25px;
+    font-size: 16px;
+    font-weight: 500;
+    margin-bottom: 20px;
+    white-space: nowrap;
+}
+
+.rp-scr-prestamo__img-container {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+}
+
+.rp-scr-prestamo__img {
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+    max-height: 450px;
+}
+
+/* Footer */
+.rp-scr-prestamo__footer {
+    position: absolute;
+    bottom: 4vh;
+    left: 5vw;
+    right: 8vw;
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+    padding-top: 2vh;
+    display: flex;
+    justify-content: flex-end;
+    gap: 40px;
+    color: rgba(255, 255, 255, 0.5);
+    font-size: 12px;
+    z-index: 10;
+}
+/* --- AJUSTE AGRESIVO PARA MONITORES 1600x900 O LAPTOPS --- */
+@media (max-height: 950px) and (min-width: 901px) {
+    
+    .rp-scr-prestamo__container {
+        /* Zoom out más fuerte (75%) */
+        transform: scale(0.95); 
+        transform-origin: center center;
+        width: 100%;
+        height: 100%;
+        margin-top: -3vh !important; 
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+    }
+
+    .rp-scr-prestamo__title {
+        margin-bottom: 0px; /* Menos espacio tras título pequeño */
+    }
+
+    .rp-scr-prestamo__subtitle {
+        font-size: 32px; /* Subtítulo más pequeño */
+        margin-bottom: 10px;
+    }
+
+    .rp-scr-prestamo__center-block {
+        margin-bottom: 15px; /* Menos aire antes del grid */
+    }
+
+    .rp-scr-prestamo__grid {
+        gap: 1vw; /* Pegamos más las columnas */
+        align-items: flex-end; /* Alineamos abajo para que se vea ordenado */
+    }
+
+    .rp-scr-prestamo__img-container {
+        /* IMPORTANTE: Reducimos altura contenedor */
+        height: auto;
+        min-height: 0;
+    }
+
+    .rp-scr-prestamo__img {
+        /* Las imágenes serán mucho más pequeñas */
+        max-height: 38vh !important; 
+        width: auto;
+        object-fit: contain;
+    }
+
+    .rp-scr-prestamo__dim-pill {
+        padding: 5px 15px;
+        font-size: 13px;
+        margin-bottom: 8px;
+    }
+
+    .rp-scr-prestamo__format-name {
+        font-size: 16px;
+    }
+    
+    .rp-scr-prestamo__footer {
+        bottom: 1vh; /* Footer casi pegado al borde */
+    }
+}
+/* --- RESPONSIVE MOBILE --- */
+@media (max-width: 900px) {
+
+    .rp-scr-prestamo__strip {
+        width: 6px !important;
+        right: 0 !important;
+    }
+
+    .rp-scr-prestamo {
+        display: block !important;
+        width: 100vw !important;
+        background: #0d0d0d !important;
+        padding: 110px 20px 100px !important;
+        overflow-y: scroll;
+        overflow-x: hidden !important;
+        box-sizing: border-box !important;
+    }
+
+    .rp-scr-prestamo__container {
+        display: block !important;
+        height: auto !important;
+        margin: 0 !important;
+    }
+
+    .rp-scr-prestamo__header {
+        top: 20px !important;
+        right: 20px !important;
+        gap: 10px !important;
+    }
+
+    .rp-scr-prestamo__pill {
+        height: 36px !important;
+        padding: 0 16px !important;
+        font-size: 12px !important;
+    }
+
+    .rp-scr-prestamo__arrow-icon {
+        width: 34px !important;
+        height: 34px !important;
+    }
+
+    .rp-scr-prestamo__title {
+        font-size: 16px !important;
+        margin-bottom: 20px !important;
+        margin-top: 10px !important;
+    }
+
+    .rp-scr-prestamo__center-block {
+        text-align: left !important;
+        margin-bottom: 30px !important;
+        width: 100% !important;
+    }
+
+    .rp-scr-prestamo__subtitle {
+        font-size: 32px !important;
+        margin-bottom: 15px !important;
+    }
+
+    .rp-scr-prestamo__desc {
+        font-size: 14px !important;
+    }
+
+    .rp-scr-prestamo__grid {
+        display: flex !important;
+        flex-direction: row !important;
+        overflow-x: auto !important;
+        gap: 20px !important;
+        padding-bottom: 20px !important;
+        width: 100% !important;
+        scroll-snap-type: x mandatory;
+        -webkit-overflow-scrolling: touch;
+        align-items: flex-start !important;
+    }
+
+    .rp-scr-prestamo__item {
+        flex: 0 0 70% !important;
+        scroll-snap-align: center;
+        background: rgba(255, 255, 255, 0.05) !important;
+        border-radius: 20px !important;
+        padding: 10px !important;
+        box-sizing: border-box !important;
+    }
+
+    .rp-scr-prestamo__img-container {
+        height: 180px !important;
+        align-items: center !important;
+    }
+
+    .rp-scr-prestamo__img {
+        max-height: 100% !important;
+        width: auto !important;
+        max-width: 100% !important;
+    }
+
+    .rp-scr-prestamo__format-name {
+        font-size: 16px !important;
+        margin-top: 10px !important;
+    }
+
+    .rp-scr-prestamo__dim-pill {
+        font-size: 14px !important;
+        padding: 6px 14px !important;
+    }
+
+    .rp-scr-prestamo__footer {
+        position: relative !important;
+        margin-top: 10px !important;
+        justify-content: center !important;
+        padding-top: 10px !important;
+        border-top: 1px solid rgba(255, 255, 255, 0.1) !important;
+    }
+}

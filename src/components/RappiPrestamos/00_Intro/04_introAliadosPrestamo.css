@@ -1,0 +1,180 @@
+/* Namespace único: .rp-intro-aliados */
+
+.rp-intro-aliados {
+    position: relative;
+    height: 100%;
+    width: 100%;
+    background-color: #0d0d0d;
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 0 5vw;
+    font-family: 'SequelSans', sans-serif;
+    overflow: hidden;
+}
+
+.rp-intro-aliados__strip {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 14px;
+    height: 100%;
+    background: linear-gradient(to bottom, #eac5ff 0%, #6168db 100%);
+    z-index: 20;
+    pointer-events: none;
+}
+
+.rp-intro-aliados__bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.3;
+    z-index: 1;
+    pointer-events: none;
+}
+
+/* Container flex vertical centrado */
+.rp-intro-aliados__container {
+    position: relative;
+    z-index: 10;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 40px; 
+}
+
+/* --- HEADER CENTRADO --- */
+.rp-intro-aliados__header-center {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    /* Estado inicial invisible */
+    opacity: 0;
+    transform: translateY(-20px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+/* Cuando se activa la animación */
+.animate-aliados .rp-intro-aliados__header-center {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.rp-intro-aliados__pill {
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    border-radius: 100px;
+    padding: 10px 30px;
+    font-size: 24px;
+    font-weight: 400;
+    letter-spacing: -1px;
+    white-space: nowrap;
+    color: #fff;
+}
+
+.rp-intro-aliados__arrow-circle {
+    width: 54px;
+    height: 54px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.rp-intro-aliados__arrow-circle img {
+    width: 100%;
+    height: auto;
+}
+
+/* --- BLOQUE DE LOGO --- */
+.rp-intro-aliados__logo-block {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start; /* Alineación izquierda interna */
+    text-align: left;
+}
+
+/* Título RappiPréstamo */
+.rp-intro-aliados__title {
+    margin: 0;
+    font-size: clamp(50px, 9vw, 130px);
+    font-weight: 500;
+    letter-spacing: -0.04em;
+    line-height: 1;
+    color: #fff;
+    white-space: nowrap; 
+}
+
+/* --- ANIMACIÓN DE LETRAS (Char) --- */
+.aliados-char {
+    display: inline-block;
+    opacity: 0; /* Inicialmente invisible */
+    transform: translateY(80px); /* Inicialmente abajo */
+}
+
+.animate-aliados .aliados-char {
+    animation: slideUpAliados 0.8s cubic-bezier(0.2, 1, 0.3, 1) forwards;
+}
+
+@keyframes slideUpAliados {
+    from { opacity: 0; transform: translateY(80px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+
+/* Subtítulo ALIADOS */
+.rp-intro-aliados__subtitle {
+    margin: 0;
+    font-size: clamp(20px, 3.5vw, 55px);
+    font-weight: 400; 
+    letter-spacing: 0.38em; 
+    color: #fff;
+    margin-top: 10px;
+    
+    /* Estado inicial para animación */
+    opacity: 0;
+    transform: translateY(40px);
+    
+    /* Definimos la transición */
+    transition: opacity 0.8s ease, transform 0.8s ease;
+    transition-delay: 0.6s; /* Retraso para que salga después del título */
+}
+
+/* Estado final al activar animación */
+.animate-aliados .rp-intro-aliados__subtitle {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+    .rp-intro-aliados__container {
+        gap: 20px;
+    }
+
+    .rp-intro-aliados__pill {
+        font-size: 16px;
+        padding: 8px 20px;
+    }
+    
+    .rp-intro-aliados__arrow-circle {
+        width: 40px;
+        height: 40px;
+    }
+
+    .rp-intro-aliados__title {
+        font-size: 13vw;
+    }
+    
+    .rp-intro-aliados__subtitle {
+        font-size: 5vw;
+        letter-spacing: 0.25em; 
+    }
+
+    .rp-intro-aliados__strip { width: 6px; }
+}

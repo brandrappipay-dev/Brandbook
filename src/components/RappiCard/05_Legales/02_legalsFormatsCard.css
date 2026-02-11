@@ -1,0 +1,292 @@
+/* 11_legalsFormatsCard.css */
+
+.rp-leg-fmt-card {
+    position: relative;
+    height: 100%;
+    width: 100%;
+    /* FONDO OSCURO */
+    background: #0d0d0d;
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 0 5vw;
+    font-family: 'SequelSans', sans-serif;
+    overflow: hidden;
+}
+
+/* Globales */
+.rp-leg-fmt-card__strip {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 14px;
+    height: 100%;
+    background: linear-gradient(to bottom, #eac5ff 0%, #6168db 100%);
+    z-index: 20;
+    pointer-events: none;
+}
+
+.rp-leg-fmt-card__bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.3;
+    /* Sutil */
+    z-index: 1;
+    pointer-events: none;
+}
+
+/* Header */
+.rp-leg-fmt-card__header {
+    position: absolute;
+    top: 4vh;
+    right: 5vw;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    z-index: 10;
+}
+
+.rp-leg-fmt-card__pill {
+    border: 1px solid rgba(255, 255, 255, 0.7);
+    border-radius: 100px;
+    padding: 10px 24px;
+    font-size: 14px;
+    font-weight: 500;
+    white-space: nowrap;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    box-sizing: border-box;
+    color: #fff;
+}
+
+.rp-leg-fmt-card__arrow-icon {
+    width: 40px;
+    height: 40px;
+}
+
+/* Container */
+.rp-leg-fmt-card__container {
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+    height: auto;
+    min-height: 80vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+/* Título Pequeño */
+.rp-leg-fmt-card__title {
+    font-size: clamp(20px, 2vw, 24px);
+    font-weight: 500;
+    margin: 0 0 40px 0;
+    letter-spacing: -0.5px;
+    color: #fff;
+    text-transform: capitalize;
+}
+
+/* Grid */
+.rp-leg-fmt-card__grid {
+    display: grid;
+    grid-template-columns: 0.45fr 0.55fr;
+    gap: 8vw;
+    align-items: start;
+}
+
+/* Columna Izquierda */
+.rp-leg-fmt-card__left {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.rp-leg-fmt-card__subtitle {
+    font-size: 48px;
+    font-weight: 500;
+    line-height: 1;
+    margin-bottom: 0px;
+    letter-spacing: -2px;
+    color: #fff;
+}
+
+.rp-leg-fmt-card__desc {
+    font-size: 20px;
+    line-height: 1.5;
+    color: #e0e0e0;
+    margin: 0;
+    letter-spacing: -0.8px;
+}
+
+/* Columna Derecha */
+.rp-leg-fmt-card__right {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+    padding-top: 20px;
+}
+
+.rp-leg-fmt-card__right-title {
+    font-size: 24px;
+    font-weight: 400;
+    margin: 0 0 10px 0;
+    color: #fff;
+    letter-spacing: -0.8px;
+}
+
+/* Filas de Cápsulas */
+.rp-leg-fmt-card__row {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    width: 100%;
+}
+
+/* Cápsulas (Blanco o Gris muy claro sobre fondo oscuro) */
+.rp-leg-fmt-card__capsule {
+    background-color: #e5e5e5;
+    /* Gris claro para contraste con fondo negro */
+    color: #000;
+    /* Texto negro para contraste con la cápsula */
+    border-radius: 50px;
+    padding: 15px 30px;
+    font-size: 28px;
+    font-weight: 400;
+    display: flex;
+    align-items: center;
+    letter-spacing: -1px;
+}
+
+.rp-leg-fmt-card__capsule--long {
+    flex: 2;
+}
+
+.rp-leg-fmt-card__capsule--short {
+    flex: 1;
+    justify-content: center;
+    white-space: nowrap;
+}
+
+.rp-leg-fmt-card__caption {
+    font-size: 14px;
+    color: #999;
+    margin-top: 10px;
+    display: block;
+    letter-spacing: -0.4px;
+}
+
+/* Footer */
+.rp-leg-fmt-card__footer {
+    position: absolute;
+    bottom: 4vh;
+    left: 5vw;
+    right: 8vw;
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+    padding-top: 2vh;
+    display: flex;
+    justify-content: flex-end;
+    gap: 40px;
+    color: rgba(255, 255, 255, 0.5);
+    font-size: 12px;
+    z-index: 10;
+}
+
+/* --- RESPONSIVE MOBILE --- */
+@media (max-width: 900px) {
+    .rp-leg-fmt-card {
+        display: block !important;
+        height: 100dvh !important;
+        overflow-y: hidden !important;
+        overflow-x: hidden !important;
+        padding: 110px 20px 150px !important;
+        background: #0d0d0d !important;
+    }
+
+    .rp-leg-fmt-card__strip {
+        width: 6px !important;
+        right: 0 !important;
+    }
+
+    .rp-leg-fmt-card__header {
+        top: 20px !important;
+        right: 20px !important;
+    }
+
+    .rp-leg-fmt-card__pill {
+        height: 36px !important;
+        padding: 0 16px !important;
+        font-size: 12px !important;
+    }
+
+    .rp-leg-fmt-card__arrow-icon {
+        width: 34px !important;
+        height: 34px !important;
+    }
+
+    .rp-leg-fmt-card__container {
+        display: block !important;
+        height: auto !important;
+        margin: 0 !important;
+    }
+
+    .rp-leg-fmt-card__title {
+        font-size: 16px !important;
+        margin-bottom: 20px !important;
+    }
+
+    .rp-leg-fmt-card__grid {
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 30px !important;
+    }
+
+    .rp-leg-fmt-card__left {
+        width: 100% !important;
+        gap: 20px !important;
+    }
+
+    .rp-leg-fmt-card__subtitle {
+        font-size: 32px !important;
+    }
+
+    .rp-leg-fmt-card__desc {
+        font-size: 14px !important;
+        color: #ccc !important;
+    }
+
+    .rp-leg-fmt-card__right {
+        width: 100% !important;
+        padding-top: 0 !important;
+        gap: 20px !important;
+    }
+
+    .rp-leg-fmt-card__right-title {
+        font-size: 20px !important;
+    }
+
+    .rp-leg-fmt-card__row {
+        flex-direction: column !important;
+        gap: 10px !important;
+    }
+
+    .rp-leg-fmt-card__capsule {
+        width: 100% !important;
+        justify-content: center !important;
+        font-size: 18px !important;
+        padding: 12px 20px !important;
+    }
+
+    .rp-leg-fmt-card__footer {
+        position: relative !important;
+        margin-top: 40px !important;
+        justify-content: center !important;
+        padding-top: 20px !important;
+        border-top: 1px solid rgba(255, 255, 255, 0.1) !important;
+    }
+}

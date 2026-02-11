@@ -1,0 +1,239 @@
+/* src/components/RappiCuentaPJ/00_Intro/introRCPJ.css */
+
+.rc-pj-intro {
+    position: relative;
+    height: 100%;
+    width: 100%;
+    background-color: #f4f4f4;
+    color: #000;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    font-family: 'SequelSans', sans-serif;
+}
+
+/* --- Globales --- */
+.rc-pj-intro__strip {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 14px;
+    height: 100%;
+    background: linear-gradient(to bottom, #eac5ff 0%, #6168db 100%);
+    z-index: 20;
+    pointer-events: none;
+}
+
+.rc-pj-intro__bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.8;
+    z-index: 1;
+    pointer-events: none;
+}
+
+/* =========================================
+   FASE 1: GRÁFICA DE BARRAS (Animation)
+   ========================================= */
+
+.rc-pj-graph-container {
+    position: absolute;
+    /* Centrado absoluto */
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+
+    display: flex;
+    align-items: flex-end;
+    /* Alinea las barras al piso */
+    gap: 15px;
+    /* Espacio entre barras */
+    height: 200px;
+    /* Altura máxima de la gráfica */
+    width: 250px;
+    z-index: 10;
+
+    /* Para que desaparezca suavemente */
+    opacity: 1;
+    transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+/* Cuando pasamos a la fase 2 (Logo), la gráfica se va */
+.stage-logo .rc-pj-graph-container {
+    opacity: 0;
+    transform: translate(-50%, -60%);
+    /* Se va un poquito hacia arriba */
+    pointer-events: none;
+}
+
+.rc-pj-bar {
+    width: 100%;
+    background: linear-gradient(to top, #000 0%, #333 100%);
+    border-radius: 4px 4px 0 0;
+    height: 0%;
+    opacity: 0;
+}
+
+/* Activamos la animación cuando entra en pantalla */
+.stage-graph .rc-pj-bar {
+    opacity: 1;
+    animation: growBar 1.5s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
+
+@keyframes growBar {
+    from {
+        height: 0%;
+        opacity: 0;
+    }
+
+    to {
+        height: var(--final-height);
+        opacity: 1;
+    }
+}
+
+/* Variaciones de las barras */
+.bar-1 {
+    --final-height: 30%;
+    animation-delay: 0.1s;
+}
+
+.bar-2 {
+    --final-height: 50%;
+    animation-delay: 0.5s;
+}
+
+.bar-3 {
+    --final-height: 40%;
+    animation-delay: 0.5s;
+}
+
+.bar-4 {
+    --final-height: 75%;
+    animation-delay: 0.6s;
+}
+
+.bar-5 {
+    --final-height: 100%;
+    animation-delay: 1s;
+}
+.rc-pj-bar.bar-5 {
+    --final-height: 100%;
+    
+    background: transparent;    
+    border: 1px solid #000 !important;
+    border-bottom: none !important;  
+    box-sizing: border-box;           
+}
+
+
+/* =========================================
+   FASE 2: LOGO Y HEADER
+   ========================================= */
+
+.rc-pj-intro__content {
+    position: relative;
+    z-index: 15;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 40px;
+
+    /* Inicialmente oculto */
+    opacity: 0;
+    transform: scale(0.95);
+    transition: opacity 1s ease, transform 1s cubic-bezier(0.2, 1, 0.3, 1);
+}
+
+.stage-logo .rc-pj-intro__content {
+    opacity: 1;
+    transform: scale(1);
+}
+
+/* Header */
+.rc-pj-header {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.rc-pj-pill {
+    border: 1px solid #000;
+    border-radius: 100px;
+    padding: 10px 30px;
+    font-size: 24px;
+    font-weight: 400;
+    white-space: nowrap;
+}
+
+.rc-pj-arrow {
+    width: 54px;
+    height: 54px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.rc-pj-arrow img {
+    width: 100%;
+    height: auto;
+    filter: invert(1);
+}
+
+/* Logo Imagen */
+.rc-pj-logo-img {
+    width: auto;
+    max-width: 600px;
+    height: auto;
+    display: block;
+}
+@media (max-width: 768px) {
+    .rc-pj-intro__strip {
+        width: 6px;
+    }
+
+    .rc-pj-intro__content {
+        transform: scale(1); /* Escala general del contenedor */
+        gap: 20px; /* Reducimos un poco el espacio vertical */
+    }
+
+    .stage-logo .rc-pj-intro__content {
+        transform: scale(1);
+    }
+
+    /* --- AJUSTE NUEVO: HEADER MÁS PEQUEÑO --- */
+    .rc-pj-header {
+        transform: scale(0.7); /* Reducimos solo el header (Pill + Flecha) */
+        gap: 10px;
+        margin-bottom: 0px; /* Ajuste fino de posición */
+    }
+
+    .rc-pj-pill {
+        font-size: 16px; /* Texto más pequeño */
+        padding: 8px 20px; /* Menos aire */
+        white-space: nowrap; /* Obligatorio para que no se parta */
+    }
+
+    .rc-pj-arrow {
+        width: 44px;
+        height: 44px;
+    }
+
+    /* Logo Principal */
+    .rc-pj-logo-img {
+        max-width: 76vw;
+    }
+
+    /* Gráfica */
+    .rc-pj-graph-container {
+        width: 180px;
+        height: 150px;
+    }
+}

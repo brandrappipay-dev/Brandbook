@@ -1,0 +1,331 @@
+/* =========================================
+   VARIABLES MAESTRAS DE ALINEACIÓN
+   ========================================= */
+:root {
+  --ancho-col-negra: 40%;
+  --guia-izq: 10vw;
+  --guia-der: 8vw;
+  --header-offset: 120px;
+}
+
+.rp-typo-container {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  font-family: 'SequelSans', sans-serif;
+  background-color: #fff;
+  overflow: hidden;
+  margin: 0;
+  padding: 0;
+}
+
+/* --- BARRA LATERAL DERECHA (NUEVO) --- */
+.rp-typo-strip {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 14px;
+  /* Ancho estándar de tus otras slides */
+  height: 100%;
+  background: linear-gradient(to bottom, #eac5ff 0%, #6168db 100%);
+  z-index: 50;
+  /* Encima de todo */
+  pointer-events: none;
+}
+
+/* =========================================
+   HEADER GLOBAL FLOTANTE
+   ========================================= */
+.rp-global-header {
+  position: absolute;
+  top: 50px;
+  left: 0;
+  width: 100%;
+  z-index: 20;
+  pointer-events: none;
+
+  padding-left: var(--guia-izq);
+  padding-right: var(--guia-izq);
+
+  box-sizing: border-box;
+  /* Para que el padding no rompa el ancho */
+}
+
+.rp-header-label {
+  font-size: 18px;
+  font-weight: 400;
+  color: #fff;
+  margin-bottom: 15px;
+  display: block;
+}
+
+.rp-header-line {
+  width: 100%;
+  height: 1px;
+  border: none;
+  margin: 0;
+  background: linear-gradient(to right,
+      rgba(255, 255, 255, 0.6) 0%,
+      rgba(255, 255, 255, 0.6) calc(var(--ancho-col-negra) - var(--guia-izq)),
+      #999999 calc(var(--ancho-col-negra) - var(--guia-izq)),
+      #999999 100%);
+}
+
+/* =========================================
+   ESTRUCTURA PRINCIPAL
+   ========================================= */
+.rp-typo-main {
+  display: flex;
+  height: 100%;
+  width: 100%;
+  padding-top: 0;
+}
+
+/* --- COLUMNA IZQUIERDA (NEGRA) --- */
+.rp-col-left {
+  width: var(--ancho-col-negra);
+  background-color: #000;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+
+  padding-left: var(--guia-izq);
+  align-items: flex-start;
+  padding-top: 80px;
+}
+
+.rp-col-left-content {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  text-align: left;
+}
+
+.rp-typo-subtitle {
+  font-size: 32px;
+  font-weight: 400;
+  margin: 0;
+  opacity: 0.9;
+}
+
+.rp-typo-big-title h1 {
+  font-size: clamp(56px, 7vw, 110px);
+  line-height: 0.95;
+  font-weight: 500;
+  margin: 25px 0;
+  letter-spacing: -2px;
+}
+
+.rp-typo-meta {
+  font-size: 18px;
+  font-weight: 300;
+  opacity: 0.6;
+  margin-bottom: 100px;
+}
+
+
+/* --- COLUMNA DERECHA (BLANCA/GRIS) --- */
+.rp-col-right {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background-color: #fff;
+}
+
+/* Parte Superior (Blanca) */
+.rp-right-top {
+  flex: 6;
+  background-color: #fff;
+  color: #000;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+
+  padding-left: var(--guia-der);
+  align-items: flex-start;
+  gap: 50px;
+  padding-top: 80px;
+}
+
+/* Bloques de pesos */
+.rp-weight-block {
+  display: flex;
+  align-items: flex-end;
+  width: 100%;
+  max-width: 500px;
+}
+
+.rp-weight-names {
+  flex-shrink: 0;
+  min-width: 240px;
+}
+
+.rp-weight-names span {
+  display: block;
+  font-size: clamp(40px, 4.5vw, 60px);
+  line-height: 1.1;
+  color: #000;
+  text-align: left;
+}
+
+.rp-connector {
+  flex-grow: 1;
+  display: flex;
+  align-items: baseline;
+  margin-left: 20px;
+  padding-bottom: 5px;
+}
+
+.rp-dashed {
+  flex-grow: 1;
+  border-bottom: 1px dashed #ccc;
+  height: 1px;
+  margin-right: 10px;
+}
+
+.rp-label {
+  font-size: 18px;
+  font-weight: 500;
+  color: #666;
+  white-space: nowrap;
+}
+
+
+/* Parte Inferior (Gris) */
+.rp-right-bottom {
+  flex: 4;
+  background-color: #f2f2f2;
+  color: #000;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  padding-left: var(--guia-der);
+}
+
+.rp-sample-text {
+  font-size: clamp(60px, 8vw, 110px);
+  font-weight: 400;
+  letter-spacing: -2px;
+  text-align: left;
+  margin: 0;
+}
+
+
+
+/* --- RESPONSIVE FIX --- */
+@media (max-width: 900px) {
+  .rp-typo-download-btn {
+    margin-top: 30px;
+    width: 100%;
+    justify-content: center;
+  }
+
+  /* 1. Franja lateral delgada */
+  .rp-typo-strip {
+    width: 6px;
+  }
+
+  /* 2. Layout Vertical (Columna Negra Arriba, Blanca Abajo) */
+  .rp-typo-main {
+    flex-direction: column;
+    height: auto;
+    min-height: 100vh;
+  }
+
+  /* 3. Columna Izquierda (Negra) */
+  .rp-col-left {
+    width: 100%;
+    height: auto;
+    padding: 100px 5vw 40px;
+    /* Padding ajustado */
+    align-items: flex-start;
+  }
+
+  /* Título "Sequel Sans" ajustado */
+  .rp-typo-big-title h1 {
+    font-size: 48px;
+    /* Tamaño fijo legible */
+    line-height: 1;
+    margin: 20px 0;
+  }
+
+  .rp-typo-subtitle {
+    font-size: 24px;
+  }
+
+  .rp-typo-meta {
+    font-size: 14px;
+  }
+
+  /* 4. Columna Derecha (Blanca y Gris) */
+  .rp-col-right {
+    width: 100%;
+    height: auto;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* Parte Superior (Pesos) */
+  .rp-right-top {
+    padding: 40px 5vw;
+    gap: 30px;
+  }
+
+  /* Bloques de pesos */
+  .rp-weight-block {
+    flex-direction: column;
+    /* Apilamos nombre y línea */
+    align-items: flex-start;
+    gap: 5px;
+    width: 100%;
+  }
+
+  .rp-weight-names span {
+    font-size: 32px;
+    /* Pesos más pequeños */
+  }
+
+  .rp-connector {
+    width: 100%;
+    margin-left: 0;
+    justify-content: space-between;
+    /* Texto a la derecha */
+  }
+
+  .rp-dashed {
+    display: none;
+    /* Ocultamos la línea punteada en móvil para limpiar */
+  }
+
+  .rp-label {
+    font-size: 14px;
+    color: #999;
+    align-self: flex-end;
+    /* Alineamos la etiqueta (Headlines) a la derecha */
+  }
+
+  /* Parte Inferior (Roman Book) */
+  .rp-right-bottom {
+    padding: 40px 5vw;
+    background-color: #f4f4f4;
+  }
+
+  .rp-sample-text {
+    font-size: 42px;
+    /* Roman Book legible */
+    line-height: 1.1;
+  }
+
+  /* 5. Ajuste del Header Flotante */
+  .rp-global-header {
+    top: 30px;
+    padding-left: 5vw;
+    padding-right: 5vw;
+  }
+
+  .rp-header-label {
+    font-size: 14px;
+  }
+}

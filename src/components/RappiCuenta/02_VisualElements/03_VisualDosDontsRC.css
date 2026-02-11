@@ -1,0 +1,374 @@
+/* 03_VisualDosDontsRC.css */
+
+.rp-pdd-acc {
+    position: relative;
+    height: 100%;
+    width: 100%;
+    background: #f4f4f4;
+    color: #000;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 0 5vw;
+    font-family: 'SequelSans', sans-serif;
+
+    /* CAMBIO 1: Permitir scroll si el contenido es muy alto */
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+/* Globales */
+.rp-pdd-acc__strip {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 14px;
+    height: 100%;
+    background: linear-gradient(to bottom, #eac5ff 0%, #6168db 100%);
+    z-index: 20;
+    pointer-events: none;
+}
+
+.rp-pdd-acc__bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.8;
+    z-index: 1;
+    pointer-events: none;
+}
+
+/* Header */
+.rp-pdd-acc__header {
+    position: absolute;
+    top: 4vh;
+    right: 5vw;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.rp-pdd-acc__pill {
+    border: 1px solid rgba(0, 0, 0, 0.5);
+    color: #000;
+    border-radius: 100px;
+    padding: 10px 24px;
+    font-size: 14px;
+    font-weight: 500;
+    white-space: nowrap;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    box-sizing: border-box;
+}
+
+.rp-pdd-acc__arrow-circle {
+    width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+}
+
+.rp-pdd-acc__arrow-circle img {
+    width: 100%;
+    height: auto;
+}
+
+/* Contenido Principal */
+.rp-pdd-acc__container {
+    position: relative;
+    z-index: 10;
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+    /* Ajuste para usar altura automática y no forzar espacios vacíos */
+    height: auto;
+    min-height: 80vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-top: 80px;
+    /* Espacio para que no choque con el header */
+    padding-bottom: 60px;
+    /* Espacio para el footer */
+}
+
+/* Título */
+.rp-pdd-acc__title {
+    font-size: clamp(40px, 5vw, 64px);
+    font-weight: 500;
+    letter-spacing: -2px;
+    color: #000;
+    margin: 0 0 10px 0;
+    /* Margen reducido */
+    line-height: 1;
+}
+
+/* Fila de Subtítulos */
+.rp-pdd-acc__sub-row {
+    display: flex;
+    align-items: baseline;
+    gap: 30px;
+    margin-bottom: 30px;
+    /* Margen reducido */
+    width: 100%;
+    flex-wrap: wrap;
+    /* Para que baje en pantallas medianas */
+}
+
+.rp-pdd-acc__subtitle {
+    font-size: 24px;
+    font-weight: 400;
+    margin: 0;
+    color: #000;
+    letter-spacing: -0.7px;
+}
+
+.rp-pdd-acc__category {
+    font-size: 24px;
+    font-weight: 400;
+    color: #000;
+    letter-spacing: -0.7px;
+}
+
+.rp-text-highlight {
+    color: #ff6b6b;
+    font-weight: 500;
+}
+
+/* --- GRID PRINCIPAL --- */
+.rp-pdd-acc__grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    width: 100%;
+    align-items: start;
+}
+
+/* CAMBIO 2: CONTROLAR EL ANCHO DE LAS COLUMNAS */
+.rp-pdd-col {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    width: 100%;
+    max-width: 480px;
+    margin: 0 auto;
+    /* Centrar la columna en su celda */
+}
+
+/* Badges */
+.rp-badge {
+    display: inline-block;
+    border-radius: 50px;
+    padding: 6px 24px;
+    font-size: 14px;
+    font-weight: 600;
+    width: fit-content;
+    text-transform: uppercase;
+    background: #fff;
+    letter-spacing: 0.5px;
+    align-self: center;
+}
+
+.rp-badge--dont {
+    border: 1px solid #ff4d4d;
+    color: #000;
+}
+
+.rp-badge--do {
+    border: 1px solid #2ecc71;
+    color: #000;
+}
+
+/* Lista de imágenes */
+.rp-pdd-list {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.rp-pdd-item {
+    position: relative;
+    width: 100%;
+}
+
+.rp-pdd-img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 4px;
+}
+
+/* Iconos Flotantes */
+.rp-icon-cross,
+.rp-icon-check {
+    position: absolute;
+    top: 50%;
+    right: -20px;
+    transform: translateY(-50%);
+    width: 32px;
+    /* Un poco más pequeños */
+    height: 32px;
+    border-radius: 50%;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.rp-icon-cross {
+    background-color: #ff6b6b;
+}
+
+.rp-icon-check {
+    background-color: #69dba9;
+}
+
+/* Footer */
+.rp-pdd-acc__footer {
+    position: absolute;
+    bottom: 4vh;
+    left: 5vw;
+    right: 8vw;
+    border-top: 1px solid rgba(0, 0, 0, 0.1);
+    padding-top: 2vh;
+    display: flex;
+    justify-content: flex-end;
+    gap: 40px;
+    color: rgba(0, 0, 0, 0.5);
+    font-size: 12px;
+    z-index: 10;
+}
+@media (max-width: 1680px), (max-height: 900px) {
+    .rp-pdd-acc__container {
+        max-width: 1000px; /* Reducimos el ancho total para agrupar */
+        padding-top: 40px; /* Menos aire arriba */
+        padding-bottom: 20px;
+        min-height: 70vh;
+    }
+
+    .rp-pdd-acc__title {
+        font-size: 42px; /* Título más pequeño */
+        margin-bottom: 5px;
+    }
+
+    .rp-pdd-acc__sub-row {
+        margin-bottom: 20px; /* Menos separación con las fotos */
+    }
+
+    .rp-pdd-acc__subtitle,
+    .rp-pdd-acc__category {
+        font-size: 18px; /* Texto un poco más compacto */
+    }
+
+    /* EL CAMBIO MÁS IMPORTANTE: Reducir las imágenes */
+    .rp-pdd-col {
+        max-width: 350px; /* Bajamos de 480px a 350px */
+    }
+
+    .rp-pdd-list {
+        gap: 15px; /* Menos espacio entre foto de arriba y abajo */
+    }
+
+    .rp-badge {
+        padding: 4px 20px; /* Badge más sutil */
+        font-size: 12px;
+    }
+}
+
+/* --- RESPONSIVE MOBILE --- */
+@media (max-width: 900px) {
+    .rp-pdd-acc {
+        display: block !important;
+        height: 100dvh !important;
+        overflow-y: auto !important;
+        overflow-x: hidden !important;
+        padding: 110px 20px 100px !important;
+    }
+
+    .rp-pdd-acc__strip {
+        width: 6px !important;
+        right: 0 !important;
+    }
+
+    .rp-pdd-acc__header {
+        top: 20px !important;
+        right: 20px !important;
+        gap: 10px !important;
+    }
+
+    .rp-pdd-acc__pill {
+        height: 36px !important;
+        padding: 0 16px !important;
+        font-size: 12px !important;
+    }
+
+    .rp-pdd-acc__arrow-circle {
+        width: 36px !important;
+        height: 36px !important;
+    }
+
+    .rp-pdd-acc__container {
+        display: block !important;
+        height: auto !important;
+        min-height: 0 !important;
+        margin: 0 !important;
+        padding-top: 0 !important;
+    }
+
+    .rp-pdd-acc__title {
+        font-size: 36px !important;
+        margin-bottom: 20px !important;
+    }
+
+    .rp-pdd-acc__sub-row {
+        flex-direction: column !important;
+        align-items: flex-start !important;
+        gap: 5px !important;
+        margin-bottom: 30px !important;
+    }
+
+    .rp-pdd-acc__subtitle,
+    .rp-pdd-acc__category {
+        font-size: 18px !important;
+    }
+
+    .rp-pdd-acc__grid {
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 50px !important;
+    }
+
+    .rp-pdd-col {
+        max-width: 100% !important;
+        /* En móvil sí usamos todo el ancho */
+    }
+
+    .rp-badge {
+        align-self: flex-start !important;
+        /* Badge a la izquierda en móvil */
+    }
+
+    .rp-icon-cross,
+    .rp-icon-check {
+        right: 10px !important;
+        top: 15px !important;
+        transform: none !important;
+    }
+
+    .rp-pdd-acc__footer {
+        position: relative !important;
+        margin-top: 40px !important;
+        justify-content: center !important;
+        padding-top: 20px !important;
+        border-top: 1px solid rgba(0, 0, 0, 0.1) !important;
+    }
+}

@@ -1,0 +1,270 @@
+/* cobrandingDonts.css */
+
+.rpy_cob_section {
+    position: relative;
+    /* Cambiamos height: 100vh a min-height para evitar cortes si la pantalla es muy pequeña */
+    min-height: 100vh;
+    width: 100%;
+    background: #000 !important;
+    color: #fff !important;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 2vh 5vw;
+    /* Usamos vh para el padding vertical */
+    font-family: 'SequelSans', sans-serif;
+    overflow-x: hidden;
+    /* Permitimos scroll vertical si es estrictamente necesario */
+    overflow-y: auto;
+    box-sizing: border-box;
+}
+
+/* Globales */
+.rpy_cob_strip {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 14px;
+    height: 100%;
+    background: linear-gradient(to bottom, #eac5ff 0%, #6168db 100%);
+    z-index: 20;
+}
+
+.rpy_cob_tag {
+    position: absolute;
+    top: 4vh;
+    right: 5vw;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    border-radius: 100px;
+    padding: 6px 18px;
+    font-size: 13px;
+    color: #fff;
+    z-index: 10;
+}
+
+.rpy_cob_container {
+    width: 100%;
+    max-width: 1400px;
+    /* Reduje un poco el max-width para que no se abra tanto */
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    /* Quitamos el transform scale fijo, usaremos CSS responsive mejor */
+}
+
+.rpy_cob_title {
+    font-size: clamp(28px, 3.5vw, 48px);
+    /* Clamp ayuda a escalar la fuente suavemente */
+    font-weight: 500;
+    margin-bottom: 0px;
+    line-height: 1;
+}
+
+.rpy_cob_subtitle {
+    font-size: clamp(16px, 2vw, 20px);
+    font-weight: 400;
+    margin-bottom: 2vh;
+    color: #ccc;
+}
+
+/* Grid Desktop */
+.rpy_cob_grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3vw;
+    /* Gap un poco más pequeño */
+    width: 100%;
+    align-items: start;
+}
+
+.rpy_cob_col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    width: 100%;
+}
+
+.rpy_cob_badge {
+    padding: 4px 20px;
+    border-radius: 100px;
+    font-size: 14px;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.rpy_cob_badge--dont {
+    border: 1px solid #ff6b6b !important;
+    color: #ff6b6b;
+}
+
+.rpy_cob_badge--do {
+    border: 1px solid #4ade80 !important;
+    color: #4ade80;
+}
+
+.rpy_cob_list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    /* Reduje el espacio entre items */
+    width: 100%;
+}
+
+.rpy_cob_item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    justify-content: center;
+    /* Centra el contenido */
+}
+
+.rpy_cob_img-wrap {
+    flex: 0 1 auto;
+    /* Permite que se encoja */
+    border-radius: 4px;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+}
+
+/* --- AQUÍ ESTÁ LA MAGIA --- */
+.rpy_cob_img-wrap img {
+    width: auto;
+    /* Dejamos que el ancho sea automático */
+    height: auto;
+    max-height: 27vh;
+
+    max-width: 100%;
+    /* Que no se salga del ancho */
+    object-fit: contain;
+    display: block;
+}
+
+/* Iconos */
+.rpy_cob_icon-x {
+    width: 24px;
+    height: 24px;
+    background: #ff6b6b !important;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    color: #fff !important;
+    font-weight: bold;
+    font-size: 14px;
+    flex-shrink: 0;
+}
+
+.rpy_cob_icon-check {
+    width: 24px;
+    height: 24px;
+    background: #4ade80 !important;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    color: #fff !important;
+    font-weight: bold;
+    font-size: 16px;
+    flex-shrink: 0;
+}
+
+.rpy_cob_text {
+    margin-top: 10px;
+    font-size: 14px;
+    /* Un poco más pequeño el texto legal/descriptivo */
+    line-height: 1.3;
+    text-align: center;
+    max-width: 400px;
+    color: #ddd !important;
+}
+
+/* Footer */
+.rpy_cob_footer {
+    position: absolute;
+    bottom: 2vh;
+    left: 5vw;
+    right: 6vw;
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+    padding-top: 1.5vh;
+    display: flex;
+    justify-content: flex-end;
+    gap: 40px;
+    color: rgba(255, 255, 255, 0.5);
+    font-size: 11px;
+}
+
+/* --- MEDIA QUERY PARA LAPTOPS PEQUEÑOS (Ej: 1366x768) --- */
+@media (min-width: 901px) and (max-height: 800px) {
+
+    .rpy_cob_container {
+        transform: scale(0.95);
+        /* Un pequeño zoom out si es necesario */
+    }
+
+    .rpy_cob_gap {
+        gap: 10px;
+    }
+}
+
+/* --- MOBILE (Mantenemos tu lógica original con ajustes) --- */
+@media (max-width: 900px) {
+    .rpy_cob_section {
+        display: block !important;
+        height: 100dvh !important;
+        padding: 80px 0 0 0 !important;
+        overflow: hidden !important;
+    }
+
+    .rpy_cob_container {
+        padding: 0 20px !important;
+    }
+
+    .rpy_cob_title {
+        font-size: 28px !important;
+        padding: 0 10px;
+    }
+
+    .rpy_cob_subtitle {
+        font-size: 16px !important;
+        padding: 0 10px;
+        margin-bottom: 15px !important;
+    }
+
+    .rpy_cob_grid {
+        display: flex !important;
+        flex-direction: row !important;
+        overflow-x: auto !important;
+        scroll-snap-type: x mandatory;
+        gap: 15px !important;
+        padding: 10px 20px 40px 20px !important;
+        /* Padding abajo para scrollbar invisible */
+    }
+
+    .rpy_cob_col {
+        flex: 0 0 85% !important;
+        scroll-snap-align: center;
+        background: rgba(255, 255, 255, 0.08);
+        padding: 20px 15px;
+        border-radius: 16px;
+    }
+
+    /* En móvil sí dejamos que la imagen sea más grande para ver detalle */
+    .rpy_cob_img-wrap img {
+        max-height: none !important;
+        width: 100% !important;
+    }
+
+    .rpy_cob_footer {
+        position: absolute !important;
+        bottom: 20px !important;
+        left: 20px !important;
+        right: 20px !important;
+        justify-content: space-between !important;
+    }
+
+    .rpy_cob_strip {
+        width: 6px !important;
+    }
+}
